@@ -3,356 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JS-Array - array references</title>
-
-    <style>
-      :root {
-        --bg-1: #0a0b0f;
-        --bg-2: #10131c;
-        --ink: #eef1f7;
-        --muted: #8d96ad;
-        --glow-a: 124, 156, 255;
-        --glow-b: 180, 140, 255;
-        --card: rgba(255, 255, 255, 0.04);
-        --border: rgba(255, 255, 255, 0.08);
-        --code: #9cdcfe;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        height: 100%;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100svh;
-        padding: 2rem;
-        font-family:
-          ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto,
-          Helvetica, Arial, sans-serif;
-        color: var(--ink);
-        background:
-          radial-gradient(1200px 800px at 50% -10%, #1a2033 0%, transparent 60%),
-          radial-gradient(900px 600px at 85% 110%, #1b1530 0%, transparent 55%),
-          linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 50%, #07080b 100%);
-        background-attachment: fixed;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: -20%;
-        background:
-          radial-gradient(closest-side, rgba(var(--glow-a), 0.16), transparent 70%)
-            30% 30% / 55% 55% no-repeat,
-          radial-gradient(closest-side, rgba(var(--glow-b), 0.12), transparent 70%)
-            70% 65% / 50% 50% no-repeat;
-        filter: blur(40px);
-        animation: drift 18s ease-in-out infinite alternate;
-        pointer-events: none;
-      }
-
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background: radial-gradient(
-          circle at 50% 45%,
-          transparent 35%,
-          rgba(0, 0, 0, 0.55) 100%
-        );
-        pointer-events: none;
-      }
-
-      @keyframes drift {
-        from {
-          transform: translate3d(-3%, -2%, 0) scale(1);
-        }
-        to {
-          transform: translate3d(3%, 2%, 0) scale(1.08);
-        }
-      }
-
-      .page {
-        position: relative;
-        z-index: 1;
-        max-width: 900px;
-        margin: 0 auto;
-        animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      }
-
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(18px);
-          filter: blur(6px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-          filter: blur(0);
-        }
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(1.8rem, 6.5vw, 4rem);
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        line-height: 1.1;
-        background: linear-gradient(180deg, #ffffff 0%, #b9c4dc 55%, #6d7794 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        text-shadow: 0 0 60px rgba(var(--glow-a), 0.25);
-        text-align: center;
-      }
-
-      .accent {
-        font-family:
-          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-        font-weight: 700;
-        background: linear-gradient(
-          180deg,
-          #cfe0ff 0%,
-          rgba(var(--glow-a), 0.95) 60%,
-          rgba(var(--glow-b), 0.9) 100%
-        );
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      h1::after {
-        content: "";
-        display: block;
-        width: min(220px, 45%);
-        height: 1px;
-        margin: 1.4rem auto 0;
-        background: linear-gradient(90deg, transparent, rgba(var(--glow-a), 0.7), transparent);
-        box-shadow: 0 0 18px rgba(var(--glow-a), 0.6);
-      }
-
-      .subtitle {
-        margin: 1.5rem auto 0;
-        max-width: 60ch;
-        font-size: clamp(0.95rem, 1.6vw, 1.1rem);
-        line-height: 1.6;
-        color: var(--muted);
-        letter-spacing: 0.01em;
-        text-align: center;
-      }
-
-      section {
-        margin-top: 2.5rem;
-      }
-
-      h2 {
-        font-size: 1.35rem;
-        margin: 0 0 0.75rem;
-        color: #cfe0ff;
-        letter-spacing: -0.01em;
-      }
-
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 1.25rem 1.4rem;
-        margin-bottom: 1rem;
-        backdrop-filter: blur(6px);
-      }
-
-      .card h3 {
-        margin: 0 0 0.5rem;
-        font-size: 1.05rem;
-        color: var(--ink);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      }
-
-      .card p {
-        margin: 0.4rem 0;
-        color: var(--muted);
-        line-height: 1.6;
-        font-size: 0.95rem;
-      }
-
-      .card ul {
-        margin: 0.5rem 0 0;
-        padding-left: 1.2rem;
-        color: var(--muted);
-        line-height: 1.6;
-        font-size: 0.95rem;
-      }
-
-      .card code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        color: var(--code);
-        background: rgba(124, 156, 255, 0.1);
-        padding: 0.1rem 0.4rem;
-        border-radius: 4px;
-        font-size: 0.88em;
-      }
-
-      .theory {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 1.25rem 1.4rem;
-      }
-
-      .theory p {
-        margin: 0.5rem 0;
-        color: var(--muted);
-        line-height: 1.65;
-        font-size: 0.95rem;
-      }
-
-      .theory ul {
-        margin: 0.5rem 0 0;
-        padding-left: 1.2rem;
-        color: var(--muted);
-        line-height: 1.65;
-        font-size: 0.95rem;
-      }
-
-      .hint {
-        text-align: center;
-        margin-top: 1.5rem;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .hint code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        color: var(--code);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        body::before,
-        .page {
-          animation: none;
-        }
-      }
-    </style>
+    <title>JavaScript Arrays: References & Nested</title>
+    <!-- Link to your CSS file (make sure style.css is in this folder, or adjust the path) -->
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="page">
-      <h1>The JavaScript <span class="accent">Array References</span></h1>
-      <p class="subtitle">
-        Arrays are reference types — assigning or copying keeps the same memory
-        location. Open the browser console (F12) to see each file run.
+    <header>
+      <h1>JavaScript Arrays: <span>References</span></h1>
+      <p>
+        Open your browser's Developer Tools (F12 or Right-Click -> Inspect) and
+        go to the <strong>Console</strong> to see the output of all four JS
+        files!
       </p>
+    </header>
 
-      <section>
-        <h2>Files included &amp; what they do</h2>
-
-        <div class="card">
-          <h3>_01_intro.js</h3>
-          <p>
-            Introduces array references: <code>arrcopy = arr</code> makes both
-            variables point to the <em>same</em> array in memory.
-          </p>
-          <ul>
-            <li>Pushing to <code>arrcopy</code> also changes <code>arr</code>.</li>
-            <li><code>arr == arrcopy</code> is <code>true</code> (same reference).</li>
-            <li>Mutating through one variable is visible through the other.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>_02_array_ref.js</h3>
-          <p>
-            Shows that <code>arr2 = arr1</code> copies the reference, not the
-            values — so <code>arr2.push(4)</code> grows <code>arr1</code> too.
-          </p>
-          <ul>
-            <li>Output of <code>arr1</code> becomes <code>[1, 2, 3, 4]</code>.</li>
-            <li>Use a real copy (<code>[...arr]</code> / <code>slice()</code>) to avoid this.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>_03_nested_array.js</h3>
-          <p>
-            Builds a 3×3 matrix (2D array) and accesses every cell with
-            <code>matrix[row][col]</code>.
-          </p>
-          <ul>
-            <li><code>matrix[0]</code> is the first inner array.</li>
-            <li><code>matrix[0][0]</code> is the first cell (<code>1</code>).</li>
-            <li>Indexing is 0-based for both rows and columns.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>_04_practice_question.js</h3>
-          <p>
-            Practice: model a Tic-Tac-Toe board as a nested array, mixing
-            <code>"X"</code>, <code>"O"</code> and <code>null</code> (empty cells).
-          </p>
-          <ul>
-            <li>Row 0: <code>["X", null, "O"]</code></li>
-            <li>Row 1: <code>[null, "X", null]</code></li>
-            <li>Row 2: <code>["O", null, "X"]</code></li>
-          </ul>
-        </div>
+    <main>
+      <!-- Theory Section 1 -->
+      <section class="card">
+        <h2>1. Array Intro (_01_intro.js)</h2>
+        <p>
+          <strong>Theory:</strong> In JavaScript, arrays are actually objects.
+          When you assign an array to a variable, the variable does not store
+          the actual array data; instead, it stores a <em>reference</em> (a
+          memory address) pointing to where the array lives in memory. This file
+          sets the stage for understanding how variables interact with array
+          data.
+        </p>
       </section>
 
-      <section>
-        <h2>Theory — how array references work</h2>
-        <div class="theory">
-          <p>
-            In JavaScript, arrays are <strong>objects</strong>, and variables store a
-            <strong>reference</strong> (pointer) to the array in memory — not the
-            array itself. That single fact explains most "surprising" array
-            behavior:
-          </p>
-          <ul>
-            <li>
-              <code>let b = a;</code> does <em>not</em> create a new array; both
-              <code>a</code> and <code>b</code> point to the same one. Mutating
-              via either variable is seen by both.
-            </li>
-            <li>
-              Comparison with <code>==</code> / <code>===</code> checks identity
-              (same reference), not contents — two identical-looking arrays are
-              <em>not</em> equal.
-            </li>
-            <li>
-              To get an independent copy, create a new array:
-              <code>[...a]</code>, <code>a.slice()</code>, or
-              <code>Array.from(a)</code>. (These are <em>shallow</em> copies.)
-            </li>
-            <li>
-              Nested arrays need a <em>deep</em> copy (<code>structuredClone</code>)
-              — a shallow copy still shares the inner arrays.
-            </li>
-            <li>
-              A 2D array like a matrix or game board is just an array of arrays;
-              reach a cell with two indices: <code>board[row][col]</code>.
-            </li>
-            <li>
-              Use <code>null</code> (or <code>undefined</code>) for empty slots in
-              grids/boards so the shape stays rectangular and predictable.
-            </li>
-          </ul>
-        </div>
+      <!-- Theory Section 2 -->
+      <section class="card">
+        <h2>2. Array References (_02_array_ref.js)</h2>
+        <p>
+          <strong>Theory:</strong> Because arrays are passed by reference, if
+          you do <code>let arr2 = arr1</code>, both variables point to the
+          <em>exact same</em> array in memory. Mutating <code>arr2</code> will
+          also mutate <code>arr1</code>. This file demonstrates this "gotcha"
+          and shows how to create true independent copies using spread operators
+          <code>[...arr]</code> or <code>Array.from()</code>.
+        </p>
       </section>
 
-      <p class="hint">
-        All four scripts run on load — check the console with
-        <code>F12 → Console</code> to see their output.
-      </p>
+      <!-- Theory Section 3 -->
+      <section class="card">
+        <h2>3. Nested Arrays (_03_nested_array.js)</h2>
+        <p>
+          <strong>Theory:</strong> A nested array is an array inside another
+          array (an array of arrays). You access elements using multiple bracket
+          notations, like <code>matrix[0][1]</code>. Be careful: shallow copying
+          a nested array (using spread) only copies the outer layer; the inner
+          arrays still share references!
+        </p>
+      </section>
+
+      <!-- Theory Section 4 -->
+      <section class="card">
+        <h2>4. Practice Questions (_04_practice_question.js)</h2>
+        <p>
+          <strong>Theory:</strong> This file contains practical exercises to
+          test your understanding. You will likely deal with scenarios where you
+          need to predict the output of mutated referenced arrays or figure out
+          how to properly deep-clone a nested array without affecting the
+          original data.
+        </p>
+      </section>
     </main>
 
+    <!--
+        LINKING ALL JS FILES
+        Placed in the exact order of the folder structure.
+        All console.logs will output sequentially to the browser console.
+    -->
     <script src="_01_intro.js"></script>
     <script src="_02_array_ref.js"></script>
     <script src="_03_nested_array.js"></script>

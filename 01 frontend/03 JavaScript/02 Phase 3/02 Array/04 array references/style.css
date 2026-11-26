@@ -1,0 +1,153 @@
+/* --- Base Reset & Variables (Masculine/Tactical Theme) --- */
+:root {
+  --bg-base: #0a0c10; /* Near black, subtle blue tint */
+  --bg-card: #14181f; /* Dark gunmetal */
+  --text-main: #f1f5f9; /* Crisp silver/white */
+  --text-muted: #94a3b8; /* Steel grey */
+  --accent-color: #ea580c; /* Rugged Burnt Orange */
+  --accent-glow: rgba(234, 88, 12, 0.2);
+  --border-steel: #2a323d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  /* Diagonal dark gradient for a rugged, textured look */
+  background: linear-gradient(135deg, #0a0c10 0%, #11161d 100%);
+  background-attachment: fixed;
+  color: var(--text-muted);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Header --- */
+header {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 900px;
+  margin-inline: auto;
+  border-bottom: 2px solid var(--border-steel);
+  padding-bottom: 2rem;
+}
+
+header h1 {
+  color: var(--text-main);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+header h1 span {
+  color: var(--accent-color);
+}
+
+header p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* --- Layout (Main) --- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* --- Cards (Hard Shadows & Sharp Edges) --- */
+.card {
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 4px; /* Sharp edges for a masculine feel */
+  position: relative;
+
+  /* Hard, deep shadow with a steel-like border */
+  border: 1px solid var(--border-steel);
+  box-shadow:
+    0 15px 30px -5px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05); /* Top edge highlight */
+
+  transition: all 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #3f4b5b;
+  box-shadow:
+    0 25px 40px -5px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Heavy left accent bar */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--accent-color);
+  border-radius: 4px 0 0 4px;
+}
+
+/* --- Card Typography --- */
+.card h2 {
+  color: var(--text-main);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.2rem;
+  font-weight: 700;
+}
+
+.card p {
+  font-size: 1.05rem;
+  color: #cbd5e1; /* Slightly lighter than base for readability */
+}
+
+/* --- Code Snippets --- */
+code {
+  background-color: #000000;
+  color: var(--accent-color);
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.9em;
+  font-weight: bold;
+  border: 1px solid #333;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  body {
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    padding: 1.8rem;
+  }
+
+  header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  header h1 {
+    letter-spacing: 1px;
+  }
+}
