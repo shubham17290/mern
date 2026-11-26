@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design - Complete Syllabus</title>
+    <style>
+        /* General Reset and Body Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e0e0e0; /* Gray background for screen viewing to highlight the page */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            color: #000000;
+            font-weight: bold; /* Requirement: bold black text */
+        }
+
+        /* A4 Page Container */
+        .a4-page {
+            background-color: #ffffff; /* Requirement: white page */
+            width: 210mm; /* Standard A4 Width */
+            min-height: 297mm; /* Standard A4 Height */
+            padding: 20mm; /* Standard A4 Margins */
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            color: #000000;
+            line-height: 1.4;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .intro-text {
+            font-size: 14px;
+            margin-bottom: 25px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 900;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 900;
+        }
+
+        /* List Styles */
+        ol, ul {
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        ol > li, ul > li {
+            margin-bottom: 5px;
+        }
+
+        /* Nested Lists */
+        ol ul {
+            margin-top: 5px;
+            margin-bottom: 5px;
+            margin-left: 20px;
+            list-style-type: disc;
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: background-color 0.3s;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background-color: #333333;
+        }
+
+        /* Print Settings */
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+                margin: 0;
+            }
+
+            .a4-page {
+                width: 100%;
+                min-height: auto;
+                padding: 0;
+                box-shadow: none;
+                margin: 0;
+            }
+
+            .print-btn {
+                display: none; /* Hide the button when printing */
+            }
+
+            /* Prevent page breaks inside these elements */
+            h2, h3, li {
+                page-break-inside: avoid;
+            }
+
+            /* Ensure standard A4 print setup */
+            @page {
+                size: A4;
+                margin: 20mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Print Button -->
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <!-- A4 Page Content -->
+    <div class="a4-page">
+        <h1>System Design – Complete Syllabus</h1>
+        <p class="intro-text">I've organized it into 10 modules, covering placement preparation and real-world software engineering.</p>
+
+        <!-- Module 1 -->
+        <h2>Module 1: Networking Fundamentals</h2>
+        <ol>
+            <li>Client-Server Architecture</li>
+            <li>IP Address</li>
+            <li>Ports and Protocols</li>
+            <li>DNS</li>
+            <li>HTTP and HTTPS</li>
+            <li>TCP vs UDP</li>
+            <li>Latency and Throughput</li>
+            <li>Request-Response Lifecycle</li>
+            <li>SSL/TLS</li>
+            <li>WebSockets</li>
+        </ol>
+
+        <!-- Module 2 -->
+        <h2>Module 2: API Design & Communication</h2>
+        <ol>
+            <li>What are APIs?</li>
+            <li>REST API</li>
+            <li>GraphQL</li>
+            <li>gRPC</li>
+            <li>Webhooks</li>
+            <li>HTTP Methods</li>
+            <li>HTTP Status Codes</li>
+            <li>API Versioning</li>
+            <li>API Authentication</li>
+            <li>API Rate Limiting</li>
+        </ol>
+
+        <!-- Module 3 -->
+        <h2>Module 3: Database Design</h2>
+        <ol>
+            <li>DBMS Fundamentals</li>
+            <li>SQL vs NoSQL</li>
+            <li>Relational Database Design</li>
+            <li>Database Schema</li>
+            <li>Primary and Foreign Keys</li>
+            <li>Indexing</li>
+            <li>Normalization</li>
+            <li>Denormalization</li>
+            <li>Database Transactions</li>
+            <li>ACID Properties</li>
+            <li>Database Replication</li>
+            <li>Database Sharding</li>
+            <li>Database Partitioning</li>
+        </ol>
+
+        <!-- Module 4 -->
+        <h2>Module 4: Low-Level Design (LLD)</h2>
+        <ol>
+            <li>Object-Oriented Programming</li>
+            <li>SOLID Principles</li>
+            <li>UML Diagrams</li>
+            <li>Class and Object Relationships</li>
+            <li>Interfaces and Abstraction</li>
+            <li>Design Patterns
+                <ul>
+                    <li>Singleton</li>
+                    <li>Factory</li>
+                    <li>Builder</li>
+                    <li>Observer</li>
+                    <li>Strategy</li>
+                    <li>Adapter</li>
+                </ul>
+            </li>
+            <li value="13">Dependency Injection</li>
+            <li value="14">Composition vs Inheritance</li>
+            <li value="15">LLD Case Studies</li>
+        </ol>
+
+        <!-- Module 5 -->
+        <h2>Module 5: High-Level Design (HLD)</h2>
+        <ol>
+            <li>Monolithic Architecture</li>
+            <li>Layered Architecture</li>
+            <li>Client-Server Architecture</li>
+            <li>Microservices Architecture</li>
+            <li>Event-Driven Architecture</li>
+            <li>Service-Oriented Architecture</li>
+            <li>API Gateway</li>
+            <li>Reverse Proxy</li>
+            <li>Load Balancer</li>
+            <li>Service Discovery</li>
+        </ol>
+
+        <!-- Module 6 -->
+        <h2>Module 6: Scalability & Performance</h2>
+        <ol>
+            <li>Vertical Scaling</li>
+            <li>Horizontal Scaling</li>
+            <li>Load Balancing Algorithms</li>
+            <li>Caching</li>
+            <li>Redis</li>
+            <li>CDN</li>
+            <li>Database Optimization</li>
+            <li>Connection Pooling</li>
+            <li>Asynchronous Processing</li>
+            <li>Performance Optimization</li>
+        </ol>
+
+        <!-- Module 7 -->
+        <h2>Module 7: Distributed Systems</h2>
+        <ol>
+            <li>Distributed System Fundamentals</li>
+            <li>CAP Theorem</li>
+            <li>Consistency Models</li>
+            <li>Strong vs Eventual Consistency</li>
+            <li>Distributed Transactions</li>
+            <li>Message Queues</li>
+            <li>Kafka and RabbitMQ</li>
+            <li>Eventual Consistency</li>
+            <li>Distributed Locking</li>
+            <li>Fault Tolerance</li>
+            <li>High Availability</li>
+            <li>Replication Strategies</li>
+        </ol>
+
+        <!-- Module 8 -->
+        <h2>Module 8: Security & Reliability</h2>
+        <ol>
+            <li>Authentication vs Authorization</li>
+            <li>Session Management</li>
+            <li>JWT</li>
+            <li>OAuth 2.0</li>
+            <li>OpenID Connect</li>
+            <li>Encryption and Hashing</li>
+            <li>Rate Limiting</li>
+            <li>Idempotency</li>
+            <li>Retry Mechanisms</li>
+            <li>Circuit Breaker</li>
+            <li>Disaster Recovery</li>
+            <li>Backup Strategies</li>
+        </ol>
+
+        <!-- Module 9 -->
+        <h2>Module 9: DevOps & Production Engineering</h2>
+        <ol>
+            <li>Linux Fundamentals</li>
+            <li>Docker</li>
+            <li>Kubernetes Fundamentals</li>
+            <li>CI/CD</li>
+            <li>Cloud Computing (AWS)</li>
+            <li>Reverse Proxy (Nginx)</li>
+            <li>Logging</li>
+            <li>Monitoring</li>
+            <li>Metrics and Tracing</li>
+            <li>Prometheus and Grafana</li>
+            <li>Deployment Strategies</li>
+        </ol>
+
+        <!-- Module 10 -->
+        <h2>Module 10: System Design Interview Preparation</h2>
+        <h3>LLD Case Studies</h3>
+        <ul>
+            <li>Parking Lot</li>
+            <li>ATM Machine</li>
+            <li>Elevator System</li>
+            <li>Library Management</li>
+            <li>Food Ordering System</li>
+        </ul>
+
+        <h3>HLD Case Studies</h3>
+        <ul>
+            <li>URL Shortener (Bitly)</li>
+            <li>WhatsApp</li>
+            <li>Instagram</li>
+            <li>YouTube</li>
+            <li>Netflix</li>
+            <li>Uber</li>
+            <li>Amazon</li>
+            <li>Twitter/X</li>
+            <li>Notification System</li>
+            <li>Payment System</li>
+        </ul>
+
+        <!-- Recommended Learning Order -->
+        <h2>Recommended learning order</h2>
+        <h3>Your System Design roadmap</h3>
+        <ol>
+            <li>Networking Fundamentals</li>
+            <li>API Design & Communication</li>
+            <li>Database Design</li>
+            <li>Low-Level Design</li>
+            <li>High-Level Design</li>
+            <li>Scalability & Performance</li>
+            <li>Distributed Systems</li>
+            <li>Security & Reliability</li>
+            <li>DevOps & Production Engineering</li>
+            <li>Real-World System Design Case Studies</li>
+        </ol>
+    </div>
+
+</body>
+</html>
