@@ -3,11 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JS-Array - intro</title>
-
+    <title>JavaScript Arrays - Intro</title>
+    <!-- Link to your CSS file -->
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <header>
+      <h1>JavaScript Arrays: Introduction</h1>
+      <p>
+        Open your browser's Developer Tools (F12 or Right-Click -> Inspect) and
+        go to the <strong>Console</strong> to see the output of all three JS
+        files!
+      </p>
+    </header>
+
+    <main>
+      <!-- Theory Section 1 -->
+      <section class="card">
+        <h2>1. App Introduction (_01_app.js)</h2>
+        <p>
+          <strong>Theory:</strong> This file sets up the basic foundation of our
+          application. It usually contains the initial console logs, variable
+          declarations, or basic configurations needed before we start working
+          with data structures like arrays.
+        </p>
+      </section>
+
+      <!-- Theory Section 2 -->
+      <section class="card">
+        <h2>2. Arrays are Mutable (_02_array_are_mutable.js)</h2>
+        <p>
+          <strong>Theory:</strong> In JavaScript, arrays are <em>mutable</em>.
+          This means that when you perform operations on an array (like adding
+          or removing elements), it changes the original array in memory. This
+          file demonstrates how methods like <code>push()</code>,
+          <code>pop()</code>, or <code>splice()</code> modify the original array
+          directly.
+        </p>
+      </section>
+
+      <!-- Theory Section 3 -->
+      <section class="card">
+        <h2>3. Array Methods (_03_array_methods.js)</h2>
+        <p>
+          <strong>Theory:</strong> JavaScript provides built-in methods to
+          manipulate and iterate over arrays. This file covers essential methods
+          like <code>map()</code>, <code>filter()</code>, and
+          <code>reduce()</code>. Unlike mutating methods, these often return a
+          <em>new</em> array, leaving the original array intact.
+        </p>
+      </section>
+    </main>
+
+    <!--
+        LINKING ALL JS FILES
+        Placing them at the bottom ensures the HTML is loaded before the scripts run.
+        All console.logs from these files will appear in a single terminal (console).
+    -->
+    <script src="_01_app.js"></script>
+    <script src="_02_array_are_mutable.js"></script>
     <script src="_03_array_methods.js"></script>
   </body>
 </html>
