@@ -102,6 +102,9 @@ web-development/
 │   ├── 00 Phase 1 and 2/            # Operators, conditionals, logical ops,
 │   │                                           # truthy/falsy, switch, alerts & prompts
 │   ├── 02 Phase 3/                             # String methods and practice
+│   ├── 03 phase 4/                             # For loops & problem solving
+│   │   ├── 01 for loop/                        # for loop examples & counters
+│   │   └── 02 problem solving/                 # odd/even number printing
 │   ├── index.html                              # Demo entry point (loads a JS file)
 │   └── README.md                               # Detailed JS module guide
 ├── 04 Projects/                                # Resume-worthy projects (starter templates)
@@ -168,6 +171,13 @@ Phase 1 & 2 fundamentals, each in its own numbered folder:
 | `05 Truthy and falsey value` | Falsy vs truthy values |
 | `06 Swtich statement` | `switch` / `case` / `break` / `default`, multi-case matching |
 | `07 Alerts and prompts` | `alert`, `prompt`, `console.log/error/warn`, template literals |
+
+**Phase 4 — Loops & Problem Solving** (`03 phase 4/`):
+
+| Folder | Topic |
+|--------|-------|
+| `01 for loop` | `for` loop (forward & reverse), counters |
+| `02 problem solving` | Print odd/even numbers forward & backward |
 
 > 📘 See [`03 JavaScript/README.md`](./03%20JavaScript/README.md) for the full JavaScript module guide, concepts, and run instructions.
 
