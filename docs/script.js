@@ -32,8 +32,30 @@
     requestAnimationFrame(step);
   };
 
+  // Scroll progress bar
+  const progressBar = document.getElementById('scrollProgress');
+  const updateProgress = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    if (progressBar) progressBar.style.width = pct + '%';
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Back to top
+  const backToTop = document.getElementById('backToTop');
+  const toggleBackToTop = () => {
+    if (!backToTop) return;
+    if (window.scrollY > 400) backToTop.classList.add('show');
+    else backToTop.classList.remove('show');
+  };
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
+  if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
   // Reveal on scroll
-  const revealEls = document.querySelectorAll('.tl-item, .card, .project-card, .stack-item, .step, .stat');
+  const revealEls = document.querySelectorAll('.tl-item, .card, .project-card, .stack-item, .step, .stat, .update-card');
   revealEls.forEach((el, i) => {
     el.classList.add('reveal');
     el.style.transitionDelay = (i % 6) * 60 + 'ms';
