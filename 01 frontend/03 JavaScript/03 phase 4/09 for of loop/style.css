@@ -1,0 +1,700 @@
+/* ============================================================
+   style.css — Dark Shaded Responsive Webpage with Glow Effects
+   Author: You
+   ============================================================ */
+
+/* ---------- 1. ROOT VARIABLES ---------- */
+:root {
+  /* Colors */
+  --bg-dark: #05060a;
+  --bg-darker: #020306;
+  --bg-panel: #0d1018;
+  --bg-panel-2: #131826;
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  --text-main: #e8ecf5;
+  --text-muted: #8b93a7;
+  --text-dim: #5a6172;
+
+  /* Accent / Glow */
+  --accent: #6c5ce7;
+  --accent-2: #00e5ff;
+  --accent-3: #ff2e97;
+  --glow-accent: rgba(108, 92, 231, 0.55);
+  --glow-cyan: rgba(0, 229, 255, 0.45);
+
+  /* Sizing */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --max-width: 1200px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 24px var(--glow-accent), 0 0 60px rgba(108, 92, 231, 0.25);
+}
+
+/* ---------- 2. RESET ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family:
+    "Inter",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-main);
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(
+      1000px 600px at 12% -10%,
+      rgba(108, 92, 231, 0.2),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 88% 0%,
+      rgba(0, 229, 255, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 700px at 50% 110%,
+      rgba(255, 46, 151, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+a {
+  color: var(--accent-2);
+  text-decoration: none;
+  transition:
+    color var(--transition),
+    text-shadow var(--transition);
+}
+
+a:hover {
+  color: #7df0ff;
+  text-shadow: 0 0 12px var(--glow-cyan);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- 3. SCROLLBAR ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg-darker);
+}
+::-webkit-scrollbar-thumb:hover {
+  box-shadow: 0 0 14px var(--glow-accent);
+}
+
+/* ---------- 4. LAYOUT HELPERS ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+  position: relative;
+}
+
+/* ---------- 5. TYPOGRAPHY ---------- */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    var(--accent-2) 55%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 26px rgba(108, 92, 231, 0.45));
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  color: var(--text-main);
+}
+
+h3 {
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  color: var(--text-main);
+}
+
+p {
+  color: var(--text-muted);
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+}
+
+.text-glow {
+  text-shadow:
+    0 0 8px rgba(0, 229, 255, 0.7),
+    0 0 24px rgba(108, 92, 231, 0.6),
+    0 0 48px rgba(108, 92, 231, 0.35);
+}
+
+/* ---------- 6. NAVBAR ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(5, 6, 10, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.navbar .logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  text-shadow: 0 0 18px var(--glow-accent);
+}
+
+.navbar ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.2rem);
+  flex-wrap: wrap;
+}
+
+.navbar ul a {
+  position: relative;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding-block: 0.35rem;
+}
+
+.navbar ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px var(--glow-accent);
+  transition: width var(--transition);
+}
+
+.navbar ul a:hover,
+.navbar ul a.active {
+  color: #ffffff;
+  text-shadow: 0 0 14px var(--glow-cyan);
+}
+
+.navbar ul a:hover::after,
+.navbar ul a.active::after {
+  width: 100%;
+}
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: all var(--transition);
+}
+
+.nav-toggle:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px var(--glow-accent);
+}
+
+/* ---------- 7. HERO ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4rem);
+  padding-block: clamp(3rem, 10vw, 7rem);
+  text-align: left;
+}
+
+.hero-content p {
+  max-width: 55ch;
+  margin-top: 1.2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* ---------- 8. BUTTONS (GLOW) ---------- */
+.btn {
+  --btn-bg: linear-gradient(135deg, var(--accent), #8f7bff);
+  --btn-glow: var(--glow-accent);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: var(--btn-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    filter var(--transition);
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.5),
+    0 0 0 rgba(0, 0, 0, 0);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.55) 60deg,
+    transparent 120deg
+  );
+  opacity: 0;
+  transition: opacity var(--transition);
+  z-index: -1;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.6),
+    0 0 30px var(--btn-glow),
+    0 0 70px var(--btn-glow);
+  filter: brightness(1.1);
+}
+
+.btn:hover::before {
+  opacity: 0.45;
+  animation: spin 2.2s linear infinite;
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn-outline {
+  --btn-bg: transparent;
+  color: var(--accent-2);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  --btn-glow: var(--glow-cyan);
+}
+
+.btn-outline:hover {
+  color: #ffffff;
+  background: rgba(0, 229, 255, 0.08);
+}
+
+/* ---------- 9. CARDS (GLOW ON HOVER) ---------- */
+.card,
+.glass-card {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.012)
+  );
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.card::after,
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    var(--accent-2),
+    transparent 40%,
+    var(--accent-3)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.card:hover,
+.glass-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(108, 92, 231, 0.4);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.65),
+    0 0 40px var(--glow-accent);
+}
+
+.card:hover::after,
+.glass-card:hover::after {
+  opacity: 1;
+}
+
+/* ---------- 10. GRID ---------- */
+.grid {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+/* ---------- 11. INPUTS (GLOW FOCUS) ---------- */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-dim);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent-2);
+  background: rgba(0, 229, 255, 0.04);
+  box-shadow:
+    0 0 0 3px rgba(0, 229, 255, 0.12),
+    0 0 22px var(--glow-cyan);
+}
+
+/* ---------- 12. DIVIDER ---------- */
+.divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.55;
+  box-shadow: 0 0 18px var(--glow-accent);
+  margin-block: 2rem;
+}
+
+/* ---------- 13. FOOTER ---------- */
+.footer {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--border-color);
+  background: rgba(2, 3, 6, 0.85);
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: var(--text-muted);
+}
+
+/* ---------- 14. BACKGROUND GLOW ORBS ---------- */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.55;
+  animation: float 14s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, var(--accent), transparent 70%);
+}
+
+.orb-2 {
+  width: 420px;
+  height: 420px;
+  bottom: -160px;
+  right: -120px;
+  background: radial-gradient(circle, var(--accent-2), transparent 70%);
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 300px;
+  height: 300px;
+  top: 45%;
+  left: 55%;
+  background: radial-gradient(circle, var(--accent-3), transparent 70%);
+  animation-delay: -9s;
+  opacity: 0.35;
+}
+
+/* ---------- 15. ANIMATIONS ---------- */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(30px, -40px, 0) scale(1.08);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 18px var(--glow-accent);
+  }
+  50% {
+    box-shadow:
+      0 0 42px var(--glow-accent),
+      0 0 80px rgba(108, 92, 231, 0.35);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ---------- 16. RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .hero {
+    text-align: center;
+    justify-items: center;
+  }
+  .hero-content p {
+    margin-inline: auto;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  /* Mobile navbar */
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .navbar ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1.25rem 1.25rem;
+    background: rgba(5, 6, 10, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      max-height var(--transition),
+      opacity var(--transition),
+      padding var(--transition);
+  }
+
+  .navbar ul.open {
+    max-height: 420px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar ul li {
+    width: 100%;
+  }
+
+  .navbar ul a {
+    display: block;
+    padding: 0.85rem 0.25rem;
+    font-size: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .orb {
+    filter: blur(70px);
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: clamp(1.7rem, 9vw, 2.4rem);
+  }
+  .section {
+    padding-block: 2.5rem;
+  }
+  .card,
+  .glass-card {
+    border-radius: var(--radius-md);
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+}
+
+/* ---------- 17. ACCESSIBILITY ---------- */
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
