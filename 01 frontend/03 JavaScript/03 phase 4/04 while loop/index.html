@@ -3,13 +3,735 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>js-nested-loop</title>
+    <title>JSLaunch — Build Faster. Ship Smarter.</title>
 
     <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <h2>this is while loop</h2>
 
-    <script src="_01_intro_to_while_loop.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <header>
+      <!-- ===== Navbar ===== -->
+      <nav class="navbar">
+        <div class="container nav-inner">
+          <a href="#hero" class="logo">
+            <i class="fa-brands fa-js"></i> JS<span>Launch</span>
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+
+          <a href="#cta" class="btn btn-primary">Get Started</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ===== Hero ===== -->
+      <section id="hero" class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <span class="badge">
+              <i class="fa-solid fa-bolt"></i> Powered by JavaScript
+            </span>
+
+            <h1>Build Faster.<br />Ship Smarter.</h1>
+
+            <p>
+              JSLaunch gives your team the tools, templates and components to
+              turn ideas into production-ready products — without the
+              boilerplate.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#pricing" class="btn btn-primary">
+                <i class="fa-solid fa-rocket"></i> Start Free Trial
+              </a>
+              <a href="#features" class="btn btn-outline">
+                <i class="fa-solid fa-circle-play"></i> Watch Demo
+              </a>
+            </div>
+
+            <ul class="hero-highlights">
+              <li><i class="fa-solid fa-check"></i> No credit card required</li>
+              <li><i class="fa-solid fa-check"></i> 14-day free trial</li>
+              <li><i class="fa-solid fa-check"></i> Cancel anytime</li>
+            </ul>
+          </div>
+
+          <div class="hero-image">
+            <img
+              src="https://picsum.photos/seed/jslaunch-hero/640/480"
+              alt="Dashboard preview of the JSLaunch platform"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Features ===== -->
+      <section id="features" class="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Features</span>
+            <h2>Everything you need to launch</h2>
+            <p>
+              A carefully crafted toolkit that removes the boring parts of
+              building modern web apps.
+            </p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card feature-card">
+              <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+              <h3>Lightning Fast</h3>
+              <p>
+                Zero-config bundling and instant hot reload keep your feedback
+                loop measured in milliseconds.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3>Secure by Default</h3>
+              <p>
+                Built-in sanitization, CSP headers and dependency scanning so
+                you can ship with confidence.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="icon"><i class="fa-solid fa-mobile-screen"></i></div>
+              <h3>Fully Responsive</h3>
+              <p>
+                Every component adapts gracefully from a 320px phone to an
+                ultrawide monitor — no extra work.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="icon"><i class="fa-solid fa-code"></i></div>
+              <h3>Clean Code</h3>
+              <p>
+                Readable, well-documented modules that are easy to extend,
+                refactor and hand off to your team.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="icon"><i class="fa-solid fa-palette"></i></div>
+              <h3>Themeable</h3>
+              <p>
+                Swap colors, fonts and spacing with CSS custom properties — no
+                rebuild or recompile required.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="icon"><i class="fa-solid fa-headset"></i></div>
+              <h3>Real Support</h3>
+              <p>
+                Talk to actual engineers, not bots. Average first response time
+                under two hours.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Services ===== -->
+      <section id="services" class="services">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Services</span>
+            <h2>How we help you grow</h2>
+            <p>From the first prototype to your millionth user.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card service-card">
+              <span class="service-number">01</span>
+              <h3>Product Strategy</h3>
+              <p>
+                We map your users' journey and define the smallest possible
+                release that delivers real value.
+              </p>
+              <a href="#contact" class="link-arrow">
+                Learn more <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </article>
+
+            <article class="card service-card">
+              <span class="service-number">02</span>
+              <h3>Frontend Development</h3>
+              <p>
+                Accessible, performant interfaces built with semantic HTML and
+                modern, vanilla JavaScript.
+              </p>
+              <a href="#contact" class="link-arrow">
+                Learn more <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </article>
+
+            <article class="card service-card">
+              <span class="service-number">03</span>
+              <h3>Performance Audits</h3>
+              <p>
+                A full Core Web Vitals review with a prioritized list of fixes
+                you can implement immediately.
+              </p>
+              <a href="#contact" class="link-arrow">
+                Learn more <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Statistics ===== -->
+      <section id="stats" class="stats">
+        <div class="container">
+          <div class="grid grid-4">
+            <div class="stat">
+              <h3 class="stat-number" data-target="12000">0</h3>
+              <p>Happy Developers</p>
+            </div>
+            <div class="stat">
+              <h3 class="stat-number" data-target="450">0</h3>
+              <p>Projects Launched</p>
+            </div>
+            <div class="stat">
+              <h3 class="stat-number" data-target="99">0</h3>
+              <p>% Uptime</p>
+            </div>
+            <div class="stat">
+              <h3 class="stat-number" data-target="24">0</h3>
+              <p>Hour Support</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Gallery ===== -->
+      <section id="gallery" class="gallery">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Gallery</span>
+            <h2>Made with JSLaunch</h2>
+            <p>A small selection of interfaces built by our community.</p>
+          </div>
+
+          <div class="grid grid-3 gallery-grid">
+            <figure class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/js-gallery-1/600/400"
+                alt="Analytics dashboard interface"
+              />
+              <figcaption>Analytics Dashboard</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/js-gallery-2/600/400"
+                alt="E-commerce storefront interface"
+              />
+              <figcaption>E-commerce Storefront</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/js-gallery-3/600/400"
+                alt="SaaS pricing page interface"
+              />
+              <figcaption>SaaS Pricing Page</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/js-gallery-4/600/400"
+                alt="Mobile banking app interface"
+              />
+              <figcaption>Mobile Banking App</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/js-gallery-5/600/400"
+                alt="Portfolio website interface"
+              />
+              <figcaption>Developer Portfolio</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/js-gallery-6/600/400"
+                alt="Admin panel interface"
+              />
+              <figcaption>Admin Panel</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Team ===== -->
+      <section id="team" class="team">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Our Team</span>
+            <h2>Meet the people behind it</h2>
+            <p>Engineers, designers and one very opinionated rubber duck.</p>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card team-card">
+              <img
+                src="https://picsum.photos/seed/team-1/300/300"
+                alt="Portrait of Ayesha Khan"
+              />
+              <h3>Ayesha Khan</h3>
+              <p class="role">Lead Frontend Engineer</p>
+              <div class="socials">
+                <a href="#" aria-label="Ayesha on GitHub"
+                  ><i class="fa-brands fa-github"></i
+                ></a>
+                <a href="#" aria-label="Ayesha on LinkedIn"
+                  ><i class="fa-brands fa-linkedin-in"></i
+                ></a>
+              </div>
+            </article>
+
+            <article class="card team-card">
+              <img
+                src="https://picsum.photos/seed/team-2/300/300"
+                alt="Portrait of Marcus Lee"
+              />
+              <h3>Marcus Lee</h3>
+              <p class="role">Product Designer</p>
+              <div class="socials">
+                <a href="#" aria-label="Marcus on GitHub"
+                  ><i class="fa-brands fa-github"></i
+                ></a>
+                <a href="#" aria-label="Marcus on LinkedIn"
+                  ><i class="fa-brands fa-linkedin-in"></i
+                ></a>
+              </div>
+            </article>
+
+            <article class="card team-card">
+              <img
+                src="https://picsum.photos/seed/team-3/300/300"
+                alt="Portrait of Sofia Ramos"
+              />
+              <h3>Sofia Ramos</h3>
+              <p class="role">Backend Architect</p>
+              <div class="socials">
+                <a href="#" aria-label="Sofia on GitHub"
+                  ><i class="fa-brands fa-github"></i
+                ></a>
+                <a href="#" aria-label="Sofia on LinkedIn"
+                  ><i class="fa-brands fa-linkedin-in"></i
+                ></a>
+              </div>
+            </article>
+
+            <article class="card team-card">
+              <img
+                src="https://picsum.photos/seed/team-4/300/300"
+                alt="Portrait of Daniel Okafor"
+              />
+              <h3>Daniel Okafor</h3>
+              <p class="role">Developer Advocate</p>
+              <div class="socials">
+                <a href="#" aria-label="Daniel on GitHub"
+                  ><i class="fa-brands fa-github"></i
+                ></a>
+                <a href="#" aria-label="Daniel on LinkedIn"
+                  ><i class="fa-brands fa-linkedin-in"></i
+                ></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Testimonials ===== -->
+      <section id="testimonials" class="testimonials">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Testimonials</span>
+            <h2>Loved by developers</h2>
+            <p>Here's what teams say after switching to JSLaunch.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <figure class="card testimonial-card">
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <blockquote>
+                "We cut our build setup from three days to about twenty minutes.
+                The documentation alone is worth the price."
+              </blockquote>
+              <figcaption>
+                <img src="https://picsum.photos/seed/client-1/80/80" alt="" />
+                <div>
+                  <strong>Priya Nair</strong>
+                  <span>CTO, Northwind Labs</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="card testimonial-card">
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <blockquote>
+                "Clean, predictable code. My team actually enjoys doing code
+                reviews again — that's a first."
+              </blockquote>
+              <figcaption>
+                <img src="https://picsum.photos/seed/client-2/80/80" alt="" />
+                <div>
+                  <strong>Tom Becker</strong>
+                  <span>Engineering Manager, Loop</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="card testimonial-card">
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+              </div>
+              <blockquote>
+                "Support replied in under an hour with an actual fix, not a
+                canned response. Rare these days."
+              </blockquote>
+              <figcaption>
+                <img src="https://picsum.photos/seed/client-3/80/80" alt="" />
+                <div>
+                  <strong>Elena Rossi</strong>
+                  <span>Founder, Studio Nova</span>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Pricing ===== -->
+      <section id="pricing" class="pricing">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Pricing</span>
+            <h2>Simple, honest pricing</h2>
+            <p>Start free. Upgrade when you're ready.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card price-card">
+              <h3>Starter</h3>
+              <p class="price"><span>$0</span>/month</p>
+              <p class="price-desc">For side projects and learning.</p>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i> 1 project</li>
+                <li><i class="fa-solid fa-check"></i> Community support</li>
+                <li><i class="fa-solid fa-check"></i> Core components</li>
+                <li class="muted">
+                  <i class="fa-solid fa-xmark"></i> Analytics
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn-outline">Choose Starter</a>
+            </article>
+
+            <article class="card price-card featured">
+              <span class="ribbon">Most Popular</span>
+              <h3>Pro</h3>
+              <p class="price"><span>$29</span>/month</p>
+              <p class="price-desc">For freelancers and small teams.</p>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i> Unlimited projects</li>
+                <li><i class="fa-solid fa-check"></i> Priority support</li>
+                <li><i class="fa-solid fa-check"></i> All components</li>
+                <li><i class="fa-solid fa-check"></i> Analytics dashboard</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary">Choose Pro</a>
+            </article>
+
+            <article class="card price-card">
+              <h3>Enterprise</h3>
+              <p class="price"><span>$99</span>/month</p>
+              <p class="price-desc">For organisations at scale.</p>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i> Everything in Pro</li>
+                <li><i class="fa-solid fa-check"></i> Dedicated engineer</li>
+                <li><i class="fa-solid fa-check"></i> SSO &amp; audit logs</li>
+                <li><i class="fa-solid fa-check"></i> 99.9% SLA</li>
+              </ul>
+              <a href="#contact" class="btn btn-outline">Contact Sales</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FAQ ===== -->
+      <section id="faq" class="faq">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">FAQ</span>
+            <h2>Frequently asked questions</h2>
+            <p>Can't find your answer? Drop us a line below.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Do I need to know JavaScript to use this?</summary>
+              <p>
+                Basic HTML and CSS are enough to get started. If you're learning
+                JavaScript, the source files are heavily commented and easy to
+                follow.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is there a free plan?</summary>
+              <p>
+                Yes — the Starter plan is free forever and includes one project
+                plus access to all core components.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can I use it for client work?</summary>
+              <p>
+                Absolutely. Every paid plan includes a commercial license for
+                unlimited client projects.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What happens when my trial ends?</summary>
+              <p>
+                Your account automatically drops to the free Starter plan. No
+                charge, no data loss — you can upgrade again at any time.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Do you offer refunds?</summary>
+              <p>
+                Yes, we offer a no-questions-asked 30-day refund on all annual
+                plans.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CTA ===== -->
+      <section id="cta" class="cta">
+        <div class="container cta-inner">
+          <h2>Ready to launch your next project?</h2>
+          <p>Join 12,000+ developers building faster with JSLaunch.</p>
+          <div class="hero-actions">
+            <a href="#pricing" class="btn btn-light">
+              <i class="fa-solid fa-rocket"></i> Start Free Trial
+            </a>
+            <a href="#contact" class="btn btn-outline-light">Talk to Sales</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section id="contact" class="contact">
+        <div class="container contact-inner">
+          <div class="contact-info">
+            <span class="section-tag">Contact</span>
+            <h2>Let's build something together</h2>
+            <p>
+              Tell us about your project and we'll get back to you within one
+              business day.
+            </p>
+
+            <ul class="contact-details">
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <a href="mailto:hello@jslaunch.dev">hello@jslaunch.dev</a>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:+15551234567">+1 (555) 123-4567</a>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                42 Script Street, Suite 200, San Francisco, CA
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" action="#" method="post">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Jane Doe"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="jane@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                placeholder="Project enquiry"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell us a bit about your project..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== Newsletter ===== -->
+      <section id="newsletter" class="newsletter">
+        <div class="container newsletter-inner">
+          <div>
+            <h2>Stay in the loop</h2>
+            <p>
+              Monthly tips, new components and release notes. No spam, ever.
+            </p>
+          </div>
+
+          <form class="newsletter-form" action="#" method="post">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <!-- ===== Footer ===== -->
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <i class="fa-brands fa-js"></i> JS<span>Launch</span>
+          </a>
+          <p>
+            Tools and components that help you ship better JavaScript, faster.
+          </p>
+          <div class="socials">
+            <a href="#" aria-label="GitHub"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <a href="#" aria-label="YouTube"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+            <a href="#" aria-label="Discord"
+              ><i class="fa-brands fa-discord"></i
+            ></a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Product">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Company">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#team">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Resources">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2025 JSLaunch. All rights reserved.</p>
+          <p>Built with HTML, CSS &amp; JavaScript.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="_02_forward_numbering.js"></script>
   </body>
 </html>
