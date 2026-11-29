@@ -1,38 +1,17 @@
-// 1. Defining the object of objects
-const classInfo = {
+const classinfo = {
   aman: {
     grade: "A+",
-    city: "Delhi"
+    city: " delhi"
   },
   shradha: {
-    grade: "A",
-    city: "Pune"
+    grade: "O+",
+    city: " goa"
   },
   karan: {
-    grade: "O",
-    city: "Mumbai"
+    grade: "O+",
+    city: "mumbai"
   }
 };
-
-// 2. Printing the entire object
-console.log(classInfo);
-
-// 3. Accessing nested properties (Dot Notation)
-console.log("Aman's grade is:", classInfo.aman.grade);
-// Output: Aman's grade is: A+
-
-// 4. Accessing nested properties (Bracket Notation)
-console.log("Shradha's city is:", classInfo["shradha"]["city"]);
-// Output: Shradha's city is: Pune
-
-// 5. Updating a nested property
-classInfo.karan.grade = "A+";
-console.log("Karan's updated info:", classInfo.karan);
-// Output: { grade: 'A+', city: 'Mumbai' }
-
-// 6. Adding a new nested object
-classInfo.smriti = {
-  grade: "B+",
-  city: "Bangalore"
-};
-console.log("Final class info:", classInfo);
+console.log(classinfo);
+console.log(classinfo.karan);
+console.log(classinfo.karan.city);
