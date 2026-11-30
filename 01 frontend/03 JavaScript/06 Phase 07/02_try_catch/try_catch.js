@@ -4,9 +4,9 @@ console.log("hello_01");
 /*
 the basic syntax of the try and catch is:
 
-try{
+try{ -> this through error
 // do something
-}catch{
+}catch{ --> this catch the error and do somthing   | (e)-> this is the error that is catched
 // do something
 }
 
@@ -14,8 +14,9 @@ try{
 */
 try {
   console.log(a);
-} catch {
+} catch (err) {
   console.log("caught error...a is not defined ");
+  console.log(error);
 }
 
 console.log("hello_02");
