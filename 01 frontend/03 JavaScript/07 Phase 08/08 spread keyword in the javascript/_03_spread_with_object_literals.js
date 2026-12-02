@@ -15,3 +15,5 @@ let dataCopy = {
 let _arr = [1, 2, 3, 4, 5];
 let _obj = { ..._arr };
 console.log(_obj);
+
+let _obj_02 = { ..."hi shubham" };
