@@ -4,3 +4,6 @@ console.log(...arr);
 
 let str = "Hello World";
 console.log(...str);
+
+console.log(..."Hello World");
+console.log(...[1, 2, 3, 4, 5]);
