@@ -6,6 +6,7 @@ const student = {
   username: "karan123",
   password: 1234
 };
+// this is called destructuring of object
 
 const { username: user, password: pass } = student;
 
