@@ -1,4 +1,7 @@
-let smallimages = document.getElementsByClassName("oldImg");
-for (let i = 0; i < smallimages.length; i++) {
-  console.dir(smallimages[i].src);
-}
+console.dir(document.querySelector("h1"));
+
+console.dir(document.querySelector("#description"));
+
+console.dir(document.querySelector(".oldImg"));
+
+console.dir(document.querySelectorAll("div a"));
