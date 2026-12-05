@@ -1,0 +1,42 @@
+body {
+  font-family: "Times New Roman", Times, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 50px;
+  background-color: #ffffff;
+}
+
+#color-display-text {
+  color: #00008b;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+#generate-btn {
+  padding: 4px 10px;
+  background-color: #f0f0f0;
+  border: 1px solid #888;
+  border-radius: 3px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+#generate-btn:hover {
+  background-color: #e0e0e0;
+}
+
+#color-box {
+  width: 600px;
+  height: 150px;
+  background-color: rgb(190, 225, 215);
+  border: 1px solid #333;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 10px;
+  box-sizing: border-box;
+}
