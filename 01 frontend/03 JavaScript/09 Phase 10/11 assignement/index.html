@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Practice Questions - Part 10</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>JS Practice Questions</h1>
+
+    <!-- Q1: Event Listeners -->
+    <section>
+      <h2>Qs1. Event Listeners Practice</h2>
+
+      <div class="event-box" id="hoverBox">
+        <strong>mouseout event:</strong> Hover over me, then move your mouse
+        away.
+      </div>
+
+      <div>
+        <strong>keypress event:</strong> Type in this box (Check console).
+        <input type="text" id="keypressInput" placeholder="Type here..." />
+      </div>
+
+      <div>
+        <strong>scroll event:</strong> Scroll inside the box below (Check
+        console).
+        <div class="scroll-box" id="scrollBox">
+          <p>Scroll down...</p>
+          <br /><br /><br /><br /><br /><br /><br /><br />
+          <p>Keep scrolling...</p>
+          <br /><br /><br /><br /><br /><br /><br /><br />
+          <p>You reached the bottom!</p>
+        </div>
+      </div>
+      <p class="note">
+        <em
+          >*Note: The 'load' event logs to the console automatically when the
+          page loads.*</em
+        >
+      </p>
+    </section>
+
+    <!-- Q2: Dynamic Button -->
+    <section>
+      <h2>Qs2. Dynamic Button</h2>
+      <p>This button was created entirely using JavaScript.</p>
+      <!-- The button will be injected here by JS -->
+      <div id="button-container"></div>
+    </section>
+
+    <!-- Q3: Real-time Input Validation -->
+    <section>
+      <h2>Qs3. Name Validator</h2>
+      <p>Type your name below (only letters and spaces are allowed).</p>
+
+      <input type="text" id="nameInput" placeholder="enter your name" />
+
+      <h2 id="displayHeading">Your name will appear here...</h2>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
