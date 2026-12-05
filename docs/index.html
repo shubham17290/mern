@@ -52,7 +52,7 @@
       <div class="container hero-inner">
         <div class="hero-badge">
           <span class="dot"></span>
-          Open Source · MIT Licensed · Zero Build Step · Updated for Phase 5/6
+          Open Source · MIT Licensed · Zero Build Step · Updated for Phase 11
         </div>
         <h1 class="hero-title">
           Forge Your Skills in<br />
@@ -60,8 +60,8 @@
         </h1>
         <p class="hero-sub">
           A complete, hands-on learning journal — every concept captured as a small, focused,
-          runnable file. From semantic HTML to JavaScript ES6+ loops &amp; problem solving,
-          Bootstrap 5 and beyond. Open in a browser and you're running.
+          runnable file. From semantic HTML to JavaScript ES6+ loops, DOM manipulation,
+          DOM events &amp; event bubbling, Bootstrap 5 and beyond. Open in a browser and you're running.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/shubham17290/mern" target="_blank" rel="noopener">
@@ -126,7 +126,15 @@
             <div class="tl-card">
               <span class="tl-phase">Phase 5</span>
               <h3>JavaScript ES6+</h3>
-              <p>Operators, control flow, DOM, truthy/falsy, switch, prompts &amp; loops.</p>
+              <p>Operators, control flow, DOM manipulation, DOM events, event listeners, keyboard &amp; form events, event bubbling, truthy/falsy, switch, prompts &amp; loops.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-phase">Phase 07–11</span>
+              <h3>Advanced JavaScript &amp; DOM</h3>
+              <p><code>this</code> &amp; arrow functions, array methods, DOM manipulation, DOM events, event bubbling &amp; todo app.</p>
             </div>
           </div>
           <div class="tl-item">
@@ -182,6 +190,11 @@
               <li>Alerts, prompts &amp; DOM</li>
               <li>For loops &amp; problem solving (Phase 4)</li>
               <li>Functions: parameters, sum 1→n, string concatenation (Phase 5/6)</li>
+              <li><code>this</code>, try/catch &amp; arrow functions (Phase 07)</li>
+              <li>Array methods: forEach, map, filter, reduce, spread/rest, destructuring (Phase 08)</li>
+              <li>DOM manipulation &amp; practice questions (Phase 09)</li>
+              <li>DOM events, listeners, keyboard/form events &amp; text editor (Phase 10)</li>
+              <li>Event bubbling &amp; todo application (Phase 11)</li>
             </ul>
             <a class="card-link" href="https://github.com/shubham17290/mern/tree/main/01%20frontend/03%20JavaScript" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">&rarr;</span></a>
           </article>
@@ -254,6 +267,64 @@
           <p>What landed in the repository most recently.</p>
         </div>
         <div class="updates">
+          <article class="update-card">
+            <div class="update-tag">Phase 11 · JavaScript</div>
+            <h3>Todo application: input &amp; Add Task button</h3>
+            <p>Added the todo application page with a heading, task input, Add Task button and sample list items (Eat, Sleep). The button click handler reads the input value, logs it, and clears the input.</p>
+            <ul class="update-list">
+              <li><code>10 Phase 11/02 todo application/index.html</code></li>
+              <li><code>10 Phase 11/02 todo application/script.js</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Phase 11 · JavaScript</div>
+            <h3>Event bubbling: div, ul &amp; li click handlers</h3>
+            <p>Added event bubbling practice on nested div, ul and li elements — click handlers log which element was clicked, and <code>stopPropagation()</code> on ul and li stops the event from reaching its ancestors.</p>
+            <ul class="update-list">
+              <li><code>10 Phase 11/01 event bubbling/index.html</code></li>
+              <li><code>10 Phase 11/01 event bubbling/script.js</code></li>
+              <li><code>10 Phase 11/01 event bubbling/style.css</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Phase 10 · JavaScript</div>
+            <h3>DOM events, form events &amp; text editor</h3>
+            <p>Added DOM events practice across event listeners, <code>this</code> in event listeners, keyboard events, form &amp; more events, extracting form data, a text editor that logs toolbar commands and editor content on submit, plus the assignment questions (events, dynamic button, input validation).</p>
+            <ul class="update-list">
+              <li><code>09 Phase 10/01 dom events/</code> — <code>04 event listeners/</code></li>
+              <li><code>09 Phase 10/05 this in the event listeners/</code> — <code>06 keyboard events/</code></li>
+              <li><code>09 Phase 10/07 form event/</code> — <code>09 more events/</code></li>
+              <li><code>09 Phase 10/10 text editor/</code></li>
+              <li><code>09 Phase 10/11 assignement/</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Phase 09 · JavaScript</div>
+            <h3>DOM manipulation &amp; practice questions</h3>
+            <p>Added DOM manipulation practice with a styled page and assets, plus the JS Part 9 practice question and answer PDFs.</p>
+            <ul class="update-list">
+              <li><code>08 Phase 09/01 DOM manupulation/</code></li>
+              <li><code>08 Phase 09/02 practice question/</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Phase 08 · JavaScript</div>
+            <h3>Array methods: map, filter, reduce &amp; more</h3>
+            <p>Added array-method practice: forEach, map, filter, every, some and reduce, plus default parameters, spread, rest and destructuring.</p>
+            <ul class="update-list">
+              <li><code>07 Phase 08/01 for each function or loop/</code> — <code>06 reduce method/</code></li>
+              <li><code>07 Phase 08/07 default parameter/</code> — <code>10 Destructuring/</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Phase 07 · JavaScript</div>
+            <h3><code>this</code> keyword, arrow functions &amp; assignment</h3>
+            <p>Added <code>this</code> in JS, try/catch, arrow functions and <code>this</code> with arrow functions, closing with the Phase 07 assignment.</p>
+            <ul class="update-list">
+              <li><code>06 Phase 07/01_this_key_word_in_js/</code> — <code>04 this with arrow function/</code></li>
+              <li><code>06 Phase 07/06 assignment/</code></li>
+            </ul>
+          </article>
           <article class="update-card">
             <div class="update-tag">Phase 5/6 · JavaScript</div>
             <h3>Functions: sum 1→n &amp; string concatenation</h3>
