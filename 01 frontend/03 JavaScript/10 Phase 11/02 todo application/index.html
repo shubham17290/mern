@@ -4,17 +4,27 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JS</title>
+    <title>Professional Todo App</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Todo App</h1>
-    <input placeholder="enter your task" />
-    <button>Add Task</button>
-    <ul>
-      <li>Eat</li>
-      <li>Sleep</li>
-    </ul>
+    <div class="todo-container">
+      <h1>My Todo List</h1>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Enter a new task..."
+          autocomplete="off"
+        />
+        <button id="addBtn">Add Task</button>
+      </div>
+
+      <!-- The list is now empty, JavaScript will handle the items -->
+      <ul id="todoList"></ul>
+    </div>
+
     <script src="script.js"></script>
   </body>
 </html>
