@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Text Editor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <form action="#" method="post">
+      <div class="form-group">
+        <label for="user">Author Name</label>
+        <input
+          type="text"
+          id="user"
+          name="name"
+          placeholder="Enter your name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Document Editor</label>
+
+        <!-- Editor Wrapper -->
+        <div class="editor-wrapper">
+          <!-- Toolbar -->
+          <div class="editor-toolbar">
+            <button type="button" data-command="bold" title="Bold">
+              <b>B</b>
+            </button>
+            <button type="button" data-command="italic" title="Italic">
+              <i>I</i>
+            </button>
+            <button type="button" data-command="underline" title="Underline">
+              <u>U</u>
+            </button>
+            <div class="divider"></div>
+            <button
+              type="button"
+              data-command="insertUnorderedList"
+              title="Bullet List"
+            >
+              • List
+            </button>
+            <button
+              type="button"
+              data-command="insertOrderedList"
+              title="Numbered List"
+            >
+              1. List
+            </button>
+            <div class="divider"></div>
+            <button
+              type="button"
+              data-command="removeFormat"
+              title="Clear Formatting"
+            >
+              Clear
+            </button>
+          </div>
+
+          <!-- Editable Area -->
+          <div
+            id="editor"
+            class="editor-area"
+            contenteditable="true"
+            placeholder="Write your document here..."
+          ></div>
+
+          <!-- Hidden input to pass data on form submit -->
+          <input type="hidden" name="content" id="hidden-content" />
+        </div>
+      </div>
+
+      <button type="submit">Save Document</button>
+    </form>
+
+    <script src="script.js"></script>
+  </body>
+</html>
