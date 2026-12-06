@@ -1,0 +1,89 @@
+/* General Page Styling */
+body {
+  text-align: center;
+  background-color: #fcfcfc;
+  font-family: "Arial", sans-serif;
+  margin: 0;
+  padding-top: 40px;
+  /* Added transition so the red game-over flash fades out smoothly */
+  transition: background-color 0.3s ease;
+}
+
+/* Text Styling */
+h1 {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+h2 {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 40px;
+  font-weight: normal;
+}
+
+/* Layout for the 4 buttons */
+.btn-container {
+  display: grid;
+  grid-template-columns: 180px 180px;
+  grid-template-rows: 180px 180px;
+  gap: 20px;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Base styling for all buttons */
+.btn {
+  border: 6px solid black;
+  border-radius: 35px;
+  cursor: pointer;
+  font-size: 0; /* Hides the numbers (1, 2, 3, 4) inside the boxes */
+
+  /* FIXED: Added background-color and box-shadow to transition for smooth flashing */
+  transition:
+    background-color 0.1s,
+    box-shadow 0.1s,
+    transform 0.1s;
+}
+
+/* Button Colors (IDs) */
+#red {
+  background-color: #d95376; /* Muted Pink/Red */
+}
+
+#teal {
+  background-color: #5ba4b5; /* Muted Teal */
+}
+
+#orange {
+  background-color: #f29c48; /* Orange */
+}
+
+#blue {
+  background-color: #748cf0; /* Periwinkle Blue */
+}
+
+/* FIXED: Flash Effect */
+.flash {
+  /* !important forces this color to override the ID colors above */
+  background-color: white !important;
+  box-shadow: 0 0 25px white;
+  transform: scale(1.05); /* Slight zoom effect makes it pop */
+}
+
+/* Optional: Give a visual cue when the user clicks down on a button */
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive Design for smaller screens (Mobile) */
+@media (max-width: 500px) {
+  .btn-container {
+    grid-template-columns: 140px 140px;
+    grid-template-rows: 140px 140px;
+    gap: 15px;
+  }
+}
