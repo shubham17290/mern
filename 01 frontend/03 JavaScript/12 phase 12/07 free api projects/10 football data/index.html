@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Competitions</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>⚽ Football Hub</h1>
+      <p>Explore the top football competitions around the world.</p>
+
+      <button id="refresh-btn">Refresh Leagues 🔄</button>
+    </header>
+
+    <main>
+      <!-- Loading State -->
+      <div id="loading" class="hidden">Fetching league data...</div>
+
+      <!-- Error/Warning State -->
+      <div id="api-warning" class="hidden"></div>
+
+      <!-- Grid for Competition Cards -->
+      <div id="competitions-grid" class="grid"></div>
+    </main>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
