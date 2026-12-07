@@ -1,0 +1,161 @@
+/* --- GLOBAL STYLES --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* --- HEADER --- */
+header {
+  background-color: #ef5350; /* Classic Pokedex Red */
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+
+h1 span {
+  color: #ffcb05; /* Classic Pokemon Yellow */
+}
+
+/* --- MAIN & GRID --- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+#loading {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #ef5350;
+  margin-bottom: 20px;
+}
+
+.grid {
+  /* Feature: CSS Grid */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+/* --- POKEMON CARDS --- */
+.card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  /* Drop shadow on the pokemon sprite itself */
+  filter: drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.2));
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  text-transform: capitalize;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* --- TYPE BADGES --- */
+.type-badge {
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: capitalize;
+  color: white;
+  letter-spacing: 1px;
+  /* Default color */
+  background-color: #a8a878;
+}
+
+/* Dynamic Type Colors */
+.type-fire {
+  background-color: #f08030;
+}
+.type-water {
+  background-color: #6890f0;
+}
+.type-grass {
+  background-color: #78c850;
+}
+.type-electric {
+  background-color: #f8d030;
+  color: #333;
+}
+.type-psychic {
+  background-color: #f85888;
+}
+.type-poison {
+  background-color: #a040a0;
+}
+.type-bug {
+  background-color: #a8b820;
+}
+.type-normal {
+  background-color: #a8a878;
+}
+.type-fighting {
+  background-color: #c03028;
+}
+.type-rock {
+  background-color: #b8a038;
+}
+.type-ghost {
+  background-color: #705898;
+}
+.type-dragon {
+  background-color: #7038f8;
+}
+.type-fairy {
+  background-color: #ee99ac;
+}
+.type-ice {
+  background-color: #98d8d8;
+  color: #333;
+}
+.type-ground {
+  background-color: #e0c068;
+}
+.type-flying {
+  background-color: #a890f0;
+}
+.type-steel {
+  background-color: #b8b8d0;
+}
+.type-dark {
+  background-color: #705848;
+}
