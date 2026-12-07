@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fake Data Generator</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Employee Directory</h1>
+      <p>Generate mock user data for your next project.</p>
+
+      <div class="controls">
+        <!-- Number of users to generate -->
+        <select id="quantity-select">
+          <option value="6">6 Users</option>
+          <option value="12" selected>12 Users</option>
+          <option value="24">24 Users</option>
+        </select>
+
+        <button id="generate-btn">Generate Data ⚡</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="loading" class="hidden">Generating fake profiles...</div>
+      <div id="error-message" class="hidden"></div>
+
+      <!-- Grid for User Cards -->
+      <div id="user-grid" class="grid"></div>
+    </main>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
