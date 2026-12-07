@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paw-some Generator 🐶</title>
+    <!-- Link to the CSS file -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Paw-some Generator</h1>
+
+      <div class="controls">
+        <!-- Challenge: Dropdown for specific breeds -->
+        <select id="breed-select">
+          <option value="random">Random Breed</option>
+          <!-- Options will be populated by JS -->
+        </select>
+
+        <!-- Requirement: Big "Get Dog" button -->
+        <button id="get-dog-btn">Get Dog 🐾</button>
+      </div>
+
+      <div class="image-container">
+        <p id="loading">Fetching a good boy...</p>
+        <img id="dog-image" alt="A cute dog" src="" />
+      </div>
+    </div>
+
+    <!-- Link to the JS file -->
+    <script src="script.js"></script>
+  </body>
+</html>
