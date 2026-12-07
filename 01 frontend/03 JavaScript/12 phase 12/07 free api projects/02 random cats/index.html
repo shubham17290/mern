@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Cats 🐱</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="cat-container">
+      <h1>Random Cats 🐱</h1>
+      <p class="subtitle">Because the internet needs more cats.</p>
+
+      <div class="image-wrapper">
+        <!-- The loading spinner/text -->
+        <div id="loading" class="hidden">Fetching a feline...</div>
+
+        <!-- The Cat Image -->
+        <img
+          id="cat-image"
+          src=""
+          alt="A random cute cat"
+          onerror="handleImageError()"
+        />
+      </div>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="cat-text"
+          placeholder="What should the cat say?"
+          maxlength="30"
+          autocomplete="off"
+        />
+
+        <div class="button-group">
+          <button id="random-btn">Random Cat</button>
+          <button id="say-btn">Make it Say</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
