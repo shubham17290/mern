@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Multiverse Directory</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Multiverse Directory</h1>
+
+      <!-- Challenge: Search Bar -->
+      <form id="search-form">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search characters (e.g., Rick)..."
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <!-- Status message for loading/errors -->
+      <div id="status-message"></div>
+
+      <!-- Feature: CSS Grid Container -->
+      <div id="character-grid" class="grid"></div>
+    </main>
+
+    <!-- Challenge: Pagination -->
+    <footer class="pagination">
+      <button id="prev-btn" disabled>Previous</button>
+      <span id="page-info">Page 1</span>
+      <button id="next-btn">Next</button>
+    </footer>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
