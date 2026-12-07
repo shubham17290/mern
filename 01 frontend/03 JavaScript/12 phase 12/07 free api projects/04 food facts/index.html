@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Facts Scanner</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Food Facts 🥗</h1>
+      <p>Discover what's really inside your food.</p>
+
+      <!-- Search Bar -->
+      <form id="search-form" class="search-container">
+        <input
+          type="text"
+          id="barcode-input"
+          placeholder="Enter a barcode (e.g., 737628064502)"
+          value="737628064502"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <!-- Loading State -->
+      <div id="loading" class="hidden">Scanning the database...</div>
+
+      <!-- Error State -->
+      <div id="error-message" class="hidden"></div>
+
+      <!-- Product Card -->
+      <div id="product-card" class="card hidden">
+        <div class="card-header">
+          <img id="product-image" src="" alt="Product Image" />
+          <div class="header-info">
+            <h2 id="product-name">Product Name</h2>
+            <p id="product-brand">Brand</p>
+            <p id="product-quantity" class="quantity"></p>
+          </div>
+        </div>
+
+        <div class="nutrition-section">
+          <h3>Nutritional Information (per 100g)</h3>
+          <div class="nutrition-grid" id="nutrition-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <div class="ingredients-section">
+          <h3>Ingredients</h3>
+          <p id="product-ingredients">No ingredients listed.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
