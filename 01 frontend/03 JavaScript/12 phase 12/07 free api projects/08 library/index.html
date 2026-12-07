@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Library Explorer</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Open Library</h1>
+      <p>Search millions of books by ISBN.</p>
+
+      <!-- Search Form -->
+      <form id="search-form">
+        <input
+          type="text"
+          id="isbn-input"
+          placeholder="Enter an ISBN (e.g., 9780525440987)"
+          value="9780525440987"
+          required
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <!-- Loading State -->
+      <div id="loading" class="hidden">Scanning the shelves...</div>
+
+      <!-- Error State -->
+      <div id="error-message" class="hidden"></div>
+
+      <!-- Book Result Card -->
+      <div id="book-card" class="book-card hidden">
+        <div class="cover-container">
+          <img id="book-cover" src="" alt="Book Cover" />
+        </div>
+
+        <div class="book-details">
+          <h2 id="book-title">Book Title</h2>
+          <p id="book-author" class="author">by Author Name</p>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">Published</span>
+              <span id="book-date" class="value">Unknown</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Publisher</span>
+              <span id="book-publisher" class="value">Unknown</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Pages</span>
+              <span id="book-pages" class="value">Unknown</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
