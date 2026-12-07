@@ -1,0 +1,165 @@
+/* --- GLOBAL & SOFT THEME --- */
+:root {
+  --bg-color: #fdfbf7;
+  --card-bg: #ffffff;
+  --text-main: #333333;
+  --text-muted: #777777;
+  --primary: #ff8c42; /* Warm orange */
+  --primary-hover: #e67e3a;
+  --secondary: #4a4a4a;
+  --secondary-hover: #333333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* --- MAIN CONTAINER --- */
+.cat-container {
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+}
+
+/* --- IMAGE WRAPPER --- */
+.image-wrapper {
+  width: 100%;
+  height: 400px;
+  background-color: #f0f0f0;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#cat-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image fills the box nicely */
+  display: block;
+  transition: opacity 0.3s ease;
+  opacity: 0; /* Hidden until loaded */
+}
+
+#cat-image.loaded {
+  opacity: 1;
+}
+
+#loading {
+  position: absolute;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+/* --- CONTROLS --- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s;
+  text-align: center;
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary);
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+}
+
+button {
+  flex: 1;
+  padding: 15px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+#random-btn {
+  background-color: var(--secondary);
+  color: white;
+}
+
+#random-btn:hover {
+  background-color: var(--secondary-hover);
+  transform: translateY(-2px);
+}
+
+#say-btn {
+  background-color: var(--primary);
+  color: white;
+}
+
+#say-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Utility class */
+.hidden {
+  display: none !important;
+}
