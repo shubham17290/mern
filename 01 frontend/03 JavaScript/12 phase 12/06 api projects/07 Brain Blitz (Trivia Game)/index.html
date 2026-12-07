@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brain Blitz</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="quiz-container">
+      <!-- Start Screen -->
+      <div id="start-screen">
+        <h1>Brain Blitz</h1>
+        <p>Test your knowledge. You have 15 seconds per question!</p>
+        <button id="start-btn">Start Quiz</button>
+      </div>
+
+      <!-- Quiz Screen -->
+      <div id="quiz-screen" class="hidden">
+        <div class="header">
+          <span id="question-progress">Question 1 / 10</span>
+          <span id="score">Score: 0</span>
+        </div>
+
+        <div class="timer-container">
+          <div id="timer-bar"></div>
+        </div>
+
+        <h2 id="question-text">Question goes here</h2>
+
+        <div id="answers-container" class="answers-grid">
+          <!-- Answer buttons injected by JS -->
+        </div>
+      </div>
+
+      <!-- End Screen -->
+      <div id="end-screen" class="hidden">
+        <h1>Quiz Complete!</h1>
+        <p>Your final score is <span id="final-score">0</span> / 10</p>
+        <button id="restart-btn">Play Again</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
