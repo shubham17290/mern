@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Chuckle Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Theme Toggle Switch -->
+    <div class="theme-switch-wrapper">
+      <label class="theme-switch" for="checkbox">
+        <input type="checkbox" id="checkbox" />
+        <div class="slider round"></div>
+      </label>
+      <em>Enable Dark Mode</em>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="card">
+      <h1>The Chuckle Hub</h1>
+
+      <div class="joke-container" id="joke-display">
+        <p class="placeholder-text">
+          Press the button to generate a programming joke.
+        </p>
+      </div>
+
+      <button id="fetch-btn">Get a Joke</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
