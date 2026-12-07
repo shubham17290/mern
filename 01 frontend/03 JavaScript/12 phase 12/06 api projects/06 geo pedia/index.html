@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geo-Pedia Explorer</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Geo-Pedia Explorer</h1>
+
+      <div class="controls">
+        <!-- Search Bar -->
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search for a country..."
+        />
+
+        <!-- Challenge: Region Filter -->
+        <select id="region-filter">
+          <option value="all">All Regions</option>
+          <option value="Africa">Africa</option>
+          <option value="Americas">Americas</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <div id="loading">Loading countries...</div>
+      <div id="country-grid" class="grid"></div>
+    </main>
+
+    <!-- Modal for displaying country details -->
+    <div id="country-modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close-btn" id="close-modal">&times;</span>
+        <div id="modal-body">
+          <!-- Content will be injected here by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
