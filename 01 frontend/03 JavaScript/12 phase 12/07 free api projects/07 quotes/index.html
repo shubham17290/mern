@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Quotes</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="quote-container">
+      <!-- Loading Spinner -->
+      <div id="loader" class="hidden"></div>
+
+      <!-- Quote Card -->
+      <div id="quote-card" class="quote-card">
+        <div class="quote-mark">“</div>
+
+        <div id="quote-content" class="quote-content">
+          <p id="quote-text">Loading a thought-provoking quote...</p>
+          <p id="quote-author">- Loading...</p>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button id="new-quote-btn" disabled>New Quote</button>
+
+      <p id="api-warning" class="hidden">
+        ⚠️ API is asleep. Showing backup quotes.
+      </p>
+    </div>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
