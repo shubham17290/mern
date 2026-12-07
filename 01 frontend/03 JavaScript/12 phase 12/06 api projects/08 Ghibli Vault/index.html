@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Ghibli Vault</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>The Ghibli Vault</h1>
+      <p>A cinematic collection of Studio Ghibli masterpieces.</p>
+
+      <div class="sort-container">
+        <label for="sort-select">Sort by:</label>
+        <!-- Challenge: Sort By Feature -->
+        <select id="sort-select">
+          <option value="default">Default Order</option>
+          <option value="date-asc">Release Date (Oldest)</option>
+          <option value="date-desc">Release Date (Newest)</option>
+          <option value="score-desc">Rotten Tomatoes (Highest)</option>
+          <option value="score-asc">Rotten Tomatoes (Lowest)</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <div id="loading">Summoning the spirits...</div>
+      <div id="movie-grid" class="grid"></div>
+    </main>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
