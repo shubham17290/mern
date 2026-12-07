@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LexiDict</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LexiDict</h1>
+      <p>Find the meaning of any English word.</p>
+
+      <!-- Search Form -->
+      <form id="search-form">
+        <input
+          type="text"
+          id="word-input"
+          placeholder="Type a word (e.g., digital)"
+          value="digital"
+          required
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <div id="loading" class="hidden">Searching the dictionary...</div>
+      <div id="error-message" class="hidden"></div>
+
+      <!-- Results Container -->
+      <div id="result-container" class="hidden">
+        <div class="word-header">
+          <div class="title-row">
+            <h2 id="word-title"></h2>
+            <!-- Play button for audio, hidden by default -->
+            <button id="audio-btn" class="hidden" title="Play Pronunciation">
+              🔊
+            </button>
+          </div>
+          <p id="phonetic-text"></p>
+        </div>
+
+        <!-- Where the meanings will be injected -->
+        <div id="meanings-container"></div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
