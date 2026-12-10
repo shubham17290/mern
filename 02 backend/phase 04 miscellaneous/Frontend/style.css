@@ -1,0 +1,157 @@
+/* style.css */
+body {
+  max-width: 680px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f4f4f4;
+  background: #0a0a0a;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+  border-bottom: 3px solid #f4f4f4;
+  padding-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+}
+
+section {
+  border-left: 4px solid #333;
+  padding-left: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #e0e0e0;
+  margin-bottom: -0.2rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+  color: #f4f4f4;
+  background: #151515;
+  border: 2px solid #333;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #f4f4f4;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  margin-right: 0.5rem;
+  accent-color: #f4f4f4;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.8rem 1.5rem;
+  margin-top: 1rem;
+  color: #0a0a0a;
+  background: #f4f4f4;
+  border: 2px solid #f4f4f4;
+  border-radius: 4px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: transparent;
+  color: #f4f4f4;
+}
+
+pre {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  font-family: ui-monospace, "SF Mono", monospace;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #f4f4f4;
+  background: #151515;
+  border: 2px solid #333;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+pre:empty {
+  display: none;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  border: 2px solid #333;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+
+th {
+  background: #151515;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td:first-child {
+  font-weight: 800;
+  color: #a0a0a0;
+}
