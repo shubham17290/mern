@@ -1,95 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@<%= data.name %> · Instagram</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #fafafa;
-      color: #262626;
-      padding: 24px;
-    }
-    .profile {
-      max-width: 640px;
-      margin: 0 auto;
-      background: #fff;
-      border: 1px solid #dbdbdb;
-      border-radius: 8px;
-      padding: 24px;
-    }
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 20px;
-    }
-    .avatar {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #e1306c;
-      padding: 2px;
-    }
-    .info h2 { font-size: 20px; margin-bottom: 6px; }
-    .stats { display: flex; gap: 18px; font-size: 14px; margin: 8px 0; }
-    .stats b { font-weight: 600; }
-    .bio { font-size: 14px; color: #555; margin-top: 6px; }
-    .actions { display: flex; gap: 8px; margin-top: 12px; }
-    .actions button {
-      padding: 7px 16px;
-      border-radius: 6px;
-      border: 1px solid #dbdbdb;
-      background: #efefef;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .actions button.primary {
-      background: #0095f6;
-      color: #fff;
-      border-color: #0095f6;
-    }
-    .actions button:hover { opacity: 0.85; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      margin-top: 24px;
-    }
-    .grid .post {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      background: #efefef;
-      border-radius: 4px;
-    }
-    .grid .post img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .grid .post .overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      font-size: 14px;
-      font-weight: 600;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-    .grid .post:hover .overlay { opacity: 1; }
-  </style>
-</head>
+<%- include("includes/head.ejs") %>
 <body>
 
   <div class="profile">
@@ -135,5 +44,6 @@
     </div>
   </div>
 
+  <script src="/app.js"></script>
 </body>
 </html>
