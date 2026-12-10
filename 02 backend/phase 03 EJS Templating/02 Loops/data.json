@@ -1,39 +1,24 @@
 {
   "name": "john_doe",
+  "profilePic": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&h=200",
   "followers": 1250,
-  "following": 180,
-  "bio": "Just a dev 👨‍💻 building things on the web",
-  "profilePic": "https://picsum.photos/id/1005/300/300",
+  "following": 350,
+  "bio": "Full Stack Developer | Coffee Lover ☕ | Building cool things.",
   "posts": [
     {
-      "src": "https://picsum.photos/id/1015/600/600",
+      "src": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=300&h=300",
       "likes": 120,
-      "comments": 8
+      "comments": 15
     },
     {
-      "src": "https://picsum.photos/id/1016/600/600",
-      "likes": 95,
+      "src": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=300&h=300",
+      "likes": 340,
+      "comments": 42
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=300&h=300",
+      "likes": 89,
       "comments": 5
-    },
-    {
-      "src": "https://picsum.photos/id/1018/600/600",
-      "likes": 210,
-      "comments": 14
-    },
-    {
-      "src": "https://picsum.photos/id/1024/600/600",
-      "likes": 77,
-      "comments": 3
-    },
-    {
-      "src": "https://picsum.photos/id/1035/600/600",
-      "likes": 301,
-      "comments": 22
-    },
-    {
-      "src": "https://picsum.photos/id/1043/600/600",
-      "likes": 145,
-      "comments": 9
     }
   ]
 }
