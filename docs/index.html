@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Full Stack Web Development — Learning Hub</title>
-  <meta name="description" content="A complete, hands-on learning repository for Full Stack Web Development: HTML5, CSS3, JavaScript ES6+, Bootstrap 5. Clean, runnable code, zero build step." />
+  <meta name="description" content="A complete, hands-on learning repository for Full Stack Web Development: HTML5, CSS3, JavaScript ES6+, Bootstrap 5, React, Node.js, Express &amp; EJS. Clean, runnable code, minimal setup." />
   <meta property="og:title" content="Full Stack Web Development — Learning Hub" />
   <meta property="og:description" content="Concept-first files, assignments, mini-projects and resume-ready templates. Open in a browser and run." />
   <meta property="og:type" content="website" />
@@ -52,7 +52,7 @@
       <div class="container hero-inner">
         <div class="hero-badge">
           <span class="dot"></span>
-          Open Source · MIT Licensed · Zero Build Step · Updated for Phase 12
+          Open Source · MIT Licensed · Full Stack in Progress · Updated for Backend Phase 3
         </div>
         <h1 class="hero-title">
           Forge Your Skills in<br />
@@ -61,7 +61,8 @@
         <p class="hero-sub">
           A complete, hands-on learning journal — every concept captured as a small, focused,
           runnable file. From semantic HTML to JavaScript ES6+ loops, DOM manipulation,
-          DOM events &amp; event bubbling, Bootstrap 5 and beyond. Open in a browser and you're running.
+          DOM events &amp; event bubbling, Bootstrap 5, React + Vite, Node.js + Express &amp; EJS.
+          Frontend opens in a browser; backend apps run with Node.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/shubham17290/mern" target="_blank" rel="noopener">
@@ -72,7 +73,7 @@
         </div>
 
         <div class="hero-stats">
-          <div class="stat"><span class="stat-num" data-target="4">0</span><span class="stat-label">Modules</span></div>
+          <div class="stat"><span class="stat-num" data-target="6">0</span><span class="stat-label">Modules</span></div>
           <div class="stat"><span class="stat-num" data-target="6">0</span><span class="stat-label">Resume Projects</span></div>
           <div class="stat"><span class="stat-num" data-target="16">0</span><span class="stat-label">HTML Projects</span></div>
           <div class="stat"><span class="stat-num" data-target="100">0</span><span class="stat-suffix">%</span><span class="stat-label">Runnable</span></div>
@@ -142,7 +143,7 @@
             <div class="tl-card">
               <span class="tl-phase">Phase 6</span>
               <h3>MERN Stack</h3>
-              <p>React · Node.js · Express · MongoDB — coming next.</p>
+              <p>React + Vite scratchpad · Node.js · Express 5 · EJS in progress; MongoDB coming next. Frontend <code>basic-react-app</code>, backend phases 01–03.</p>
             </div>
           </div>
         </div>
@@ -204,6 +205,30 @@
               <li>JSON: <code>JSON.parse</code> &amp; <code>JSON.stringify</code> (Phase 12)</li>
             </ul>
             <a class="card-link" href="https://github.com/shubham17290/mern/tree/main/01%20frontend/03%20JavaScript" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="card">
+            <div class="card-icon">⚛️</div>
+            <h3>React</h3>
+            <ul>
+              <li>Vite + React 19 scratchpad (<code>basic-react-app</code>)</li>
+              <li>Reusable components: <code>Title</code>, <code>Description</code></li>
+              <li>Named + default exports shown</li>
+              <li>React Compiler · HMR · ESLint</li>
+              <li><code>ai</code> SDK dependency</li>
+            </ul>
+            <a class="card-link" href="https://github.com/shubham17290/mern/tree/main/01%20frontend/05%20react" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔧</div>
+            <h3>Backend</h3>
+            <ul>
+              <li>Node.js fundamentals, modules &amp; file copying</li>
+              <li>Express 5 routes, query &amp; path params</li>
+              <li>Middleware, JSON + form parsing, POST</li>
+              <li>404 &amp; error handlers</li>
+              <li>EJS templating &amp; dynamic rendering</li>
+            </ul>
+            <a class="card-link" href="https://github.com/shubham17290/mern/tree/main/02%20backend" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">&rarr;</span></a>
           </article>
           <article class="card">
             <div class="card-icon">🗂️</div>
@@ -274,6 +299,39 @@
           <p>What landed in the repository most recently.</p>
         </div>
         <div class="updates">
+          <article class="update-card">
+            <div class="update-tag">Backend · EJS</div>
+            <h3>Phase 03 EJS Templating</h3>
+            <p>New <code>02 backend/phase 03 EJS Templating</code> — an Express 5 app rendering <code>views/home.ejs</code> with <code>app.set("view engine", "ejs")</code> + <code>res.render(...)</code>, injecting dynamic <code>appName</code>, <code>heading</code>, <code>subtitle</code>, a <code>features</code> array and <code>year</code>; EJS <code>^7.0.2</code> + Express <code>^5.3.0</code>.</p>
+            <ul class="update-list">
+              <li><code>02 backend/phase 03 EJS Templating/index.js</code></li>
+              <li><code>02 backend/phase 03 EJS Templating/views/home.ejs</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Backend · Express</div>
+            <h3>Express phase reorganized + intro app expanded</h3>
+            <p><code>02 backend/phase 02 express</code> restructured into <code>01 intro to express/</code> + <code>02 path parameters/</code>. Phase-root <code>index.js</code> / <code>package.json</code> / <code>package-lock.json</code> are replaced by an expanded <code>01 intro to express/</code> app: request logging, <code>express.json()</code> + <code>express.urlencoded()</code>, POST, home / search / static / fruit + catch-all + path-param routes, 404 &amp; error handlers.</p>
+            <ul class="update-list">
+              <li><code>02 backend/phase 02 express/01 intro to express/</code></li>
+              <li><code>02 backend/phase 02 express/02 path parameters/</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Frontend · React</div>
+            <h3><code>basic-react-app</code>: Vite + React 19 scratchpad</h3>
+            <p>New <code>01 frontend/05 react/basic-react-app</code> — minimal Vite + React <code>^19.3.1</code> + <code>react-dom</code> app with React Compiler, HMR &amp; ESLint; reusable <code>Title</code> + <code>Description</code> components; named + default exports shown; <code>ai</code> SDK <code>^7.1.0</code> added.</p>
+            <ul class="update-list">
+              <li><code>01 frontend/05 react/basic-react-app/src/App.jsx</code></li>
+              <li><code>01 frontend/05 react/basic-react-app/src/Title.jsx</code></li>
+              <li><code>01 frontend/05 react/basic-react-app/src/Description.jsx</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Repo · Structure</div>
+            <h3>Frontend folders reorganized</h3>
+            <p><code>01 frontend</code> renumbered — <code>01 HTML</code>, <code>02 CSS</code>, <code>03 JavaScript</code>, <code>04 git and github</code>, <code>05 react</code>, <code>06 projects</code>, <code>07 react projects</code>; nested independent clones removed from Git tracking &amp; ignored; HTML / CSS / JavaScript links unchanged.</p>
+          </article>
           <article class="update-card">
             <div class="update-tag">Phase 2 · Express</div>
             <h3>Express 5 route syntax fixes</h3>
@@ -454,7 +512,10 @@
           <div class="stack-item"><span class="stack-icon">🎨</span><div><h4>CSS3</h4><p>Flexbox, Grid, animations</p></div></div>
           <div class="stack-item"><span class="stack-icon">🅱️</span><div><h4>Bootstrap 5.3</h4><p>Components &amp; utilities</p></div></div>
           <div class="stack-item"><span class="stack-icon">⚡</span><div><h4>JavaScript ES6+</h4><p>Operators, DOM, async, loops</p></div></div>
-          <div class="stack-item"><span class="stack-icon">🖥️</span><div><h4>Browser / Node</h4><p>No build step required</p></div></div>
+          <div class="stack-item"><span class="stack-icon">⚛️</span><div><h4>React + Vite</h4><p>Components, HMR, React Compiler</p></div></div>
+          <div class="stack-item"><span class="stack-icon">🟢</span><div><h4>Node.js + Express 5</h4><p>Routing, middleware, REST APIs</p></div></div>
+          <div class="stack-item"><span class="stack-icon">📄</span><div><h4>EJS</h4><p>Server-side templating</p></div></div>
+          <div class="stack-item"><span class="stack-icon">🖥️</span><div><h4>Browser / Node</h4><p>HTML, CSS &amp; JS need no build</p></div></div>
           <div class="stack-item"><span class="stack-icon">🛠️</span><div><h4>Git · VS Code</h4><p>Tooling &amp; workflow</p></div></div>
         </div>
       </div>
@@ -488,7 +549,7 @@ cd mern</code></pre>
             <div class="step-num">03</div>
             <div class="step-body">
               <h3>Run JS</h3>
-              <pre><code>cd "01 frontend/03 JavaScript/03 phase 4/01 for loop"
+              <pre><code>cd "01 frontend/03 JavaScript/03 phase 04/01 for loop"
 node app.js</code></pre>
             </div>
           </div>
