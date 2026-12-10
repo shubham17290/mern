@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GET vs POST</title>
+    <!-- CSS file link -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- JS file link -->
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <h1>GET vs POST</h1>
+    <p>Submit each form and see where the data goes.</p>
+
+    <!-- ================= GET FORM ================= -->
+    <section>
+      <h2>Search (GET)</h2>
+
+      <form action="/search" method="get" onsubmit="handleGet(event)">
+        <label for="q">Search</label>
+        <input type="text" id="q" name="q" required />
+
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="all">All</option>
+          <option value="keyboards">Keyboards</option>
+          <option value="mice">Mice</option>
+        </select>
+
+        <label for="max_price">Max price</label>
+        <input type="number" id="max_price" name="max_price" min="0" />
+
+        <label>
+          <input type="checkbox" name="in_stock" value="1" />
+          In stock only
+        </label>
+
+        <button type="submit">Search</button>
+
+        <!-- Yahan result aayega -->
+        <pre id="get-output"></pre>
+      </form>
+    </section>
+
+    <!-- ================= POST FORM ================= -->
+    <section>
+      <h2>Sign up (POST)</h2>
+
+      <form action="/register" method="post" onsubmit="handlePost(event)">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required />
+
+        <label>Plan</label>
+        <label
+          ><input type="radio" name="plan" value="free" checked /> Free</label
+        >
+        <label><input type="radio" name="plan" value="pro" /> Pro</label>
+
+        <label for="bio">Bio</label>
+        <textarea id="bio" name="bio" rows="3"></textarea>
+
+        <label>
+          <input type="checkbox" name="newsletter" value="yes" />
+          Newsletter
+        </label>
+
+        <button type="submit">Sign up</button>
+
+        <!-- Yahan result aayega -->
+        <pre id="post-output"></pre>
+      </form>
+    </section>
+
+    <!-- ================= CHEAT SHEET ================= -->
+    <section>
+      <h2>Cheat sheet</h2>
+      <table>
+        <tr>
+          <th></th>
+          <th>GET</th>
+          <th>POST</th>
+        </tr>
+        <tr>
+          <td>Data in</td>
+          <td>URL</td>
+          <td>Body</td>
+        </tr>
+        <tr>
+          <td>Visible</td>
+          <td>Yes</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Size limit</td>
+          <td>~2000 chars</td>
+          <td>None</td>
+        </tr>
+        <tr>
+          <td>Bookmarkable</td>
+          <td>Yes</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Use for</td>
+          <td>Search</td>
+          <td>Login, payments</td>
+        </tr>
+      </table>
+      <p>Never send passwords via GET.</p>
+    </section>
+  </body>
+</html>
