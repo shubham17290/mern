@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roll Dice</title>
+
+    <!-- Added a leading slash so Express can find it from the root -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <h1>Roll Dice</h1>
+
+    <!-- Fixed the typo: dicValue -> diceValue -->
+    <!-- Removed the duplicate random number generator to keep logic in the backend -->
+    <h1>Dice gave value : <%= diceValue %></h1>
+
+    <%
+    if(diceVal == 6){ %>
+      <h2>Nice Roll dice again.</h2>
+
+<%}  %>
+
+
+
+    <!-- Added a leading slash here too -->
+    <script src="/script.js"></script>
+  </body>
+</html>

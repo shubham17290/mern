@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= username %></title>
+  </head>
+  <body>
+    <h1><%= userData.name %></h1>
+
+    <!-- Yahan seedha script likh do -->
+    <script>
+      console.log("Inline JS working!");
+
+      // EJS variables ko JS mein use karne ke liye quotes mein wrap karein
+      let currentUser = "<%= username %>";
+      console.log("Username is: " + currentUser);
+
+      // Yahan apna button click, alert, etc. ka logic likhein
+      document.querySelector("h1").addEventListener("click", () => {
+        alert("Profile clicked!");
+      });
+    </script>
+  </body>
+</html>

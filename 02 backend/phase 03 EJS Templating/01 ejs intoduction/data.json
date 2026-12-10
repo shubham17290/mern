@@ -1,0 +1,16 @@
+{
+  "apna_college": {
+    "name": "Apna College",
+    "followers": "1.2M",
+    "following": 10,
+    "posts": 450,
+    "bio": "Official account for Apna College."
+  },
+  "rahul_kumar": {
+    "name": "Rahul Kumar",
+    "followers": "500",
+    "following": 200,
+    "posts": 45,
+    "bio": "Tech enthusiast and student."
+  }
+}

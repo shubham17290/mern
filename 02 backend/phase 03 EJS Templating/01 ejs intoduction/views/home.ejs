@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home </title>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --panel: #141518;
+      --panel-2: #1b1d21;
+      --line: #2a2d33;
+      --text: #c9ced6;
+      --text-dim: #8b9099;
+      --white: #f7f8fa;
+      --accent: #e11d2e;
+      --accent-2: #ff5a4d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 3rem 1.5rem;
+      min-height: 100vh;
+      font-family: "Arial Black", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(225, 29, 46, .16), transparent 60%),
+        radial-gradient(700px 400px at 90% 0%, rgba(255, 255, 255, .05), transparent 55%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 1px, transparent 1px 80px),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent); color: #fff; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+      background: linear-gradient(160deg, var(--panel-2), var(--panel) 70%);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -30px #000;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 240px;
+      height: 240px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(225, 29, 46, .10) 0 10px,
+        transparent 10px 20px
+      );
+      transform: rotate(0deg);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      position: relative;
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 0 6px 0 rgba(0, 0, 0, .45);
+    }
+
+    .hero h1 span,
+    .hero h1 em { color: var(--accent-2); font-style: normal; }
+
+    .hero p {
+      position: relative;
+      margin: 0 auto;
+      max-width: 620px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ---------- GRID ---------- */
+    .grid {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      position: relative;
+      padding: 2rem 1.75rem;
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--line);
+      border-radius: 3px;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-left-color: var(--accent);
+      box-shadow: 0 22px 40px -22px #000, 0 0 0 1px rgba(225, 29, 46, .25);
+    }
+
+    .card h3 {
+      margin: 0 0 .75rem;
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--white);
+    }
+
+    .card h3::after {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 2px;
+      margin-top: .75rem;
+      background: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: .95rem;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      max-width: 1100px;
+      margin: 4rem auto 0;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: #5b6169;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 1.5rem 1rem; }
+      .hero { padding: 3.5rem 1.25rem; }
+      .hero p { letter-spacing: .14em; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1><%= heading %></h1>
+    <h3><%= 3 + 5 %></h3>
+    <p><%= subtitle %></p>
+  </div>
+
+  <div class="grid">
+    <% features.forEach(f => { %>
+      <div class="card">
+        <h3><%= f.title %></h3>
+        <p><%= f.text %></p>
+      </div>
+    <% }); %>
+  </div>
+
+  <footer>&copy; <%= year %> <%= appName %></footer>
+
+</body>
+</html>
