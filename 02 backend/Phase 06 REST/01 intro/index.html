@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quora Posts</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    font-family: Arial, sans-serif;
+    color: #000000;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 20px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    color: #800000;
+    font-size: 32px;
+  }
+
+  .posts {
+    width: 100%;
+  }
+
+  .post {
+    background-color: #FDF3E1;
+    padding: 15px;
+    margin-bottom: 2px;
+    width: 100%;
+    transition: opacity 0.4s ease;
+  }
+
+  .post.fade-out {
+    opacity: 0;
+  }
+
+  .username {
+    margin: 0;
+    font-weight: bold;
+    color: #000000;
+  }
+
+  .content {
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  .actions a {
+    color: #0000EE;
+    text-decoration: underline;
+    margin-right: 12px;
+  }
+
+  .delete-btn {
+    background: white;
+    background-color: #ffffff;
+    border: 1px solid black;
+    color: black;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+
+  footer {
+    padding: 15px 20px;
+  }
+
+  footer a {
+    color: #0000EE;
+    text-decoration: underline;
+  }
+
+  .floating-image {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 10;
+  }
+
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 26px;
+    }
+
+    .floating-image {
+      width: 180px;
+      height: 180px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Quora Posts</h1>
+</header>
+
+<main class="posts" id="posts">
+  <article class="post" data-id="1">
+    <p class="username">@apnacollege</p>
+    <p class="content">coding matlab apna-college :) Happy Coding!</p>
+    <div class="actions">
+      <a href="#" class="detail-link">See in detail</a>
+      <a href="#" class="edit-link">Edit Post</a>
+      <button type="button" class="delete-btn">Delete Post</button>
+    </div>
+  </article>
+
+  <article class="post" data-id="2">
+    <p class="username">@shradhakapra</p>
+    <p class="content">hard work paves the road for success</p>
+    <div class="actions">
+      <a href="#" class="detail-link">See in detail</a>
+      <a href="#" class="edit-link">Edit Post</a>
+      <button type="button" class="delete-btn">Delete Post</button>
+    </div>
+  </article>
+
+  <article class="post" data-id="3">
+    <p class="username">@rahulakumar</p>
+    <p class="content">Got selected for my 1st internship today!</p>
+    <div class="actions">
+      <a href="#" class="detail-link">See in detail</a>
+      <a href="#" class="edit-link">Edit Post</a>
+      <button type="button" class="delete-btn">Delete Post</button>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <!-- In the backend-served setup this create-post page lives at /posts/new -->
+  <a href="new.html" id="newPostLink">Write new Post</a>
+</footer>
+
+<img class="floating-image" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400&h=400" alt="Profile image">
+
+<script>
+  const postsContainer = document.getElementById('posts');
+  let nextId = 4;
+
+  // Helpers for the posts saved by the "Create a new post" page (/posts/new).
+  function getSavedPosts() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("quoraPosts")) || [];
+      return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function savePosts(posts) {
+    localStorage.setItem("quoraPosts", JSON.stringify(posts));
+  }
+
+  // Backend Integration Notes (Spring Boot / Node.js / Django):
+  // Load posts on page load from your backend, e.g. running at localhost:8080/posts:
+  // fetch('/api/posts')
+  //   .then(res => res.json())
+  //   .then(posts => posts.forEach(post => postsContainer.appendChild(createPost(post.username, post.content, post.id))));
+  //
+  // Create a new post on the backend:
+  // fetch('/api/posts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, content }) })
+  //
+  // Update a post on the backend:
+  // fetch(`/api/posts/${postId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: newContent }) })
+  //
+  // Delete a post on the backend, e.g.:
+  // fetch('/api/delete/1')
+  // fetch(`/api/posts/${postId}`, { method: 'DELETE' })
+
+  function createPost(username, content, id) {
+    const post = document.createElement('article');
+    post.className = 'post';
+    post.dataset.id = id || nextId++;
+
+    const usernameEl = document.createElement('p');
+    usernameEl.className = 'username';
+    usernameEl.textContent = username;
+
+    const contentEl = document.createElement('p');
+    contentEl.className = 'content';
+    contentEl.textContent = content;
+
+    const actionsEl = document.createElement('div');
+    actionsEl.className = 'actions';
+
+    const detailLink = document.createElement('a');
+    detailLink.href = '#';
+    detailLink.className = 'detail-link';
+    detailLink.textContent = 'See in detail';
+
+    const editLink = document.createElement('a');
+    editLink.href = '#';
+    editLink.className = 'edit-link';
+    editLink.textContent = 'Edit Post';
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.textContent = 'Delete Post';
+
+    actionsEl.appendChild(detailLink);
+    actionsEl.appendChild(editLink);
+    actionsEl.appendChild(deleteBtn);
+
+    post.appendChild(usernameEl);
+    post.appendChild(contentEl);
+    post.appendChild(actionsEl);
+
+    return post;
+  }
+
+  // --- Connected main page: render posts created on the "Create a new post" page ---
+  // 1. Read the "quoraPosts" array from localStorage when the page loads.
+  // 2. Dynamically render these new posts at the top of the feed, reusing
+  //    createPost() so they get the exact same beige block styling, username
+  //    layout, and action elements (See in detail, Edit Post, Delete Post button).
+  // Backend note: when connected to a real API, replace this localStorage read with:
+  // fetch('/api/posts').then(res => res.json()).then(posts => renderPosts(posts));
+  const savedPosts = JSON.parse(localStorage.getItem("quoraPosts")) || [];
+  if (Array.isArray(savedPosts)) {
+    // Saved posts are stored oldest-first. Prepending them in that order
+    // leaves the newest saved post at the very top of the feed.
+    savedPosts.forEach(function (savedPost) {
+      if (savedPost && savedPost.username && savedPost.content) {
+        postsContainer.prepend(createPost(savedPost.username, savedPost.content));
+      }
+    });
+  }
+
+  // Event delegation: handles buttons/links in existing and dynamically added posts.
+  postsContainer.addEventListener('click', function (event) {
+    const post = event.target.closest('.post');
+    if (!post) return;
+
+    const username = post.querySelector('.username').textContent;
+    const contentEl = post.querySelector('.content');
+    const postId = post.dataset.id;
+
+    // Delete Post: fade out smoothly, then remove from the DOM.
+    if (event.target.closest('.delete-btn')) {
+      // Backend: delete this post on the server before/alongside removing it, e.g.:
+      // fetch(`/api/posts/${postId}`, { method: 'DELETE' })
+      // fetch('/api/delete/' + postId)
+      // Also remove it from localStorage if it was created via /posts/new,
+      // so it does not reappear on reload. (Remove only the first match.)
+      const savedPosts = getSavedPosts();
+      const savedIndex = savedPosts.findIndex(function (savedPost) {
+        return savedPost.username === username && savedPost.content === contentEl.textContent;
+      });
+      if (savedIndex !== -1) {
+        savedPosts.splice(savedIndex, 1);
+        savePosts(savedPosts);
+      }
+      post.classList.add('fade-out');
+      setTimeout(function () {
+        post.remove();
+      }, 400);
+      return;
+    }
+
+    // See in detail: show this post's username and content.
+    if (event.target.closest('.detail-link')) {
+      event.preventDefault();
+      alert('Username: ' + username + '\nContent: ' + contentEl.textContent);
+      return;
+    }
+
+    // Edit Post: prompt for new content and update it dynamically.
+    if (event.target.closest('.edit-link')) {
+      event.preventDefault();
+      const newContent = prompt('Edit your post:', contentEl.textContent);
+      if (newContent !== null && newContent.trim() !== '') {
+        // Backend: save the edited content, e.g.:
+        // fetch(`/api/posts/${postId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: newContent.trim() }) })
+        // Keep localStorage in sync if this post was created via /posts/new.
+        const savedPosts = getSavedPosts();
+        const savedIndex = savedPosts.findIndex(function (savedPost) {
+          return savedPost.username === username && savedPost.content === contentEl.textContent;
+        });
+        if (savedIndex !== -1) {
+          savedPosts[savedIndex].content = newContent;
+          savePosts(savedPosts);
+        }
+        contentEl.textContent = newContent;
+      }
+    }
+  });
+
+  // "Write new Post" in the footer now links to the create-post page
+  // (new.html here, /posts/new when served by a backend), which saves the
+  // new post to localStorage under "quoraPosts" and redirects back here.
+  // The saved posts are rendered at the top of the feed by the
+  // load logic above (localStorage.getItem("quoraPosts")).
+</script>
+
+</body>
+</html>

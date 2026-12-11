@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create a new post</title>
+<style>
+  body {
+    margin: 10px;
+    padding: 0;
+    background: white;
+    font-family: Arial, sans-serif;
+    color: #000000;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: bold;
+    color: #000000;
+    margin: 10px 0;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  input[type="text"],
+  textarea {
+    display: block;
+    margin-bottom: 10px;
+    border: 1px solid grey;
+    border-radius: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 2px;
+    background: white;
+    color: #000000;
+  }
+
+  button {
+    background: white;
+    background-color: #ffffff;
+    border: 1px solid black;
+    color: black;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Create a new post</h1>
+
+<form id="newPostForm">
+  <input type="text" id="username" name="username" placeholder="enter username" aria-label="Username">
+  <textarea id="content" name="content" placeholder="write a post here" rows="4" cols="22" aria-label="Post content"></textarea>
+  <button type="submit">Add Post</button>
+</form>
+
+<script>
+  const form = document.getElementById('newPostForm');
+  const usernameInput = document.getElementById('username');
+  const contentInput = document.getElementById('content');
+
+  form.addEventListener('submit', function (event) {
+    // 1. Prevent the default form submission.
+    event.preventDefault();
+
+    // 2. Validate that both fields are not empty.
+    const username = usernameInput.value.trim();
+    const content = contentInput.value.trim();
+
+    if (username === '' || content === '') {
+      alert('Please enter both a username and post content.');
+      return;
+    }
+
+    // 3. Create a new post object.
+    const newPost = { username: username, content: content };
+
+    // Backend Integration Note:
+    // Replace/augment the localStorage code below with a real API call when a
+    // Spring Boot, Node.js, or Django backend is connected, e.g.:
+    // fetch('/api/posts/new', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify(newPost)
+    // })
+    //   .then(res => res.json())
+    //   .then(savedPost => { /* optionally use the id returned by the backend */ });
+
+    // 4. Save this object to localStorage under the key "quoraPosts".
+    //    Check if the array exists first; if not, create it.
+    let posts = [];
+    try {
+      posts = JSON.parse(localStorage.getItem("quoraPosts")) || [];
+    } catch (error) {
+      posts = [];
+    }
+    if (!Array.isArray(posts)) {
+      posts = [];
+    }
+
+    posts.push(newPost);
+    localStorage.setItem("quoraPosts", JSON.stringify(posts));
+
+    // 5. Redirect back to the main feed page.
+    // In this static setup the feed is index.html. When served by a backend
+    // at /posts/new, redirect to '/posts' instead.
+    window.location.href = 'index.html';
+    // window.location.href = '/posts';
+  });
+</script>
+
+</body>
+</html>
