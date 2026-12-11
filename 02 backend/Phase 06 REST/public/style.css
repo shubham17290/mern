@@ -1,0 +1,10 @@
+h1 {
+  color: maroon;
+}
+.post {
+  background-color: black;
+  color: white;
+}
+.user {
+  font-style: italic;
+}
