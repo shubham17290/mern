@@ -1,0 +1,48 @@
+/* 1. Base setup for the webpage */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #0d0d0d; /* Very dark charcoal base */
+  color: #ffffff; /* Ensures text is readable by default */
+  font-family: sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 2. The subtle gradient/lighting layer */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Creates a soft, slightly lighter glow in the lower center, fading to black */
+  background: radial-gradient(
+    ellipse at 50% 75%,
+    rgba(50, 50, 50, 0.5) 0%,
+    rgba(13, 13, 13, 1) 65%,
+    #050505 100%
+  );
+  z-index: -2;
+  pointer-events: none; /* Prevents the layer from blocking clicks */
+}
+
+/* 3. The Noise/Grain Texture layer */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  /* This is an inline SVG data URI that generates procedural noise */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+
+  opacity: 0.12; /* Adjust this between 0.05 and 0.2 to make the grain stronger/weaker */
+  mix-blend-mode: overlay; /* Blends the white noise naturally with the dark background */
+  z-index: -1;
+  pointer-events: none;
+}
