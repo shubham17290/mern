@@ -20,5 +20,15 @@ class Student extends Person {
     return "hello!";
   }
 }
+class Teacher extends Person {
+  constructor(name, age, subject) {
+    super(name, age);
+    this.subject = subject;
+  }
+
+  greet() {
+    return "hello!";
+  }
+}
 
 let s1 = new Student("adam", 25, 95);
