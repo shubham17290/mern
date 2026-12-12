@@ -1,0 +1,19 @@
+{
+  "name": "quora-basic-rest",
+  "version": "1.0.0",
+  "description": "Quora-like posts app using Express + EJS — REST CRUD with in-memory data (Phase 06)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [],
+  "author": "shubham",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "method-override": "^3.0.0"
+  }
+}

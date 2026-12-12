@@ -1,0 +1,38 @@
+<%- include("../partials/head.ejs", { title: "Edit Post" }) %>
+<body class="form-page">
+<%- include("../partials/theme-toggle.ejs") %>
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Edit Post</h2>
+        <a href="/posts" class="close-btn">&times;</a>
+      </div>
+
+      <!-- Action mein post ki ID daali hai; _method=PATCH se ye PATCH route par jayega -->
+      <form action="/posts/<%= post.id %>?_method=PATCH" method="POST" class="post-form">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <!-- value mein pehle ka data pre-fill kiya hai -->
+          <input
+            type="text"
+            id="username"
+            name="username"
+            value="<%= post.username %>"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="content">Content</label>
+          <!-- textarea ke andar pehle ka data pre-fill kiya hai (ek hi line mein, taaki extra space na aaye) -->
+          <textarea id="content" name="content" rows="5" required><%= post.content %></textarea>
+        </div>
+
+        <div class="form-actions">
+          <a href="/posts" class="btn-cancel">Cancel</a>
+          <button type="submit" class="btn-submit">Update</button>
+        </div>
+      </form>
+    </div>
+    <script src="/js/theme.js"></script>
+</body>
+</html>

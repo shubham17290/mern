@@ -1,0 +1,40 @@
+<%- include("../partials/head.ejs", { title: "Home - Feed" }) %>
+<body class="feed-page">
+<%- include("../partials/header.ejs") %>
+
+    <!-- Main Feed Container -->
+    <div class="feed-container">
+
+        <div class="page-header">
+            <h2>All Posts</h2>
+            <a href="/posts/new" class="btn-create">+ Add Post</a>
+        </div>
+
+        <!-- Loop -->
+        <% posts.forEach((post) => { %>
+            <div class="post-card">
+                <div class="username">@<%= post.username %></div>
+                <div class="content"><%= post.content %></div>
+
+                <div class="post-actions">
+                    <span>Upvote</span>
+                    <span>Comment</span>
+                    <span>Share</span>
+
+                    <!-- Right side buttons -->
+                    <div class="action-buttons">
+                        <a href="/posts/<%= post.id %>" class="btn-edit">See in detail</a>
+                        <a href="/posts/<%= post.id %>/edit" class="btn-edit">Update</a>
+                        <form action="/posts/<%= post.id %>?_method=DELETE" method="POST" class="delete-form">
+                            <button type="submit" class="btn-delete" onclick="return confirm('Pakka delete karna hai?')">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+
+    </div>
+
+    <script src="/js/theme.js"></script>
+</body>
+</html>

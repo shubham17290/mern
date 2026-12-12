@@ -1,0 +1,41 @@
+<%- include("../partials/head.ejs", { title: "Add New Post" }) %>
+<body class="form-page">
+<%- include("../partials/theme-toggle.ejs") %>
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Add a New Post</h2>
+        <a href="/posts" class="close-btn">&times;</a>
+      </div>
+
+      <form action="/posts" method="POST" class="post-form">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="e.g., upmacollege"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="content">What's on your mind?</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="5"
+            placeholder="Write your thoughts here..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <a href="/posts" class="btn-cancel">Cancel</a>
+          <button type="submit" class="btn-submit">Add Post</button>
+        </div>
+      </form>
+    </div>
+    <script src="/js/theme.js"></script>
+</body>
+</html>

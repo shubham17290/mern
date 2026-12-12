@@ -1,0 +1,43 @@
+<%- include("../partials/head.ejs", { title: "Post in Detail" }) %>
+<body>
+<%- include("../partials/header.ejs") %>
+
+    <!-- Main Container -->
+    <div class="feed-container">
+      <div class="page-header">
+        <h2>Here is your post in details</h2>
+        <a href="/posts" class="btn-create">&larr; Back</a>
+      </div>
+
+      <!-- Ek hi post dikhayi ja rahi hai, jo route se { post } mein aayi hai -->
+      <div class="post-card">
+        <div class="username">@<%= post.username %></div>
+        <div class="content"><%= post.content %></div>
+
+        <div class="post-actions">
+          <!-- Post ki unique ID -->
+          <span>Post id: <%= post.id %></span>
+
+          <!-- Right side buttons: Edit aur Delete isi post ke liye -->
+          <div class="action-buttons">
+            <a href="/posts/<%= post.id %>/edit" class="btn-edit">Update</a>
+            <form
+              action="/posts/<%= post.id %>?_method=DELETE"
+              method="POST"
+              class="delete-form"
+            >
+              <button
+                type="submit"
+                class="btn-delete"
+                onclick="return confirm('Pakka delete karna hai?');"
+              >
+                Delete
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/js/theme.js"></script>
+</body>
+</html>
