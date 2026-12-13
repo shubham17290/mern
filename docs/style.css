@@ -355,6 +355,8 @@ img { max-width: 100%; display: block; }
 .thumb-travel { background: linear-gradient(135deg, #f59e0b, #b45309); }
 .thumb-bootstrap { background: linear-gradient(135deg, #7952b3, #4c2a7a); }
 .thumb-anim { background: linear-gradient(135deg, #3b82f6, #1e3a8a); }
+.thumb-quora { background: linear-gradient(135deg, #b91c1c, #7f1d1d); }
+.thumb-getpost { background: linear-gradient(135deg, #0d9488, #134e4a); }
 .project-body h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 18px; }
 .project-body p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
 .project-meta { display: flex; gap: 6px; flex-wrap: wrap; }

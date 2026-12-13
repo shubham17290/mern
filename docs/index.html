@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Full Stack Web Development — Learning Hub</title>
-  <meta name="description" content="A complete, hands-on learning repository for Full Stack Web Development: HTML5, CSS3, JavaScript ES6+, Bootstrap 5, React, Node.js, Express &amp; EJS. Clean, runnable code, minimal setup." />
+  <meta name="description" content="A complete, hands-on learning repository for Full Stack Web Development: HTML5, CSS3, JavaScript ES6+ &amp; OOP, Bootstrap 5, React, Node.js, Express, EJS and REST CRUD. Clean, runnable code, minimal setup." />
   <meta property="og:title" content="Full Stack Web Development — Learning Hub" />
   <meta property="og:description" content="Concept-first files, assignments, mini-projects and resume-ready templates. Open in a browser and run." />
   <meta property="og:type" content="website" />
@@ -52,7 +52,7 @@
       <div class="container hero-inner">
         <div class="hero-badge">
           <span class="dot"></span>
-          Open Source · MIT Licensed · Full Stack in Progress · Updated for Backend Phase 3
+          Open Source · MIT Licensed · Full Stack in Progress · Updated for Backend Phase 6 · Quora REST
         </div>
         <h1 class="hero-title">
           Forge Your Skills in<br />
@@ -61,7 +61,8 @@
         <p class="hero-sub">
           A complete, hands-on learning journal — every concept captured as a small, focused,
           runnable file. From semantic HTML to JavaScript ES6+ loops, DOM manipulation,
-          DOM events &amp; event bubbling, Bootstrap 5, React + Vite, Node.js + Express &amp; EJS.
+          DOM events &amp; event bubbling, JS OOP classes &amp; inheritance, Bootstrap 5, React + Vite,
+          Node.js + Express &amp; EJS, and a Quora-style REST CRUD app with <code>method-override</code>.
           Frontend opens in a browser; backend apps run with Node.
         </p>
         <div class="hero-cta">
@@ -141,9 +142,17 @@
           <div class="tl-item">
             <div class="tl-dot"></div>
             <div class="tl-card">
-              <span class="tl-phase">Phase 6</span>
-              <h3>MERN Stack</h3>
-              <p>React + Vite scratchpad · Node.js · Express 5 · EJS in progress; MongoDB coming next. Frontend <code>basic-react-app</code>, backend phases 01–03.</p>
+              <span class="tl-phase">Backend · Phases 01–06</span>
+              <h3>Node, Express, EJS &amp; REST</h3>
+              <p>Node modules · Express 5 routing, middleware &amp; path params · EJS templating, loops &amp; partials (Phase 03) · GET vs POST miscellaneous demo (Phase 04) · JS OOP classes &amp; inheritance (Phase 05) · Quora-style REST CRUD (Phase 06). React + Vite frontend in <code>basic-react-app</code>; MongoDB coming next.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-phase">Backend · Phase 06</span>
+              <h3>Quora Basic REST Implementation</h3>
+              <p>Full REST CRUD over <code>/posts</code> — index, new, create, show, edit, PATCH &amp; DELETE — with <code>method-override</code> for HTML forms, EJS partials, light/dark/system theme toggle, in-memory store, and a Vercel serverless entrypoint.</p>
             </div>
           </div>
         </div>
@@ -203,6 +212,7 @@
               <li>Promises &amp; promise chaining (Phase 11)</li>
               <li><code>async</code> keyword, <code>await</code> &amp; async/await (Phase 12)</li>
               <li>JSON: <code>JSON.parse</code> &amp; <code>JSON.stringify</code> (Phase 12)</li>
+              <li>JS OOP: classes &amp; inheritance — <code>Person</code> / <code>Student</code> / <code>Teacher</code> (Backend Phase 05)</li>
             </ul>
             <a class="card-link" href="https://github.com/shubham17290/mern/tree/main/01%20frontend/03%20JavaScript" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">&rarr;</span></a>
           </article>
@@ -222,11 +232,13 @@
             <div class="card-icon">🔧</div>
             <h3>Backend</h3>
             <ul>
-              <li>Node.js fundamentals, modules &amp; file copying</li>
-              <li>Express 5 routes, query &amp; path params</li>
-              <li>Middleware, JSON + form parsing, POST</li>
-              <li>404 &amp; error handlers</li>
-              <li>EJS templating &amp; dynamic rendering</li>
+              <li>Node.js fundamentals, modules &amp; file copying (Phase 01)</li>
+              <li>Express 5 routes, query &amp; path params (Phase 02)</li>
+              <li>Middleware, JSON + form parsing, POST, 404 &amp; error handlers</li>
+              <li>EJS templating, loops, partials &amp; static CSS/JS (Phase 03)</li>
+              <li>GET vs POST miscellaneous demo — separate Frontend/Backend (Phase 04)</li>
+              <li>JS OOP: classes, <code>extends</code> &amp; inheritance (Phase 05)</li>
+              <li>REST CRUD + <code>method-override</code> — Quora posts app (Phase 06)</li>
             </ul>
             <a class="card-link" href="https://github.com/shubham17290/mern/tree/main/02%20backend" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">&rarr;</span></a>
           </article>
@@ -251,7 +263,7 @@
         <div class="section-head">
           <span class="eyebrow">Featured</span>
           <h2>Featured Projects</h2>
-          <p>Real UIs built with plain HTML, CSS &amp; JavaScript.</p>
+          <p>Real UIs built with plain HTML, CSS &amp; JavaScript — plus the first full-stack apps: an Express + EJS GET/POST demo and a REST CRUD Quora clone.</p>
         </div>
         <div class="project-grid">
           <article class="project-card">
@@ -286,6 +298,22 @@
               <div class="project-meta"><span>CSS</span><span>Animations</span></div>
             </div>
           </article>
+          <article class="project-card">
+            <div class="project-thumb thumb-quora"><span>❓</span></div>
+            <div class="project-body">
+              <h3>Quora Basic REST</h3>
+              <p>Quora-style posts app (Backend Phase 06) — full REST CRUD on <code>/posts</code> with Express 5 + EJS, <code>method-override</code> PATCH/DELETE from HTML forms, reusable partials, light/dark/system theme toggle, in-memory store, and a Vercel serverless entrypoint.</p>
+              <div class="project-meta"><span>Node.js</span><span>Express 5</span><span>EJS</span><span>REST</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-thumb thumb-getpost"><span>🔀</span></div>
+            <div class="project-body">
+              <h3>GET vs POST Demo</h3>
+              <p>Backend Phase 04 miscellaneous demo — an Express server serving a separate Frontend folder, comparing GET <code>/search</code> (query) and POST <code>/register</code> (body) with client-side fetch handlers.</p>
+              <div class="project-meta"><span>Express</span><span>HTML Forms</span><span>Fetch</span></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -300,12 +328,53 @@
         </div>
         <div class="updates">
           <article class="update-card">
+            <div class="update-tag">Backend · REST</div>
+            <h3>Phase 06: Quora Basic REST app, reorganized + Vercel entrypoint</h3>
+            <p>New <code>02 backend/Phase 06 REST/02 Quora Basic REST implementation</code> — a Quora-style posts app with full REST CRUD (<code>GET /posts</code>, <code>GET /posts/new</code>, <code>POST /posts</code>, <code>GET /posts/:id</code>, <code>GET /posts/:id/edit</code>, <code>PATCH</code> &amp; <code>DELETE /posts/:id</code>) on Express <code>^5.3.0</code> + EJS <code>^7.0.2</code> + <code>method-override</code> <code>^3.0.0</code> (so HTML forms can send PATCH/DELETE via <code>_method</code>). Reorganized from one <code>index.js</code> into <code>src/server.js</code> (entry), <code>src/app.js</code> (setup), <code>src/routes/posts.routes.js</code>, <code>src/data/posts.js</code> (in-memory seed + CRUD), EJS <code>partials/</code> + <code>posts/</code> views, Quora-style light-theme CSS and a light/dark/system theme toggle (<code>localStorage</code>). A Vercel serverless entrypoint (<code>api/index.js</code> + <code>vercel.json</code>) now exports the same Express app for deployment; database arrives in a later phase — only <code>data/posts.js</code> will change.</p>
+            <ul class="update-list">
+              <li><code>02 backend/Phase 06 REST/02 Quora Basic REST implementation/src/app.js</code></li>
+              <li><code>02 backend/Phase 06 REST/02 Quora Basic REST implementation/src/routes/posts.routes.js</code></li>
+              <li><code>02 backend/Phase 06 REST/02 Quora Basic REST implementation/api/index.js</code></li>
+              <li><code>02 backend/Phase 06 REST/02 Quora Basic REST implementation/vercel.json</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Backend · JavaScript OOP</div>
+            <h3>Phase 05: JS OOP — classes &amp; inheritance</h3>
+            <p>New <code>02 backend/phase 05 javascript oops concepts</code> — classes and inheritance with a demo page: optimized <code>Person</code> class (<code>class.js</code>), then inheritance (<code>inheritance.js</code>) with <code>Student extends Person</code> (marks) and <code>Teacher extends Person</code> (subject) using <code>super(name, age)</code>; the page loads <code>inheritance.js</code>. Plus the JS OOP practice-questions PDF.</p>
+            <ul class="update-list">
+              <li><code>02 backend/phase 05 javascript oops concepts/class.js</code></li>
+              <li><code>02 backend/phase 05 javascript oops concepts/inheritance.js</code></li>
+              <li><code>02 backend/phase 05 javascript oops concepts/JS OOPS 11 (Qs).pdf</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Backend · Phase 04</div>
+            <h3>Phase 04 Miscellaneous: GET vs POST demo</h3>
+            <p>New <code>02 backend/phase 04 miscellaneous</code> — an Express server (<code>Backend/index.js</code>, port 3000) serving the separate <code>Frontend/</code> folder as static files, with <code>express.urlencoded()</code> + <code>express.json()</code>, <code>GET /search</code> echoing query data and <code>POST /register</code> echoing the parsed body; the demo page's client-side handlers submit both forms and show the JSON responses.</p>
+            <ul class="update-list">
+              <li><code>02 backend/phase 04 miscellaneous/Backend/index.js</code></li>
+              <li><code>02 backend/phase 04 miscellaneous/Frontend/index.html</code></li>
+              <li><code>02 backend/phase 04 miscellaneous/Frontend/script.js</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
+            <div class="update-tag">Backend · EJS</div>
+            <h3>Phase 03 expanded: EJS loops, partials &amp; static assets</h3>
+            <p><code>02 backend/phase 03 EJS Templating</code> grew beyond the intro home page: a <code>02 Loops</code> app rendering an Instagram profile from <code>data.json</code> with EJS loops, reusable <code>includes/head.ejs</code> + <code>includes/footer.ejs</code> partials, external CSS/JS served from separate <code>public/css</code> + <code>public/js</code> folders, a stylesheet and a button-click logger; profile data refreshed.</p>
+            <ul class="update-list">
+              <li><code>02 backend/phase 03 EJS Templating/02 Loops/index.js</code></li>
+              <li><code>02 backend/phase 03 EJS Templating/02 Loops/views/instagram.ejs</code></li>
+              <li><code>02 backend/phase 03 EJS Templating/02 Loops/views/includes/</code></li>
+            </ul>
+          </article>
+          <article class="update-card">
             <div class="update-tag">Backend · EJS</div>
             <h3>Phase 03 EJS Templating</h3>
-            <p>New <code>02 backend/phase 03 EJS Templating</code> — an Express 5 app rendering <code>views/home.ejs</code> with <code>app.set("view engine", "ejs")</code> + <code>res.render(...)</code>, injecting dynamic <code>appName</code>, <code>heading</code>, <code>subtitle</code>, a <code>features</code> array and <code>year</code>; EJS <code>^7.0.2</code> + Express <code>^5.3.0</code>.</p>
+            <p>New <code>02 backend/phase 03 EJS Templating</code> — an Express 5 app rendering <code>views/home.ejs</code> with <code>app.set("view engine", "ejs")</code> + <code>res.render(...)</code>, injecting dynamic <code>appName</code>, <code>heading</code>, <code>subtitle</code>, a <code>features</code> array and <code>year</code>; EJS <code>^7.0.2</code> + Express <code>^5.3.0</code>. Intro app now lives in <code>01 ejs intoduction/</code>.</p>
             <ul class="update-list">
-              <li><code>02 backend/phase 03 EJS Templating/index.js</code></li>
-              <li><code>02 backend/phase 03 EJS Templating/views/home.ejs</code></li>
+              <li><code>02 backend/phase 03 EJS Templating/01 ejs intoduction/index.js</code></li>
+              <li><code>02 backend/phase 03 EJS Templating/01 ejs intoduction/views/home.ejs</code></li>
             </ul>
           </article>
           <article class="update-card">
@@ -513,8 +582,9 @@
           <div class="stack-item"><span class="stack-icon">🅱️</span><div><h4>Bootstrap 5.3</h4><p>Components &amp; utilities</p></div></div>
           <div class="stack-item"><span class="stack-icon">⚡</span><div><h4>JavaScript ES6+</h4><p>Operators, DOM, async, loops</p></div></div>
           <div class="stack-item"><span class="stack-icon">⚛️</span><div><h4>React + Vite</h4><p>Components, HMR, React Compiler</p></div></div>
-          <div class="stack-item"><span class="stack-icon">🟢</span><div><h4>Node.js + Express 5</h4><p>Routing, middleware, REST APIs</p></div></div>
-          <div class="stack-item"><span class="stack-icon">📄</span><div><h4>EJS</h4><p>Server-side templating</p></div></div>
+          <div class="stack-item"><span class="stack-icon">🟢</span><div><h4>Node.js + Express 5</h4><p>Routing, middleware, REST CRUD, method-override</p></div></div>
+          <div class="stack-item"><span class="stack-icon">📄</span><div><h4>EJS</h4><p>Templating, loops &amp; partials</p></div></div>
+          <div class="stack-item"><span class="stack-icon">▲</span><div><h4>Vercel</h4><p>Serverless entrypoint for the Quora REST app</p></div></div>
           <div class="stack-item"><span class="stack-icon">🖥️</span><div><h4>Browser / Node</h4><p>HTML, CSS &amp; JS need no build</p></div></div>
           <div class="stack-item"><span class="stack-icon">🛠️</span><div><h4>Git · VS Code</h4><p>Tooling &amp; workflow</p></div></div>
         </div>
@@ -548,9 +618,11 @@ cd mern</code></pre>
           <div class="step">
             <div class="step-num">03</div>
             <div class="step-body">
-              <h3>Run JS</h3>
-              <pre><code>cd "01 frontend/03 JavaScript/03 phase 04/01 for loop"
-node app.js</code></pre>
+              <h3>Run Quora REST (Phase 06)</h3>
+              <pre><code>cd "02 backend/Phase 06 REST/02 Quora Basic REST implementation"
+npm install
+npm start
+# open http://localhost:8080</code></pre>
             </div>
           </div>
         </div>
