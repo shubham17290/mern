@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Full Stack Web Development — Learning Hub</title>
-  <meta name="description" content="A complete, hands-on learning repository for Full Stack Web Development: HTML5, CSS3, JavaScript ES6+ &amp; OOP, Bootstrap 5, React, Node.js, Express, EJS and REST CRUD. Clean, runnable code, minimal setup." />
+  <meta name="description" content="A complete, hands-on learning repository for Full Stack Web Development: HTML5, CSS3, JavaScript ES6+ &amp; OOP, Bootstrap 5, React, Node.js, Express, EJS, REST CRUD and MySQL. Clean, runnable code, minimal setup." />
   <meta property="og:title" content="Full Stack Web Development — Learning Hub" />
   <meta property="og:description" content="Concept-first files, assignments, mini-projects and resume-ready templates. Open in a browser and run." />
   <meta property="og:type" content="website" />
@@ -52,7 +52,7 @@
       <div class="container hero-inner">
         <div class="hero-badge">
           <span class="dot"></span>
-          Open Source · MIT Licensed · Full Stack in Progress · Updated for Backend Phase 6 · Quora REST
+          Open Source · MIT Licensed · Full Stack in Progress · Updated for Backend Phase 7 · Node with SQL
         </div>
         <h1 class="hero-title">
           Forge Your Skills in<br />
@@ -62,7 +62,7 @@
           A complete, hands-on learning journal — every concept captured as a small, focused,
           runnable file. From semantic HTML to JavaScript ES6+ loops, DOM manipulation,
           DOM events &amp; event bubbling, JS OOP classes &amp; inheritance, Bootstrap 5, React + Vite,
-          Node.js + Express &amp; EJS, and a Quora-style REST CRUD app with <code>method-override</code>.
+          Node.js + Express &amp; EJS, a Quora-style REST CRUD app with <code>method-override</code>, and Node with MySQL via <code>mysql2</code>.
           Frontend opens in a browser; backend apps run with Node.
         </p>
         <div class="hero-cta">
@@ -142,9 +142,9 @@
           <div class="tl-item">
             <div class="tl-dot"></div>
             <div class="tl-card">
-              <span class="tl-phase">Backend · Phases 01–06</span>
-              <h3>Node, Express, EJS &amp; REST</h3>
-              <p>Node modules · Express 5 routing, middleware &amp; path params · EJS templating, loops &amp; partials (Phase 03) · GET vs POST miscellaneous demo (Phase 04) · JS OOP classes &amp; inheritance (Phase 05) · Quora-style REST CRUD (Phase 06). React + Vite frontend in <code>basic-react-app</code>; MongoDB coming next.</p>
+              <span class="tl-phase">Backend · Phases 01–07</span>
+              <h3>Node, Express, EJS, REST &amp; SQL</h3>
+              <p>Node modules · Express 5 routing, middleware &amp; path params · EJS templating, loops &amp; partials (Phase 03) · GET vs POST miscellaneous demo (Phase 04) · JS OOP classes &amp; inheritance (Phase 05) · Quora-style REST CRUD (Phase 06) · Node + MySQL via <code>mysql2</code> — schema, init script &amp; Faker-seeded bulk inserts (Phase 07). React + Vite frontend in <code>basic-react-app</code>; MongoDB coming next.</p>
             </div>
           </div>
           <div class="tl-item">
@@ -153,6 +153,14 @@
               <span class="tl-phase">Backend · Phase 06</span>
               <h3>Quora Basic REST Implementation</h3>
               <p>Full REST CRUD over <code>/posts</code> — index, new, create, show, edit, PATCH &amp; DELETE — with <code>method-override</code> for HTML forms, EJS partials, light/dark/system theme toggle, in-memory store, and a Vercel serverless entrypoint.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-phase">Backend · Phase 07</span>
+              <h3>Node with SQL</h3>
+              <p>MySQL via <code>mysql2</code> — <code>schema.sql</code> creates the <code>mysql2</code> database &amp; <code>user</code> table, <code>init-db.js</code> loads it, and <code>index.js</code> seeds Faker-generated users with a bulk <code>INSERT ... VALUES ?</code>.</p>
             </div>
           </div>
         </div>
@@ -239,6 +247,7 @@
               <li>GET vs POST miscellaneous demo — separate Frontend/Backend (Phase 04)</li>
               <li>JS OOP: classes, <code>extends</code> &amp; inheritance (Phase 05)</li>
               <li>REST CRUD + <code>method-override</code> — Quora posts app (Phase 06)</li>
+              <li>Node + MySQL (<code>mysql2</code>): schema, init script &amp; Faker-seeded bulk insert (Phase 07)</li>
             </ul>
             <a class="card-link" href="https://github.com/shubham17290/mern/tree/main/02%20backend" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">&rarr;</span></a>
           </article>
@@ -263,7 +272,7 @@
         <div class="section-head">
           <span class="eyebrow">Featured</span>
           <h2>Featured Projects</h2>
-          <p>Real UIs built with plain HTML, CSS &amp; JavaScript — plus the first full-stack apps: an Express + EJS GET/POST demo and a REST CRUD Quora clone.</p>
+          <p>Real UIs built with plain HTML, CSS &amp; JavaScript — plus the first full-stack apps: an Express + EJS GET/POST demo, a REST CRUD Quora clone, and a Node + MySQL app.</p>
         </div>
         <div class="project-grid">
           <article class="project-card">
@@ -314,6 +323,14 @@
               <div class="project-meta"><span>Express</span><span>HTML Forms</span><span>Fetch</span></div>
             </div>
           </article>
+          <article class="project-card">
+            <div class="project-thumb thumb-sql"><span>🐬</span></div>
+            <div class="project-body">
+              <h3>Node with SQL</h3>
+              <p>Backend Phase 07 — MySQL with <code>mysql2</code>: <code>schema.sql</code> + <code>init-db.js</code> create the database and <code>user</code> table; <code>index.js</code> generates 100 Faker users and bulk-inserts rows with <code>INSERT INTO user (...) VALUES ?</code>.</p>
+              <div class="project-meta"><span>Node.js</span><span>MySQL</span><span>mysql2</span><span>Faker</span></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -327,6 +344,17 @@
           <p>What landed in the repository most recently.</p>
         </div>
         <div class="updates">
+          <article class="update-card">
+            <div class="update-tag">Backend · Node with SQL</div>
+            <h3>Phase 07: Node with SQL — MySQL via mysql2</h3>
+            <p>New <code>02 backend/Phase 07 Node with SQL</code> — Node talks to MySQL with <code>mysql2</code> <code>^3.26.7</code> (callback API in <code>index.js</code>, promise API in <code>init-db.js</code>) and <code>@faker-js/faker</code> <code>^10.6.0</code> for seed data. <code>schema.sql</code> creates the <code>mysql2</code> database and <code>user</code> table (<code>userId</code> primary key, UNIQUE <code>username</code>/<code>email</code>, <code>avatar</code>, <code>birthdate</code>, <code>registeredAt</code>); <code>init-db.js</code> loads it via <code>mysql2/promise</code> with <code>multipleStatements: true</code>; <code>index.js</code> generates 100 random users, <code>DESCRIBE user</code>s the table, keeps only the columns that exist, and bulk-inserts with <code>INSERT INTO user (...) VALUES ?</code>. The MySQL password stays a <code>YOUR_PASSWORD</code> placeholder — set yours locally before running.</p>
+            <ul class="update-list">
+              <li><code>02 backend/Phase 07 Node with SQL/schema.sql</code></li>
+              <li><code>02 backend/Phase 07 Node with SQL/init-db.js</code></li>
+              <li><code>02 backend/Phase 07 Node with SQL/index.js</code></li>
+              <li><code>02 backend/Phase 07 Node with SQL/commands.txt</code></li>
+            </ul>
+          </article>
           <article class="update-card">
             <div class="update-tag">Backend · REST</div>
             <h3>Phase 06: Quora Basic REST app, reorganized + Vercel entrypoint</h3>
@@ -584,6 +612,7 @@
           <div class="stack-item"><span class="stack-icon">⚛️</span><div><h4>React + Vite</h4><p>Components, HMR, React Compiler</p></div></div>
           <div class="stack-item"><span class="stack-icon">🟢</span><div><h4>Node.js + Express 5</h4><p>Routing, middleware, REST CRUD, method-override</p></div></div>
           <div class="stack-item"><span class="stack-icon">📄</span><div><h4>EJS</h4><p>Templating, loops &amp; partials</p></div></div>
+          <div class="stack-item"><span class="stack-icon">🐬</span><div><h4>MySQL · mysql2</h4><p>Schema, init scripts &amp; bulk inserts</p></div></div>
           <div class="stack-item"><span class="stack-icon">▲</span><div><h4>Vercel</h4><p>Serverless entrypoint for the Quora REST app</p></div></div>
           <div class="stack-item"><span class="stack-icon">🖥️</span><div><h4>Browser / Node</h4><p>HTML, CSS &amp; JS need no build</p></div></div>
           <div class="stack-item"><span class="stack-icon">🛠️</span><div><h4>Git · VS Code</h4><p>Tooling &amp; workflow</p></div></div>
@@ -623,6 +652,17 @@ cd mern</code></pre>
 npm install
 npm start
 # open http://localhost:8080</code></pre>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <h3>Run Node with SQL (Phase 07)</h3>
+              <pre><code>cd "02 backend/Phase 07 Node with SQL"
+npm install
+# set your MySQL password in init-db.js / index.js first
+node init-db.js   # creates the mysql2 database + user table
+node index.js     # Faker seed users, bulk INSERT</code></pre>
             </div>
           </div>
         </div>
