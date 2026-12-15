@@ -11,6 +11,8 @@ Thumbs.db
 # Local config / secrets
 config.js
 .env
+# Phase 07 local DB check scripts (contain a local MySQL password)
+**/_check_db*.js
 
 # Nested independent repo (its own remote: shubham17290/starting) - do not track in mern
 /01 frontend/04 git and github/starting/

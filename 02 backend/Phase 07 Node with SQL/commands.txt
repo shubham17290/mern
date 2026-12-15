@@ -1,0 +1,13 @@
+commands to run to , to see the database what is contains :
+
+1  Verify karo ki DB aur table ban gaya hai ya nahi:
+
+& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -e "USE mysql2; SHOW TABLES; DESCRIBE user;"
+
+2. Agar source command hi use karni hai (MySQL ke andar):
+
+& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+
+3. Ab mysql ko bina full path ke chalane ke liye (Same PowerShell session ke liye):
+
+ $env:Path += ";C:\Program Files\MySQL\MySQL Server 8.0\bin"
