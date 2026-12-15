@@ -52,7 +52,7 @@
       <div class="container hero-inner">
         <div class="hero-badge">
           <span class="dot"></span>
-          Open Source · MIT Licensed · Full Stack in Progress · Updated for Backend Phase 7 · Node with SQL
+          Open Source · MIT Licensed · Full Stack in Progress · Updated for Backend Phase 7 · Node with SQL — reorganized &amp; tested
         </div>
         <h1 class="hero-title">
           Forge Your Skills in<br />
@@ -62,7 +62,7 @@
           A complete, hands-on learning journal — every concept captured as a small, focused,
           runnable file. From semantic HTML to JavaScript ES6+ loops, DOM manipulation,
           DOM events &amp; event bubbling, JS OOP classes &amp; inheritance, Bootstrap 5, React + Vite,
-          Node.js + Express &amp; EJS, a Quora-style REST CRUD app with <code>method-override</code>, and Node with MySQL via <code>mysql2</code>.
+          Node.js + Express &amp; EJS, a Quora-style REST CRUD app with <code>method-override</code>, and a Node + MySQL user-directory app (Express 5, EJS, <code>mysql2</code> pool, Faker seed data, 16 tests).
           Frontend opens in a browser; backend apps run with Node.
         </p>
         <div class="hero-cta">
@@ -144,7 +144,7 @@
             <div class="tl-card">
               <span class="tl-phase">Backend · Phases 01–07</span>
               <h3>Node, Express, EJS, REST &amp; SQL</h3>
-              <p>Node modules · Express 5 routing, middleware &amp; path params · EJS templating, loops &amp; partials (Phase 03) · GET vs POST miscellaneous demo (Phase 04) · JS OOP classes &amp; inheritance (Phase 05) · Quora-style REST CRUD (Phase 06) · Node + MySQL via <code>mysql2</code> — schema, init script &amp; Faker-seeded bulk inserts (Phase 07). React + Vite frontend in <code>basic-react-app</code>; MongoDB coming next.</p>
+              <p>Node modules · Express 5 routing, middleware &amp; path params · EJS templating, loops &amp; partials (Phase 03) · GET vs POST miscellaneous demo (Phase 04) · JS OOP classes &amp; inheritance (Phase 05) · Quora-style REST CRUD (Phase 06) · Node + MySQL user-directory app — <code>mysql2</code> pool, <code>db/schema.sql</code>, init/seed scripts &amp; 16 tests (Phase 07). React + Vite frontend in <code>basic-react-app</code>; MongoDB coming next.</p>
             </div>
           </div>
           <div class="tl-item">
@@ -160,7 +160,7 @@
             <div class="tl-card">
               <span class="tl-phase">Backend · Phase 07</span>
               <h3>Node with SQL</h3>
-              <p>MySQL via <code>mysql2</code> — <code>schema.sql</code> creates the <code>mysql2</code> database &amp; <code>user</code> table, <code>init-db.js</code> loads it, and <code>index.js</code> seeds Faker-generated users with a bulk <code>INSERT ... VALUES ?</code>.</p>
+              <p>Express 5 + MySQL via <code>mysql2</code> — a user-directory web app: <code>db/schema.sql</code> creates the database &amp; <code>user</code> table, <code>scripts/init-db.js</code> loads it, <code>scripts/seed.js</code> inserts 100 Faker users with a bulk <code>INSERT ... VALUES ?</code>, and <code>src/index.js</code> serves <code>/</code> + <code>/user</code> (search, edit username) — backed by 16 <code>node:test</code> tests.</p>
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@
               <li>GET vs POST miscellaneous demo — separate Frontend/Backend (Phase 04)</li>
               <li>JS OOP: classes, <code>extends</code> &amp; inheritance (Phase 05)</li>
               <li>REST CRUD + <code>method-override</code> — Quora posts app (Phase 06)</li>
-              <li>Node + MySQL (<code>mysql2</code>): schema, init script &amp; Faker-seeded bulk insert (Phase 07)</li>
+              <li>Node + MySQL (<code>mysql2</code>): user-directory app, <code>src/</code> structure, pool config &amp; 16 tests (Phase 07)</li>
             </ul>
             <a class="card-link" href="https://github.com/shubham17290/mern/tree/main/02%20backend" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">&rarr;</span></a>
           </article>
@@ -327,8 +327,8 @@
             <div class="project-thumb thumb-sql"><span>🐬</span></div>
             <div class="project-body">
               <h3>Node with SQL</h3>
-              <p>Backend Phase 07 — MySQL with <code>mysql2</code>: <code>schema.sql</code> + <code>init-db.js</code> create the database and <code>user</code> table; <code>index.js</code> generates 100 Faker users and bulk-inserts rows with <code>INSERT INTO user (...) VALUES ?</code>.</p>
-              <div class="project-meta"><span>Node.js</span><span>MySQL</span><span>mysql2</span><span>Faker</span></div>
+              <p>Backend Phase 07 — an Express 5 + EJS user-directory app backed by MySQL (<code>mysql2</code> connection pool): total-users home page, searchable <code>/user</code> cards with inline edit-username, organized as <code>src/</code> (app, config, routes), <code>scripts/</code> (init-db, Faker seed, check-db) and <code>db/schema.sql</code>, with 16 fake-pool tests — no MySQL needed to run the suite.</p>
+              <div class="project-meta"><span>Node.js</span><span>Express 5</span><span>MySQL</span><span>EJS</span><span>Tests</span></div>
             </div>
           </article>
         </div>
@@ -346,13 +346,13 @@
         <div class="updates">
           <article class="update-card">
             <div class="update-tag">Backend · Node with SQL</div>
-            <h3>Phase 07: Node with SQL — MySQL via mysql2</h3>
-            <p>New <code>02 backend/Phase 07 Node with SQL</code> — Node talks to MySQL with <code>mysql2</code> <code>^3.26.7</code> (callback API in <code>index.js</code>, promise API in <code>init-db.js</code>) and <code>@faker-js/faker</code> <code>^10.6.0</code> for seed data. <code>schema.sql</code> creates the <code>mysql2</code> database and <code>user</code> table (<code>userId</code> primary key, UNIQUE <code>username</code>/<code>email</code>, <code>avatar</code>, <code>birthdate</code>, <code>registeredAt</code>); <code>init-db.js</code> loads it via <code>mysql2/promise</code> with <code>multipleStatements: true</code>; <code>index.js</code> generates 100 random users, <code>DESCRIBE user</code>s the table, keeps only the columns that exist, and bulk-inserts with <code>INSERT INTO user (...) VALUES ?</code>. The MySQL password stays a <code>YOUR_PASSWORD</code> placeholder — set yours locally before running.</p>
+            <h3>Phase 07: reorganized into src/, scripts/ &amp; db/ — full user-directory app</h3>
+            <p><code>02 backend/Phase 07 Node with SQL</code> grew from a seeder script into a complete Express 5 + EJS + MySQL app (<code>mysql2/promise</code> pool in <code>src/config/db.js</code>, <code>@faker-js/faker</code> seed data) and was reorganized from a flat root layout into a standard structure: <code>src/index.js</code> entry point (pool + listen, never seeds on boot), <code>src/app.js</code> factory (views, static, 404 &amp; error handler) and <code>src/routes/users.js</code> (<code>GET /</code> total count, <code>GET /user</code> searchable cards — password never selected — and validated edit-username). One-off CLIs moved to <code>scripts/</code>: <code>init-db.js</code> applies <code>db/schema.sql</code> and upgrades missing columns, <code>seed.js</code> idempotently inserts exactly 100 Faker users in a transaction, <code>check-db.js</code> inspects the DB. Backed by 16 <code>node:test</code> tests with an injected fake pool (no MySQL needed); setup is via <code>.env.example</code> → <code>.env</code>, and <code>commands.txt</code> was replaced by a proper <code>README.md</code>.</p>
             <ul class="update-list">
-              <li><code>02 backend/Phase 07 Node with SQL/schema.sql</code></li>
-              <li><code>02 backend/Phase 07 Node with SQL/init-db.js</code></li>
-              <li><code>02 backend/Phase 07 Node with SQL/index.js</code></li>
-              <li><code>02 backend/Phase 07 Node with SQL/commands.txt</code></li>
+              <li><code>02 backend/Phase 07 Node with SQL/src/</code> — app factory, config/db pool, routes/users</li>
+              <li><code>02 backend/Phase 07 Node with SQL/scripts/</code> — init-db, seed, check-db</li>
+              <li><code>02 backend/Phase 07 Node with SQL/db/schema.sql</code></li>
+              <li><code>02 backend/Phase 07 Node with SQL/test/</code> + <code>README.md</code></li>
             </ul>
           </article>
           <article class="update-card">
@@ -612,7 +612,7 @@
           <div class="stack-item"><span class="stack-icon">⚛️</span><div><h4>React + Vite</h4><p>Components, HMR, React Compiler</p></div></div>
           <div class="stack-item"><span class="stack-icon">🟢</span><div><h4>Node.js + Express 5</h4><p>Routing, middleware, REST CRUD, method-override</p></div></div>
           <div class="stack-item"><span class="stack-icon">📄</span><div><h4>EJS</h4><p>Templating, loops &amp; partials</p></div></div>
-          <div class="stack-item"><span class="stack-icon">🐬</span><div><h4>MySQL · mysql2</h4><p>Schema, init scripts &amp; bulk inserts</p></div></div>
+          <div class="stack-item"><span class="stack-icon">🐬</span><div><h4>MySQL · mysql2</h4><p>Connection pool, schema, seed scripts &amp; tests</p></div></div>
           <div class="stack-item"><span class="stack-icon">▲</span><div><h4>Vercel</h4><p>Serverless entrypoint for the Quora REST app</p></div></div>
           <div class="stack-item"><span class="stack-icon">🖥️</span><div><h4>Browser / Node</h4><p>HTML, CSS &amp; JS need no build</p></div></div>
           <div class="stack-item"><span class="stack-icon">🛠️</span><div><h4>Git · VS Code</h4><p>Tooling &amp; workflow</p></div></div>
@@ -660,9 +660,10 @@ npm start
               <h3>Run Node with SQL (Phase 07)</h3>
               <pre><code>cd "02 backend/Phase 07 Node with SQL"
 npm install
-# set your MySQL password in init-db.js / index.js first
-node init-db.js   # creates the mysql2 database + user table
-node index.js     # Faker seed users, bulk INSERT</code></pre>
+Copy-Item .env.example .env  # then set DB_PASSWORD in .env
+npm run init-db   # creates the mysql2 database + user table
+npm run seed      # 100 fake Faker users
+npm start         # open http://localhost:8080</code></pre>
             </div>
           </div>
         </div>
