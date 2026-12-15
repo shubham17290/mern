@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Phase 07</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👥</text></svg>">
+    <script>
+        // Theme pehle decide karo (flash of wrong theme na aaye): saved choice, warna system preference
+        try {
+            var savedTheme = localStorage.getItem("theme");
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+            else if (window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="home-body">
+    <main class="card home-card">
+        <div class="home-top">
+            <button type="button" class="btn btn-secondary btn-small theme-toggle" id="themeToggle">🌙 Dark</button>
+        </div>
+        <div class="home-icon">👥</div>
+        <h1>Total Users</h1>
+        <p class="big-count"><%= count %></p>
+        <p class="muted">users registered on our app</p>
+        <a class="btn btn-primary" href="/user">Show All Users →</a>
+    </main>
+
+    <script>
+        // Theme toggle (dark/light) — choice save hoti hai, refresh ke baad bhi yaad rehti hai
+        const themeToggle = document.getElementById("themeToggle");
+        function syncThemeLabel() {
+            themeToggle.textContent = document.documentElement.dataset.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+        }
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = nextTheme;
+            try { localStorage.setItem("theme", nextTheme); } catch (e) {}
+            syncThemeLabel();
+        });
+        syncThemeLabel();
+    </script>
+</body>
+</html>

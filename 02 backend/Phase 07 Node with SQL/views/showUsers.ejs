@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Users — Phase 07</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👥</text></svg>">
+    <script>
+        // Theme pehle decide karo (flash of wrong theme na aaye): saved choice, warna system preference
+        try {
+            var savedTheme = localStorage.getItem("theme");
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+            else if (window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <div>
+                <h1>👥 All Users</h1>
+                <p class="subtitle">Total registered users: <strong><%= users.length %></strong></p>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="btn btn-secondary theme-toggle" id="themeToggle">🌙 Dark</button>
+                <a class="btn btn-secondary" href="/">← Back to Home</a>
+            </div>
+        </header>
+
+        <div class="search-row">
+            <input type="search" id="search" placeholder="🔍 Search by name, username, email or phone..." autocomplete="off">
+        </div>
+
+        <section class="cards-grid" id="userCards">
+            <% users.forEach((user) => { %>
+            <article class="user-card">
+                <span class="card-avatar-wrap">
+                    <span class="avatar avatar-fallback card-avatar" aria-hidden="true"><%= (user.fullName || user.username || "?").charAt(0).toUpperCase() %></span>
+                    <% if (user.avatar) { %>
+                        <img class="avatar card-avatar card-avatar-img" src="<%= user.avatar %>" alt="<%= user.fullName || user.username %>" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+                    <% } %>
+                </span>
+                <h3 class="full-name"><%= user.fullName || user.username %></h3>
+                <p class="handle">@<%= user.username %></p>
+                <ul class="card-meta">
+                    <li>✉️ <a class="email" href="mailto:<%= user.email %>"><%= user.email %></a></li>
+                    <li>📱 <%= user.phone || "—" %></li>
+                    <li>🎂 <%= user.birthdate ? new Date(user.birthdate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—" %></li>
+                    <li>🗓️ <%= user.registeredAt ? new Date(user.registeredAt).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—" %></li>
+                    <li>🆔 <span class="mono user-id" title="<%= user.userId %>"><%= user.userId %></span></li>
+                </ul>
+                <button type="button" class="btn-mini btn-edit" data-edit-toggle>✏️ Edit username</button>
+                <form class="edit-form" method="POST" action="/user/<%= user.userId %>/username" hidden>
+                    <input type="text" name="username" value="<%= user.username %>" maxlength="50" required aria-label="New username">
+                    <button type="submit" class="btn-mini btn-save">Save</button>
+                    <button type="button" class="btn-mini btn-cancel" data-edit-cancel>Cancel</button>
+                </form>
+            </article>
+            <% }); %>
+        </section>
+
+        <% if (users.length === 0) { %>
+        <div class="empty-box">
+            <p>No users found yet.</p>
+            <p>Run <code>npm run seed</code> to generate 100 fake users.</p>
+        </div>
+        <% } %>
+        <p id="noResults" class="empty-box" hidden>No users match your search.</p>
+
+        <p class="note">🔒 Login passwords are never shown on this page.</p>
+    </main>
+
+    <script>
+        const input = document.getElementById("search");
+        const grid = document.getElementById("userCards");
+        const noResults = document.getElementById("noResults");
+
+        input.addEventListener("input", () => {
+            const q = input.value.trim().toLowerCase();
+            let visible = 0;
+            Array.from(grid.children).forEach((card) => {
+                const match = card.textContent.toLowerCase().includes(q);
+                card.style.display = match ? "" : "none";
+                if (match) visible++;
+            });
+            noResults.hidden = visible !== 0;
+        });
+
+        // Edit username: button se inline form kholo/band karo
+        document.querySelectorAll("[data-edit-toggle]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const form = btn.parentElement.querySelector(".edit-form");
+                form.hidden = !form.hidden;
+                if (!form.hidden) form.querySelector("input").focus();
+            });
+        });
+        document.querySelectorAll("[data-edit-cancel]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                btn.closest(".edit-form").hidden = true;
+            });
+        });
+
+        // Theme toggle (dark/light) — choice save hoti hai, refresh ke baad bhi yaad rehti hai
+        const themeToggle = document.getElementById("themeToggle");
+        function syncThemeLabel() {
+            themeToggle.textContent = document.documentElement.dataset.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+        }
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = nextTheme;
+            try { localStorage.setItem("theme", nextTheme); } catch (e) {}
+            syncThemeLabel();
+        });
+        syncThemeLabel();
+    </script>
+</body>
+</html>

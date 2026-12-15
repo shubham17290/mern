@@ -1,0 +1,463 @@
+/* Phase 07 — shared styles (home + showUsers pages)
+   Theme colors CSS variables me hain: default light, [data-theme="dark"] par dark.
+   Toggle button <html data-theme="dark"> set karta hai (choice localStorage me save hoti hai). */
+
+:root {
+  --bg-grad: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 55%, #ecfeff 100%);
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e8ecf5;
+  --border-dashed: #cbd5e1;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --focus-border: #818cf8;
+  --focus-ring: rgba(99, 102, 241, 0.15);
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --handle: #7c3aed;
+  --link: #2563eb;
+  --meta: #475569;
+  --meta-border: #eef2f7;
+  --mono: #64748b;
+  --btn2-bg: #eef2ff;
+  --btn2-border: #c7d2fe;
+  --btn2-text: #4f46e5;
+  --btn2-hover: #e0e7ff;
+  --code-bg: #eef2ff;
+  --code-text: #4f46e5;
+  --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --card-shadow-hover: 0 16px 32px rgba(79, 70, 229, 0.16);
+  --home-shadow: 0 20px 45px rgba(79, 70, 229, 0.14);
+  --avatar-ring: #e0e7ff;
+  --note: #94a3b8;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-grad: linear-gradient(135deg, #020617 0%, #0f172a 55%, #1e1b4b 100%);
+  --card-bg: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --border-dashed: #475569;
+  --input-bg: #0f172a;
+  --input-border: #475569;
+  --focus-border: #a78bfa;
+  --focus-ring: rgba(167, 139, 250, 0.25);
+  --handle: #a78bfa;
+  --link: #93c5fd;
+  --meta: #cbd5e1;
+  --meta-border: #334155;
+  --mono: #94a3b8;
+  --btn2-bg: #312e81;
+  --btn2-border: #4f46e5;
+  --btn2-text: #e0e7ff;
+  --btn2-hover: #3730a3;
+  --code-bg: #312e81;
+  --code-text: #c7d2fe;
+  --card-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.55);
+  --home-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  --avatar-ring: #475569;
+  --note: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ---------- Home page ---------- */
+
+.home-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.home-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: var(--home-shadow);
+  padding: 36px 56px 48px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  transition: background 0.25s ease;
+}
+
+.home-top {
+  text-align: right;
+  margin-bottom: 6px;
+}
+
+.home-icon {
+  font-size: 52px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.home-card h1 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.big-count {
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 8px;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 4px 0 28px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.45);
+}
+
+.btn-secondary {
+  color: var(--btn2-text);
+  background: var(--btn2-bg);
+  border-color: var(--btn2-border);
+}
+
+.btn-secondary:hover {
+  background: var(--btn2-hover);
+}
+
+/* ---------- Show users page ---------- */
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 36px 20px 48px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.subtitle strong {
+  color: var(--accent);
+}
+
+.search-row {
+  margin-bottom: 20px;
+}
+
+#search {
+  width: 100%;
+  padding: 13px 18px;
+  font-size: 15px;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#search:focus {
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+/* Cards grid — har user ek card */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 18px;
+}
+
+.user-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  padding: 24px 20px 18px;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.25s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.card-avatar {
+  display: block;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--avatar-ring);
+  background: var(--avatar-ring);
+}
+
+/* Fallback initial photo ke PEeche baithta hai — photo load/fail ho toh bhi circle khaali nahi dikhta */
+.card-avatar-wrap {
+  position: relative;
+  display: block;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 12px;
+}
+
+.card-avatar-wrap .card-avatar {
+  margin: 0;
+}
+
+.card-avatar-img {
+  position: absolute;
+  inset: 0;
+}
+
+.avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 30px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+}
+
+.full-name {
+  font-size: 17px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.handle {
+  color: var(--handle);
+  font-weight: 600;
+  font-size: 14px;
+  margin: 3px 0 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-meta {
+  list-style: none;
+  border-top: 1px solid var(--meta-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--meta);
+}
+
+.card-meta li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.email:hover {
+  text-decoration: underline;
+}
+
+.mono {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  color: var(--mono);
+}
+
+.user-id {
+  display: inline-block;
+  max-width: 150px;
+  vertical-align: bottom;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Edit username ---------- */
+
+.btn-mini {
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-edit {
+  margin-top: 14px;
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--btn2-border);
+}
+
+.btn-edit:hover {
+  background: var(--btn2-bg);
+}
+
+.btn-save {
+  color: #fff;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+}
+
+.btn-save:hover {
+  transform: translateY(-1px);
+}
+
+.btn-cancel {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--border-dashed);
+}
+
+.btn-cancel:hover {
+  color: var(--text);
+}
+
+.edit-form {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.edit-form[hidden] {
+  display: none;
+}
+
+.edit-form input {
+  width: 150px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.edit-form input:focus {
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.empty-box {
+  background: var(--card-bg);
+  border: 1px dashed var(--border-dashed);
+  border-radius: 16px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 15px;
+  padding: 36px 16px;
+  margin-top: 4px;
+}
+
+.empty-box code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--note);
+  font-size: 13.5px;
+  text-align: right;
+}
+
+/* ---------- Chhoti screens ---------- */
+
+@media (max-width: 640px) {
+  .page-header h1 {
+    font-size: 25px;
+  }
+
+  .home-card {
+    padding: 28px 24px 36px;
+  }
+
+  .big-count {
+    font-size: 60px;
+  }
+}
