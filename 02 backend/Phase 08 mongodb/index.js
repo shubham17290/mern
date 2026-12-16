@@ -74,6 +74,53 @@ async function insertNewUsers(users) {
   return User.insertMany(newUsers);
 }
 
+/* --------------------------------- Queries --------------------------------- */
+// find operations — .lean() returns plain JS objects (faster for reads)
+async function runFindQueries() {
+  // 1. find({}) — all documents
+  console.log("\n--- find({}) : all users ---");
+  const allUsers = await User.find({}).select("name email age").lean();
+  console.log(allUsers);
+
+  // 2. findOne({ ... }) — first document matching the condition
+  console.log("\n--- findOne({ email }) : one user by email ---");
+  const userByEmail = await User.findOne({ email: "tony@gmail.com" }).lean();
+  console.log(userByEmail);
+
+  // 3. findById(id) — document by its _id
+  //    (accepts an ObjectId or its string form — here we use the string form)
+  console.log("\n--- findById(id) : one user by _id ---");
+  const tonyId = userByEmail._id.toString();
+  console.log("Searching for _id:", tonyId);
+  const userById = await User.findById(tonyId).lean();
+  console.log(userById);
+
+  //    Valid-format id that doesn't exist in DB -> returns null (no error)
+  const notFoundUser = await User.findById(
+    new mongoose.Types.ObjectId()
+  ).lean();
+  console.log("Non-existent id result:", notFoundUser);
+
+  // 4. find with a filter — age greater than 30
+  console.log("\n--- find({ age: { $gt: 30 } }) : filtered users ---");
+  const usersAbove30 = await User.find({ age: { $gt: 30 } })
+    .select("name email age")
+    .lean();
+  console.log(usersAbove30);
+
+  // 5. find by name — exact match (case-sensitive: "Adam" !== "adam")
+  console.log("\n--- findOne({ name }) : one user by name ---");
+  const userByName = await User.findOne({ name: "Tony" }).lean();
+  console.log(userByName);
+
+  // find({ name }) returns an array of all matching documents
+  console.log("\n--- find({ name }) : users by name ---");
+  const usersByName = await User.find({ name: "Adam" })
+    .select("name email age")
+    .lean();
+  console.log(usersByName);
+}
+
 async function main() {
   await connectDB();
   await User.init(); // make sure indexes (unique email) are ready
@@ -82,6 +129,8 @@ async function main() {
   if (insertedUsers.length > 0) {
     console.log(`Inserted ${insertedUsers.length} user(s):`, insertedUsers);
   }
+
+  await runFindQueries();
 }
 
 /* --------------------------------- Bootstrap ------------------------------- */
