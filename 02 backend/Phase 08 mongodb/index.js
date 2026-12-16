@@ -164,6 +164,53 @@ async function runUpdateQueries() {
   console.log(updatedTony);
 }
 
+/* ------------------------------ Delete queries ----------------------------- */
+// NOTE: demos use temporary users created on the spot, so the real
+// seed users are never deleted. Each temp user is removed by its demo.
+async function runDeleteQueries() {
+  // 1. deleteOne — deletes the first document matching the condition
+  console.log("\n--- deleteOne({ email }) ---");
+  await User.insertMany([
+    { name: "TempOne", email: "temp1@example.com", age: 20 }
+  ]);
+  const deleteOneResult = await User.deleteOne({ email: "temp1@example.com" });
+  console.log(deleteOneResult); // { acknowledged: true, deletedCount: 1 }
+
+  // 2. deleteMany — deletes every document matching the condition
+  console.log("\n--- deleteMany({ email: { $in: [...] } }) ---");
+  await User.insertMany([
+    { name: "TempTwo", email: "temp2@example.com", age: 20 },
+    { name: "TempThree", email: "temp3@example.com", age: 20 }
+  ]);
+  const deleteManyResult = await User.deleteMany({
+    email: { $in: ["temp2@example.com", "temp3@example.com"] }
+  });
+  console.log(deleteManyResult); // { acknowledged: true, deletedCount: 2 }
+
+  // 3. findOneAndDelete — deletes and returns the deleted document
+  console.log("\n--- findOneAndDelete({ email }) ---");
+  await User.insertMany([
+    { name: "TempFour", email: "temp4@example.com", age: 20 }
+  ]);
+  const deletedByEmail = await User.findOneAndDelete({
+    email: "temp4@example.com"
+  }).lean();
+  console.log("Deleted document:", deletedByEmail);
+
+  // 4. findByIdAndDelete — delete by _id and return the deleted document
+  console.log("\n--- findByIdAndDelete(id) ---");
+  const [temp5] = await User.insertMany([
+    { name: "TempFive", email: "temp5@example.com", age: 20 }
+  ]);
+  const deletedById = await User.findByIdAndDelete(temp5._id).lean();
+  console.log("Deleted document:", deletedById);
+
+  // 5. Verify: all temp users are gone, real users are untouched
+  console.log("\n--- after deletions : remaining users ---");
+  const remainingUsers = await User.find({}).select("name email age").lean();
+  console.log(remainingUsers);
+}
+
 async function main() {
   await connectDB();
   await User.init(); // make sure indexes (unique email) are ready
@@ -175,6 +222,7 @@ async function main() {
 
   await runFindQueries();
   await runUpdateQueries();
+  await runDeleteQueries();
 }
 
 /* --------------------------------- Bootstrap ------------------------------- */
