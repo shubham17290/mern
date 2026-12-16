@@ -121,6 +121,49 @@ async function runFindQueries() {
   console.log(usersByName);
 }
 
+/* ------------------------------ Update queries ----------------------------- */
+async function runUpdateQueries() {
+  // 1. updateOne — only the first matching document is updated
+  console.log("\n--- updateOne({ email }, { age: 51 }) ---");
+  const updateOneResult = await User.updateOne(
+    { email: "tony@gmail.com" },
+    { age: 51 }
+  );
+  console.log(updateOneResult);
+
+  // 2. updateMany — every document matching the condition is updated
+  console.log("\n--- updateMany({ age: { $gt: 30 } }, { age: 48 }) ---");
+  const updateManyResult = await User.updateMany(
+    { age: { $gt: 30 } },
+    { age: 48 }
+  );
+  console.log(updateManyResult);
+
+  // 3. findOneAndUpdate — updates and returns the document
+  //    ({ returnDocument: "after" } returns the UPDATED doc, default returns the old one)
+  console.log(
+    "\n--- findOneAndUpdate({ email }, { age: 31 }, { returnDocument: 'after' }) ---"
+  );
+  const updatedPeter = await User.findOneAndUpdate(
+    { email: "peter@gmail.com" },
+    { age: 31 },
+    { returnDocument: "after" }
+  ).lean();
+  console.log(updatedPeter);
+
+  // 4. findByIdAndUpdate — update by _id and return the document
+  console.log(
+    "\n--- findByIdAndUpdate(id, { age: 50 }, { returnDocument: 'after' }) ---"
+  );
+  const tony = await User.findOne({ email: "tony@gmail.com" }).lean();
+  const updatedTony = await User.findByIdAndUpdate(
+    tony._id,
+    { age: 50 },
+    { returnDocument: "after" }
+  ).lean();
+  console.log(updatedTony);
+}
+
 async function main() {
   await connectDB();
   await User.init(); // make sure indexes (unique email) are ready
@@ -131,6 +174,7 @@ async function main() {
   }
 
   await runFindQueries();
+  await runUpdateQueries();
 }
 
 /* --------------------------------- Bootstrap ------------------------------- */
