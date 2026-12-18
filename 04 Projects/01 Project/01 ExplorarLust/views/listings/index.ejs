@@ -1,37 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExplorarLust - All Listings</title>
-  <style>
-    .listing-card img {
-      width: 300px;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-    .listing-card {
-      margin-bottom: 24px;
-    }
-  </style>
-</head>
-<body>
-  <h1>All Listings</h1>
-  <a href="/listings/new">Create New Listing</a>
-  <br /><br />
+<% layout("/layouts/boilerplate") %>
+<%- include("../includes/searchbar.ejs") %>
+
+<h1 class="mt-4 mb-3">All Listings</h1>
+<% if (allListings.length === 0) { %>
+  <p>No stays found<% if (search) { %> for "<%= search %>"<% } %>. <a href="/listings/new">Create the first listing</a>.</p>
+<% } %>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
   <% for (let listing of allListings) { %>
-    <div class="listing-card">
-      <img
-        src="<%= listing.image %>"
-        alt="<%= listing.title %>"
-        referrerpolicy="no-referrer"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';"
-      />
-      <br />
-      <a href="/listings/<%= listing._id %>"><b><%= listing.title %></b></a> - &#8377;<%= listing.price.toLocaleString("en-IN") %>
-      (<%= listing.location %>, <%= listing.country %>)
+    <div class="col">
+      <div class="card border-0 position-relative">
+        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+          <img
+            src="<%= listing.image %>"
+            alt="<%= listing.title %>"
+            class="card-img-top listing-img rounded-4"
+            referrerpolicy="no-referrer"
+          />
+        </a>
+        <button type="button" class="heart-btn btn p-0" aria-label="Save to wishlist">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <div class="card-body px-0">
+          <h6 class="mb-0 text-truncate"><%= listing.title %></h6>
+          <p class="text-muted small mb-1"><%= listing.location %>, <%= listing.country %></p>
+          <p class="mb-0"><b>&#8377;<%= listing.price.toLocaleString("en-IN") %></b> night</p>
+        </div>
+      </div>
     </div>
   <% } %>
-</body>
-</html>
+</div>

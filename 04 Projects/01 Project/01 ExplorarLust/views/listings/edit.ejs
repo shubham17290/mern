@@ -1,52 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExplorarLust - Edit Listing</title>
-</head>
-<body>
-  <h3>Edit your Listing</h3>
-  <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
-    <div>
-      <label for="title">Title</label>
-      <br />
-      <input id="title" name="title" type="text" value="<%= listing.title %>" required />
-    </div>
+<% layout("/layouts/boilerplate") %>
+<h3>Edit your Listing</h3>
+<form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+  <div>
+    <label for="title">Title</label>
     <br />
-    <div>
-      <label for="description">Description</label>
-      <br />
-      <textarea id="description" name="description" rows="4" cols="40"><%= listing.description %></textarea>
-    </div>
-    <br />
-    <div>
-      <label for="image">Image URL</label>
-      <br />
-      <input id="image" name="image" type="text" value="<%= listing.image %>" />
-    </div>
-    <br />
-    <div>
-      <label for="price">Price</label>
-      <br />
-      <input id="price" name="price" type="number" value="<%= listing.price %>" />
-    </div>
-    <br />
-    <div>
-      <label for="location">Location</label>
-      <br />
-      <input id="location" name="location" type="text" value="<%= listing.location %>" />
-    </div>
-    <br />
-    <div>
-      <label for="country">Country</label>
-      <br />
-      <input id="country" name="country" type="text" value="<%= listing.country %>" />
-    </div>
-    <br />
-    <button type="submit">Edit</button>
-  </form>
+    <input id="title" name="title" type="text" value="<%= listing.title %>" required />
+  </div>
   <br />
-  <a href="/listings/<%= listing._id %>">Back to listing</a>
-</body>
-</html>
+  <div>
+    <label for="description">Description</label>
+    <br />
+    <textarea id="description" name="description" rows="4" cols="40"><%= listing.description %></textarea>
+  </div>
+  <br />
+  <div>
+    <label for="image">Image URL</label>
+    <br />
+    <input id="image" name="image" type="text" value="<%= listing.image %>" />
+  </div>
+  <br />
+  <div>
+    <label for="price">Price</label>
+    <br />
+    <input id="price" name="price" type="number" value="<%= listing.price %>" />
+  </div>
+  <br />
+  <div>
+    <label for="location">Location</label>
+    <br />
+    <input id="location" name="location" type="text" value="<%= listing.location %>" />
+  </div>
+  <br />
+  <div>
+    <label for="country">Country</label>
+    <br />
+    <input id="country" name="country" type="text" value="<%= listing.country %>" />
+  </div>
+  <br />
+  <button type="submit">Edit</button>
+</form>
+<br />
+<a href="/listings/<%= listing._id %>">Back to listing</a>

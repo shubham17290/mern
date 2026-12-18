@@ -1,0 +1,43 @@
+// Navbar: highlight the current page link
+document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
+  const href = link.getAttribute("href");
+  const path = window.location.pathname;
+  const isActive =
+    path === href ||
+    (href === "/listings" &&
+      path.startsWith("/listings") &&
+      path !== "/listings/new");
+  if (isActive) {
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+  }
+});
+
+// Listing cards: wishlist heart toggle
+document.querySelectorAll(".heart-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const icon = btn.querySelector("i");
+    icon.classList.toggle("fa-solid");
+    icon.classList.toggle("fa-regular");
+    btn.classList.toggle("text-danger");
+  });
+});
+
+// Listing images: fallback if the image fails to load
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+document.querySelectorAll(".listing-img, .listing-image").forEach((img) => {
+  const useFallback = () => {
+    img.src = FALLBACK_IMAGE;
+  };
+  if (img.complete && img.naturalWidth === 0) useFallback();
+  else img.addEventListener("error", useFallback, { once: true });
+});
+
+// Delete form: ask before submitting
+document.querySelectorAll('form[action*="_method=DELETE"]').forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    if (!confirm("Are you sure you want to delete this listing?"))
+      event.preventDefault();
+  });
+});
