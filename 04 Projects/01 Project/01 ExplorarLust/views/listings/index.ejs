@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExplorarLust - All Listings</title>
+  <style>
+    .listing-card img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .listing-card {
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <h1>All Listings</h1>
+  <a href="/listings/new">Create New Listing</a>
+  <br /><br />
+  <% for (let listing of allListings) { %>
+    <div class="listing-card">
+      <img
+        src="<%= listing.image %>"
+        alt="<%= listing.title %>"
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';"
+      />
+      <br />
+      <a href="/listings/<%= listing._id %>"><b><%= listing.title %></b></a> - &#8377;<%= listing.price.toLocaleString("en-IN") %>
+      (<%= listing.location %>, <%= listing.country %>)
+    </div>
+  <% } %>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExplorarLust - New Listing</title>
+</head>
+<body>
+  <h3>Create a New Listing</h3>
+  <form method="POST" action="/listings">
+    <div>
+      <label for="title">Title</label>
+      <br />
+      <input id="title" name="title" type="text" placeholder="Enter title" required />
+    </div>
+    <br />
+    <div>
+      <label for="description">Description</label>
+      <br />
+      <textarea id="description" name="description" rows="4" cols="40" placeholder="Enter description"></textarea>
+    </div>
+    <br />
+    <div>
+      <label for="image">Image URL</label>
+      <br />
+      <input id="image" name="image" type="text" placeholder="Enter image URL (leave blank for default)" />
+    </div>
+    <br />
+    <div>
+      <label for="price">Price</label>
+      <br />
+      <input id="price" name="price" type="number" placeholder="1200" />
+    </div>
+    <br />
+    <div>
+      <label for="location">Location</label>
+      <br />
+      <input id="location" name="location" type="text" placeholder="Enter location" />
+    </div>
+    <br />
+    <div>
+      <label for="country">Country</label>
+      <br />
+      <input id="country" name="country" type="text" placeholder="Enter country" />
+    </div>
+    <br />
+    <button type="submit">Create</button>
+  </form>
+  <br />
+  <a href="/listings">Back to all listings</a>
+</body>
+</html>
