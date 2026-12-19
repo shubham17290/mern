@@ -38,18 +38,10 @@ document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
   }
 });
 
-// Card click handler: redirect to show page
-document.querySelectorAll(".card.border-0.position-relative").forEach((card) => {
-  card.addEventListener("click", (e) => {
-    // Don't redirect if heart button was clicked
-    if (e.target.closest(".heart-btn")) return;
-    // Redirect to the listing show page
-    const link = card.querySelector("a");
-    if (link) {
-      window.location.href = link.href;
-    }
-  });
-});
+// Cards are clickable via Bootstrap's .stretched-link on the image anchor
+// (native single navigation). A JS click handler here raced the anchor's
+// own navigation on image clicks - two document loads, one aborted -
+// which showed up as a blink/flash on every card click.
 
 // Listing cards: wishlist heart toggle, persisted in localStorage
 const WISHLIST_KEY = "explorarlust-wishlist";
