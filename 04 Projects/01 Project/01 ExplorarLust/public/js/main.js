@@ -1,3 +1,28 @@
+// Theme toggle
+const themeToggle = document.getElementById("theme-toggle");
+const themeMoon = document.getElementById("theme-moon");
+const themeSun = document.getElementById("theme-sun");
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    themeMoon.style.display = isDark ? "none" : "inline";
+    themeSun.style.display = isDark ? "inline" : "none";
+    // Save preference to localStorage
+    localStorage.setItem("theme", isDark ? "light" : "dark");
+  });
+
+  // Check for saved preference or system preference
+  const savedTheme = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+    document.body.classList.add("dark");
+    themeMoon.style.display = "none";
+    themeSun.style.display = "inline";
+  }
+}
+
 // Navbar: highlight the current page link
 document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
   const href = link.getAttribute("href");
