@@ -7,9 +7,14 @@ const DEFAULT_IMAGE =
 const listingSchema = new Schema({
   title: {
     type: String,
-    required: true
+    required: true,
+    trim: true,
   },
-  description: String,
+  description: {
+    type: String,
+    required: true,
+    trim: true,
+  },
   image: {
     type: String,
     default: DEFAULT_IMAGE,
@@ -17,12 +22,24 @@ const listingSchema = new Schema({
       if (typeof v !== "string") return v;
       const trimmed = v.trim();
       return trimmed === "" ? DEFAULT_IMAGE : trimmed;
-    }
+    },
   },
-  price: Number,
-  location: String,
-  country: String
-});
+  price: {
+    type: Number,
+    required: true,
+    min: 0,
+  },
+  location: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  country: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+}, { timestamps: true });
 
 const Listing = mongoose.model("Listing", listingSchema);
 
