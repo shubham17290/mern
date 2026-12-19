@@ -1,24 +1,50 @@
 <% layout("/layouts/boilerplate") %>
-<h2>Listing Details</h2>
-<ul>
-  <li><%= listing.title %></li>
-  <li><%= listing.description %></li>
-  <li>
+<% block("pageTitle") { %>Listing Details: <%= listing.title || 'Unnamed' %> <% } %>
+<main class="max-w-2xl mx-auto py-8">
+  <div class="card border-0 shadow-lg rounded-2xl overflow-hidden max-h-80 flex items-center">
     <img
-      class="listing-image"
       src="<%= listing.image %>"
       alt="<%= listing.title %>"
-      referrerpolicy="no-referrer"
+      class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
     />
-  </li>
-  <li>&#8377;<%= listing.price.toLocaleString("en-IN") %></li>
-  <li><%= listing.location %></li>
-  <li><%= listing.country %></li>
-</ul>
-<a href="/listings/<%= listing._id %>/edit">Edit this listing</a>
-<br /><br />
-<form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-  <button type="submit">Delete</button>
-</form>
+  </div>
+  <div class="px-6 py-8">
+    <h1 class="mb-1 text-3xl font-extrabold text-gray-900">
+      <%= listing.title %>
+    </h1>
+    <p class="mb-6 text-lg text-gray-500">
+      <%= listing.description %>
+    </p>
+    <div class="grid grid-cols-2 gap-4 mb-6">
+      <div>
+        <p class="text-gray-400 text-sm mb-1">Price</p>
+        <p class="text-2xl font-bold text-green-600">
+          &#8377;<%= listing.price.toLocaleString("en-IN") %>
+        </p>
+      </div>
+      <div>
+        <p class="text-gray-400 text-sm mb-1">Location</p>
+        <p class="text-gray-800">
+          <%= listing.location %>, <%= listing.country %>
+        </p>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 pt-8">
+      <a href="/listings/<%= listing._id %>/edit" class="inline-block py-2 px-4 bg-green-600 text-white font-medium rounded-md hover:bg-green-700 text-sm">
+        <i class="fa-solid fa-pen me-2"></i>Edit this listing
+      </a>
+      <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="inline-block py-2 px-4 ml-3">
+        <button type="submit" class="text-red-600 text-sm hover:text-red-800">
+          <i class="fa-solid fa-trash me-2"></i>Delete
+        </button>
+      </form>
+    </div>
+  </div>
+</main>
 <br />
-<a href="/listings">Back to all listings</a>
+<div class="max-w-2xl mx-auto text-center">
+  <a href="/listings" class="inline-block py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors">
+    ← Back to all listings
+  </a>
+</a>
+</div>
