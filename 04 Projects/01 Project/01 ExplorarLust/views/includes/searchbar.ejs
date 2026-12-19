@@ -1,16 +1,16 @@
 <form action="/listings" method="GET" class="searchbar mx-auto d-flex align-items-center">
   <div class="flex-grow-1 ps-4">
-    <label for="searchInput" class="form-label fw-semibold small mb-0">Where</label>
     <input
       id="searchInput"
       type="search"
       name="search"
-      class="form-control border-0 shadow-none p-0"
-      placeholder="Search destinations"
+      class="form-control border-0 shadow-sm rounded-pill py-2 px-3"
+      placeholder="Search destinations, cities, or countries..."
       value="<%= typeof search !== 'undefined' ? search : '' %>"
+      aria-label="Search listings"
     />
   </div>
-  <button type="submit" class="btn search-btn rounded-circle me-2" aria-label="Search">
+  <button type="submit" class="btn btn-outline-primary rounded-pill py-2 px-3" aria-label="Search listings">
     <i class="fa-solid fa-magnifying-glass"></i>
   </button>
 </form>
