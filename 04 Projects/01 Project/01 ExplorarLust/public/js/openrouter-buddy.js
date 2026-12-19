@@ -75,6 +75,9 @@
       if (typeof result?.reply !== "string") throw new Error("The buddy could not reply right now. Please try again.");
 
       conversation.push({ role: "assistant", content: result.reply });
+      // Cap client-side history (the server only ever reads the last 12).
+      if (conversation.length > 24)
+        conversation.splice(0, conversation.length - 24);
       addMessage(result.reply, "assistant");
     } catch (error) {
       // Pop only the user message this call added, so the next send still
@@ -111,5 +114,21 @@
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) setOpen(false);
+    // Keep Tab focus inside the open panel.
+    if (event.key === "Tab" && !panel.hidden) {
+      const focusable = [...panel.querySelectorAll("button, textarea, input, [href]")].filter(
+        (el) => !el.disabled
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 })();
