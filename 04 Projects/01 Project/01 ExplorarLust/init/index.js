@@ -1,8 +1,14 @@
 const mongoose = require("mongoose");
 const initData = require("./data.js");
 const Listing = require("../models/listing.js");
+const path = require("path");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/explorarLust";
+try {
+  process.loadEnvFile(path.join(__dirname, "..", ".env"));
+} catch {}
+
+const MONGO_URL =
+  process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/explorarLust";
 
 async function main() {
   await mongoose.connect(MONGO_URL);
