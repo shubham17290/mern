@@ -1,23 +1,18 @@
 <% layout("/layouts/boilerplate") %>
 
 <%
-  const PLACEHOLDER = '/images/placeholder.jpg';
-  const price       = Number(listing.price || 0);
-  const fmtPrice    = price.toLocaleString("en-IN");
-  const hasCountry  = listing.country && listing.country.trim() !== '';
-  const locationStr = [listing.location, listing.country].filter(Boolean).join(', ');
-  const currentUser = typeof user !== 'undefined' ? user : null;
-  const isOwner     = currentUser && listing.author &&
-                      String(currentUser._id) === String(listing.author._id);
+  // Same default image as models/listing.js DEFAULT_IMAGE (no local placeholder asset exists).
+  const PLACEHOLDER = "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+  const price = Number(listing.price || 0);
+  const fmtPrice = price.toLocaleString("en-IN");
+  const locationStr = [listing.location, listing.country].filter(Boolean).join(", ");
 %>
 
-<div class="container py-4">
+<div class="py-4">
   <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-7">
 
-      <a href="/listings" class="btn btn-outline btn-sm mb-3">
-        <i class="fa-solid fa-arrow-left me-2"></i>All listings
-      </a>
+      <a href="/listings" class="btn btn-outline mb-3">← Back to all listings</a>
 
       <article class="surface-card rounded-3 shadow-sm overflow-hidden">
 
@@ -47,10 +42,14 @@
           <div class="row g-3 mb-4">
             <div class="col-12 col-sm-6">
               <p class="text-muted small text-uppercase fw-semibold mb-1">Price</p>
-              <p class="fs-4 fw-bold text-success mb-0">
-                &#8377;<%= fmtPrice %>
-                <span class="fs-6 fw-normal text-muted">/ night</span>
-              </p>
+              <% if (price) { %>
+                <p class="fs-4 fw-bold text-success mb-0">
+                  &#8377;<%= fmtPrice %>
+                  <span class="fs-6 fw-normal text-muted">/ night</span>
+                </p>
+              <% } else { %>
+                <p class="fs-4 fw-bold mb-0">—</p>
+              <% } %>
             </div>
             <div class="col-12 col-sm-6">
               <p class="text-muted small text-uppercase fw-semibold mb-1">Location</p>
@@ -66,19 +65,16 @@
             </p>
           <% } %>
 
-          <% if (isOwner) { %>
-            <div class="border-top pt-4 d-flex flex-wrap gap-2">
-              <a href="/listings/<%= listing._id %>/edit" class="btn btn-success">
-                <i class="fa-solid fa-pen me-2"></i>Edit listing
-              </a>
-              <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="d-inline"
-                    onsubmit="return confirm('Delete this listing permanently? This cannot be undone.');">
-                <button type="submit" class="btn btn-outline-danger">
-                  <i class="fa-solid fa-trash me-2"></i>Delete
-                </button>
-              </form>
-            </div>
-          <% } %>
+          <div class="border-top pt-4 d-flex flex-wrap gap-2">
+            <a href="/listings/<%= listing._id %>/edit" class="btn btn-success">
+              <i class="fa-solid fa-pen me-2"></i>Edit listing
+            </a>
+            <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="d-inline">
+              <button type="submit" class="btn btn-danger">
+                <i class="fa-solid fa-trash me-2"></i>Delete
+              </button>
+            </form>
+          </div>
 
         </div>
       </article>
