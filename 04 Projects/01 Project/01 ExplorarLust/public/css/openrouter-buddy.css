@@ -1,10 +1,12 @@
 .buddy-widget {
-  --buddy-ink: #192b29;
-  --buddy-muted: #73817b;
+  /* Theme-aware: follow the app's light/dark variables instead of a
+     hardcoded light palette (this file loads after style.css). */
+  --buddy-ink: var(--text-color);
+  --buddy-muted: #8a9a92;
   --buddy-accent: #177d68;
   --buddy-accent-deep: #106653;
-  --buddy-paper: #fffefa;
-  --buddy-line: #e9eee8;
+  --buddy-paper: var(--card-bg);
+  --buddy-line: var(--border-color);
   position: fixed;
   z-index: 1000;
   right: 24px;
@@ -157,7 +159,7 @@
   padding: 20px 16px;
   background:
     radial-gradient(ellipse at 95% 0%, rgba(221, 239, 226, 0.35), transparent 38%),
-    #fffefa;
+    var(--buddy-paper);
   scroll-behavior: smooth;
 }
 
@@ -173,9 +175,9 @@
 
 .buddy-message-assistant {
   align-self: flex-start;
-  border: 1px solid #e8eee8;
+  border: 1px solid var(--buddy-line);
   border-bottom-left-radius: 5px;
-  background: #f4f7f2;
+  background: var(--bg-color);
 }
 
 .buddy-message-user {
@@ -194,10 +196,10 @@
 
 .buddy-suggestion {
   padding: 8px 10px;
-  border: 1px solid #dbe7dc;
+  border: 1px solid var(--buddy-line);
   border-radius: 999px;
-  background: #fff;
-  color: var(--buddy-accent-deep);
+  background: var(--buddy-paper);
+  color: var(--text-color);
   cursor: pointer;
   font: inherit;
   font-size: 11px;
@@ -206,7 +208,7 @@
 
 .buddy-suggestion:hover {
   border-color: #a9c9b6;
-  background: #f3f8f1;
+  background: var(--bg-color);
 }
 
 .buddy-message-typing {
@@ -235,9 +237,9 @@
   gap: 9px;
   margin: 0 14px;
   padding: 10px 10px 10px 13px;
-  border: 1px solid #e0e7df;
+  border: 1px solid var(--buddy-line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--bg-color);
   box-shadow: 0 2px 7px rgba(27, 54, 44, 0.04);
 }
 
