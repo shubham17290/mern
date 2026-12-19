@@ -51,20 +51,42 @@ document.querySelectorAll(".card.border-0.position-relative").forEach((card) => 
   });
 });
 
-// Listing cards: wishlist heart toggle
-document.querySelectorAll(".heart-btn").forEach((btn) => {
+// Listing cards: wishlist heart toggle, persisted in localStorage
+const WISHLIST_KEY = "explorarlust-wishlist";
+function loadWishlist() {
+  try {
+    const v = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+    return new Set(Array.isArray(v) ? v : []);
+  } catch {
+    return new Set();
+  }
+}
+const wishlist = loadWishlist();
+document.querySelectorAll(".heart-btn[data-listing-id]").forEach((btn) => {
+  const icon = btn.querySelector("i");
+  const id = btn.dataset.listingId;
+  const apply = () => {
+    const saved = wishlist.has(id);
+    icon.classList.toggle("fa-solid", saved);
+    icon.classList.toggle("fa-regular", !saved);
+    btn.classList.toggle("text-danger", saved);
+  };
+  apply();
   btn.addEventListener("click", () => {
-    const icon = btn.querySelector("i");
-    icon.classList.toggle("fa-solid");
-    icon.classList.toggle("fa-regular");
-    btn.classList.toggle("text-danger");
+    if (wishlist.has(id)) wishlist.delete(id);
+    else wishlist.add(id);
+    try {
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify([...wishlist]));
+    } catch {}
+    apply();
   });
 });
 
 // Listing images: fallback if the image fails to load
+// Keep this URL in sync with DEFAULT_IMAGE in models/listing.js.
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
-document.querySelectorAll(".listing-img, .listing-image").forEach((img) => {
+document.querySelectorAll(".listing-img, .listing-hero").forEach((img) => {
   const useFallback = () => {
     img.src = FALLBACK_IMAGE;
   };
