@@ -1,19 +1,11 @@
 <header>
   <nav
-    class="navbar navbar-expand-lg border-bottom sticky-top shadow-sm"
+    class="navbar navbar-expand-lg border-bottom sticky-top"
     aria-label="Main navigation"
   >
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="/">
-        <i class="fa-solid fa-compass me-2" aria-hidden="true" style="color: #177d68;"></i>
-        ExplorarLust
-      </a>
-      <button class="btn btn-outline-primary rounded-pill px-2 d-none d-lg-block ms-3" id="theme-toggle" aria-label="Toggle theme">
-        <i class="fa-solid fa-moon me-1" id="theme-moon" style="display:inline; color: #192b29;"></i>
-        <i class="fa-solid fa-sun me-1" id="theme-sun" style="display:none; color: #f5a623;"></i>
-      </button>
+    <div class="container-fluid px-3">
       <button
-        class="navbar-toggler"
+        class="navbar-toggler ms-auto"
         type="button"
         data-bs-toggle="collapse"
         data-bs-target="#mainNavbar"
@@ -26,26 +18,32 @@
       <div class="collapse navbar-collapse pb-3 pb-lg-0" id="mainNavbar">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" href="/listings"><i class="fa-solid fa-list me-1"></i>All Listings</a>
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/listings">All Listings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/listings/new">Add new Listing</a>
           </li>
         </ul>
-        <form class="d-flex align-center gap-2">
+        <form class="d-flex align-center gap-2 mt-3 mt-lg-0" action="/listings" method="GET">
           <input
             class="form-control form-control-sm me-0"
             type="search"
+            name="search"
             placeholder="Search..."
             aria-label="Search"
           />
-          <button class="btn btn-outline-primary btn-sm" type="submit">
+          <button class="btn btn-outline btn-sm" type="submit" aria-label="Search listings">
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
         </form>
-        <a
-          class="btn btn-success rounded-pill px-3 d-block d-lg-inline-block"
-          href="/listings/new"
-          >Create New Listing</a
-        >
       </div>
+      <button class="btn btn-outline rounded-pill px-2 ms-2" id="theme-toggle" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon me-1" id="theme-moon" style="display:inline; color: #192b29;"></i>
+        <i class="fa-solid fa-sun me-1" id="theme-sun" style="display:none; color: #f5a623;"></i>
+      </button>
     </div>
   </nav>
 </header>
