@@ -1,6 +1,6 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="container py-4">
+<div class="py-4">
   <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-7">
 
@@ -45,7 +45,7 @@
             <label for="price" class="form-label">Price (INR)</label>
             <input id="price" name="price" type="number" class="form-control" min="0" step="1"
                    placeholder="1200" required
-                   value="<%= (typeof listing !== 'undefined' && listing && listing.price) ? listing.price : '' %>">
+                   value="<%= (typeof listing !== 'undefined' && listing && listing.price !== undefined && listing.price !== null && listing.price !== '') ? listing.price : '' %>">
           </div>
 
           <div class="col-12 col-sm-6">
