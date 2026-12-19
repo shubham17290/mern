@@ -1,49 +1,110 @@
 <% layout("/layouts/boilerplate") %>
-<h2>Listing Details</h2>
-<div class="max-w-2xl mx-auto py-8">
-  <div class="card border-0 shadow-lg rounded-2xl overflow-hidden max-h-80 flex items-center">
-    <img
-      src="<%= listing.image %>"
-      alt="<%= listing.title %>"
-      class="w-full h-full object-cover transition-transform duration-300"
-    />
+
+<%
+  /* ---- Defensive locals ---- */
+  const PLACEHOLDER = '/images/placeholder.jpg'; // adjust to your asset path
+  const price       = Number(listing.price || 0);
+  const fmtPrice    = price.toLocaleString("en-IN");
+  const hasCountry  = listing.country && listing.country.trim() !== '';
+  const locationStr = [listing.location, listing.country].filter(Boolean).join(', ');
+  const currentUser = typeof user !== 'undefined' ? user : null;
+  const isOwner     = currentUser && listing.author &&
+                      String(currentUser._id) === String(listing.author._id);
+%>
+
+<div class="max-w-2xl mx-auto py-8 px-4">
+
+  <%# ---- Top bar: back link + title ---- %>
+  <div class="flex items-center justify-between mb-4">
+    <a href="/listings"
+       class="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 transition">
+      <i class="fa-solid fa-arrow-left me-2"></i>All listings
+    </a>
   </div>
-  <div class="px-6 py-8">
-    <h1 class="mb-1 text-3xl font-extrabold text-gray-900">
-      <%= listing.title %>
-    </h1>
-    <p class="mb-6 text-lg text-gray-500">
-      <%= listing.description %>
-    </p>
-    <div class="grid grid-cols-2 gap-4 mb-6">
-      <div>
-        <p class="text-gray-400 text-sm mb-1">Price</p>
-        <p class="text-2xl font-bold text-green-600">
-          &#8377;<%= listing.price.toLocaleString("en-IN") %>
+
+  <article class="bg-white border border-gray-200 shadow-lg rounded-2xl overflow-hidden">
+
+    <%# ---- Hero image ---- %>
+    <figure class="w-full max-h-80 overflow-hidden bg-gray-100">
+      <img
+        src="<%= listing.image || PLACEHOLDER %>"
+        alt="<%= listing.title %>"
+        class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='<%= PLACEHOLDER %>'"
+      />
+    </figure>
+
+    <%# ---- Body ---- %>
+    <div class="px-6 py-8">
+
+      <h1 class="mb-1 text-3xl font-extrabold text-gray-900">
+        <%= listing.title %>
+      </h1>
+
+      <% if (locationStr) { %>
+        <p class="mb-4 text-sm text-gray-500 inline-flex items-center">
+          <i class="fa-solid fa-location-dot me-2"></i><%= locationStr %>
         </p>
-      </div>
-      <div>
-        <p class="text-gray-400 text-sm mb-1">Location</p>
-        <p class="text-gray-800">
-          <%= listing.location %>, <%= listing.country %>
+      <% } %>
+
+      <% if (listing.description) { %>
+        <p class="mb-6 text-lg text-gray-600 whitespace-pre-wrap">
+          <%= listing.description %>
         </p>
+      <% } %>
+
+      <%# ---- Price + Location grid ---- %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div>
+          <p class="text-gray-400 text-xs uppercase tracking-wide mb-1">Price</p>
+          <p class="text-2xl font-bold text-green-600">
+            &#8377;<%= fmtPrice %>
+            <span class="text-sm font-normal text-gray-500">/ night</span>
+          </p>
+        </div>
+        <div>
+          <p class="text-gray-400 text-xs uppercase tracking-wide mb-1">Location</p>
+          <p class="text-gray-800"><%= locationStr || '—' %></p>
+        </div>
       </div>
+
+      <%# ---- Meta (only if present) ---- %>
+      <% if (listing.createdAt) { %>
+        <p class="text-xs text-gray-400 mb-6">
+          Listed <%= new Date(listing.createdAt).toLocaleDateString('en-IN', {
+            year: 'numeric', month: 'short', day: 'numeric'
+          }) %>
+        </p>
+      <% } %>
+
+      <%# ---- Owner actions ---- %>
+      <% if (isOwner) { %>
+        <div class="border-t border-gray-200 pt-6 flex flex-wrap items-center gap-3">
+
+          <a href="/listings/<%= listing._id %>/edit"
+             class="inline-flex items-center py-2 px-4 bg-green-600 text-white
+                    font-medium rounded-md hover:bg-green-700 text-sm
+                    focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition">
+            <i class="fa-solid fa-pen me-2"></i>Edit listing
+          </a>
+
+          <form method="POST"
+                action="/listings/<%= listing._id %>?_method=DELETE"
+                onsubmit="return confirm('Delete this listing permanently? This cannot be undone.');">
+            <button type="submit"
+                    class="inline-flex items-center py-2 px-4 border border-red-200
+                           text-red-600 rounded-md text-sm hover:bg-red-50
+                           focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition">
+              <i class="fa-solid fa-trash me-2"></i>Delete
+            </button>
+          </form>
+
+        </div>
+      <% } %>
+
     </div>
-    <div class="border-t border-gray-200 pt-8">
-      <a href="/listings/<%= listing._id %>/edit" class="inline-block py-2 px-4 bg-green-600 text-white font-medium rounded-md hover:bg-green-700 text-sm">
-        <i class="fa-solid fa-pen me-2"></i>Edit this listing
-      </a>
-      <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="inline-block py-2 px-4 ml-3">
-        <button type="submit" class="text-red-600 text-sm hover:text-red-800">
-          <i class="fa-solid fa-trash me-2"></i>Delete
-        </button>
-      </form>
-    </div>
-  </div>
-</div>
-<br />
-<div class="max-w-2xl mx-auto text-center">
-  <a href="/listings" class="inline-block py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-100">
-    ← Back to all listings
-  </a>
+  </article>
+
 </div>

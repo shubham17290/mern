@@ -1,31 +1,108 @@
 <% layout("/layouts/boilerplate") %>
 <%- include("../includes/searchbar.ejs") %>
 
-<h1 class="mt-4 mb-3">All Listings</h1>
-<% if (allListings.length === 0) { %>
-  <p>No stays found<% if (search) { %> for "<%= search %>"<% } %>. <a href="/listings/new">Create the first listing</a>.</p>
-<% } %>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-  <% for (let listing of allListings) { %>
-    <div class="col">
-      <div class="card border-0 position-relative">
-        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
-          <img
-            src="<%= listing.image %>"
-            alt="<%= listing.title %>"
-            class="card-img-top listing-img rounded-4"
-            referrerpolicy="no-referrer"
-          />
-        </a>
-        <button type="button" class="heart-btn btn p-0" aria-label="Save to wishlist">
-          <i class="fa-regular fa-heart"></i>
-        </button>
-        <div class="card-body px-0">
-          <h6 class="mb-0 text-truncate"><%= listing.title %></h6>
-          <p class="text-muted small mb-1"><%= listing.location %>, <%= listing.country %></p>
-          <p class="mb-0"><b>&#8377;<%= listing.price.toLocaleString("en-IN") %></b> night</p>
-        </div>
-      </div>
+<%
+  /* ---- Defensive locals ---- */
+  const items     = Array.isArray(allListings) ? allListings : [];
+  const hasSearch = typeof search !== 'undefined' && search && search.trim() !== '';
+  const fmtPrice  = (n) => Number(n || 0).toLocaleString("en-IN");
+  const PLACEHOLDER = '/images/placeholder.jpg'; // adjust to your asset path
+%>
+
+<div class="container py-4">
+
+  <%# ---- Header row: title + primary CTA ---- %>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">All Listings</h1>
+    <a href="/listings/new" class="btn btn-success">
+      <i class="fa-solid fa-plus me-1"></i>New Listing
+    </a>
+  </div>
+
+  <%# ---- Search feedback ---- %>
+  <% if (hasSearch) { %>
+    <p class="text-muted mb-4">
+      Showing <%= items.length %> result<%= items.length === 1 ? '' : 's' %>
+      for "<%= search %>"
+    </p>
+  <% } %>
+
+  <%# ---- Empty state (differentiated) ---- %>
+  <% if (items.length === 0) { %>
+    <div class="text-center py-5">
+      <i class="fa-regular fa-compass fa-3x text-muted mb-3"></i>
+      <% if (hasSearch) { %>
+        <h4>No stays match "<%= search %>"</h4>
+        <p class="text-muted">Try a different search or browse all listings.</p>
+        <a href="/listings" class="btn btn-outline-secondary">Clear search</a>
+      <% } else { %>
+        <h4>No stays yet</h4>
+        <p class="text-muted">Be the first to list a place.</p>
+        <a href="/listings/new" class="btn btn-success">Create the first listing</a>
+      <% } %>
     </div>
+  <% } else { %>
+
+    <%# ---- Grid of listings ---- %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      <% for (const listing of items) { %>
+        <div class="col">
+          <article class="card border-0 position-relative listing-card">
+
+            <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+              <img
+                src="<%= listing.image || PLACEHOLDER %>"
+                alt="<%= listing.title %>"
+                class="card-img-top listing-img rounded-4"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src='<%= PLACEHOLDER %>'"
+              />
+            </a>
+
+            <button
+              type="button"
+              class="heart-btn btn p-0 position-absolute top-0 end-0 m-2"
+              aria-label="Save '<%= listing.title %>' to wishlist"
+              data-listing-id="<%= listing._id %>"
+            >
+              <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <div class="card-body px-0">
+              <h6 class="mb-0 text-truncate" title="<%= listing.title %>">
+                <%= listing.title %>
+              </h6>
+              <p class="text-muted small mb-1 text-truncate"
+                 title="<%= listing.location %><%= listing.country ? ', ' + listing.country : '' %>">
+                <%= listing.location %><% if (listing.country) { %>, <%= listing.country %><% } %>
+              </p>
+              <p class="mb-0">
+                <b>&#8377;<%= fmtPrice(listing.price) %></b>
+                <span class="text-muted">night</span>
+              </p>
+            </div>
+
+          </article>
+        </div>
+      <% } %>
+    </div>
+
+    <%# ---- Pagination (requires `totalPages` + `currentPage` from controller) ---- %>
+    <% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+      <nav class="mt-4" aria-label="Listings pagination">
+        <ul class="pagination justify-content-center">
+          <% for (let p = 1; p <= totalPages; p++) { %>
+            <li class="page-item <%= p === currentPage ? 'active' : '' %>">
+              <a class="page-link"
+                 href="?page=<%= p %><%= hasSearch ? '&search=' + encodeURIComponent(search) : '' %>">
+                <%= p %>
+              </a>
+            </li>
+          <% } %>
+        </ul>
+      </nav>
+    <% } %>
+
   <% } %>
 </div>
