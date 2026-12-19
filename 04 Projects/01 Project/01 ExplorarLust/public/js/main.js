@@ -10,7 +10,7 @@ if (themeToggle) {
     themeMoon.style.display = isDark ? "none" : "inline";
     themeSun.style.display = isDark ? "inline" : "none";
     // Save preference to localStorage
-    localStorage.setItem("theme", isDark ? "light" : "dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
   });
 
   // Check for saved preference or system preference
@@ -36,6 +36,19 @@ document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
     link.classList.add("active");
     link.setAttribute("aria-current", "page");
   }
+});
+
+// Card click handler: redirect to show page
+document.querySelectorAll(".card.border-0.position-relative").forEach((card) => {
+  card.addEventListener("click", (e) => {
+    // Don't redirect if heart button was clicked
+    if (e.target.closest(".heart-btn")) return;
+    // Redirect to the listing show page
+    const link = card.querySelector("a");
+    if (link) {
+      window.location.href = link.href;
+    }
+  });
 });
 
 // Listing cards: wishlist heart toggle
