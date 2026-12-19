@@ -90,9 +90,15 @@ function renderNotFound(res) {
   });
 }
 
-app.get("/", (req, res) => {
-  res.redirect("/listings");
-});
+// Landing page - introduction to ExplorarLust with a few featured stays
+app.get(
+  "/",
+  wrapAsync(async (req, res) => {
+    const featuredListings = await Listing.find().limit(4);
+    const totalListings = await Listing.countDocuments();
+    res.render("landing.ejs", { featuredListings, totalListings });
+  })
+);
 
 const buddyRateLimits = new Map();
 function limitBuddyRequests(req, res, next) {
