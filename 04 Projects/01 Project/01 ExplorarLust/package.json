@@ -2,10 +2,11 @@
   "name": "01-explorarlust",
   "version": "1.0.0",
   "description": "",
-  "main": "app.js",
+  "main": "backend/app.js",
   "scripts": {
-    "start": "node app.js",
-    "test": "node --check app.js && node --check models/listing.js && node --check public/js/main.js && node --check public/js/openrouter-buddy.js"
+    "start": "node backend/app.js",
+    "seed": "node db/init/index.js",
+    "test": "node --check backend/app.js && node --check backend/models/listing.js && node --check db/connect.js && node --check db/init/index.js && node --check frontend/public/js/main.js && node --check frontend/public/js/openrouter-buddy.js"
   },
   "keywords": [],
   "author": "",
