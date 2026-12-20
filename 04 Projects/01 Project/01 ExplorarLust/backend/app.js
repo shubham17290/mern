@@ -6,19 +6,19 @@ const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 
-// Load OPENROUTER_API_KEY etc. from .env (never commit .env)
+// Load OPENROUTER_API_KEY etc. from .env at the project root (never commit .env)
 try {
-  process.loadEnvFile(path.join(__dirname, ".env"));
+  process.loadEnvFile(path.join(__dirname, "..", ".env"));
 } catch {}
 
 app.engine("ejs", ejsMate);
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
+app.set("views", path.join(__dirname, "..", "frontend", "views"));
 
 app.use(express.urlencoded({ extended: true, limit: "24kb" }));
 app.use(express.json({ limit: "24kb" }));
 app.use(methodOverride("_method"));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "..", "frontend", "public")));
 
 // Always serve fresh pages (no cached old data/image after edit)
 app.use((req, res, next) => {
@@ -26,13 +26,9 @@ app.use((req, res, next) => {
   next();
 });
 
-async function main() {
-  await mongoose.connect(
-    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/explorarLust"
-  );
-}
+const connectDB = require("../db/connect.js");
 
-main()
+connectDB()
   .then(() => {
     console.log("connection successful");
   })
