@@ -154,6 +154,9 @@ app.post("/api/buddy/chat", limitBuddyRequests, async (req, res) => {
       message.content.trim().length > 0 &&
       message.content.length <= 1200
   );
+  if (submittedMessages.length === 0) {
+    return res.status(400).json({ error: "Send a message to start chatting." });
+  }
   if (
     !validMessages ||
     submittedMessages[submittedMessages.length - 1].role !== "user"
