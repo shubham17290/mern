@@ -36,13 +36,16 @@ connectDB()
     console.log(err);
   });
 
+// wrapAsync(fn): runs an async route handler and forwards any error to next()
 const wrapAsync = (fn) => (req, res, next) =>
   Promise.resolve(fn(req, res, next)).catch(next);
 
+// isValidId(id): true when the string is a valid MongoDB ObjectId
 function isValidId(id) {
   return mongoose.isValidObjectId(id);
 }
 
+// pickListing(body): picks and cleans the listing fields from the request body
 function pickListing(body = {}) {
   // Coerce every text field to a trimmed string so non-string input
   // (numbers/objects from a JSON body) can't reach Mongoose casting
@@ -61,6 +64,7 @@ function pickListing(body = {}) {
   };
 }
 
+// validateListing(data): returns validation error messages (empty array = valid)
 function validateListing(data) {
   const errors = [];
   if (!data.title) errors.push("Title is required.");
@@ -96,6 +100,7 @@ app.get(
   })
 );
 
+// limitBuddyRequests: rate-limiting middleware for the buddy chat (max 15 requests/min per IP)
 const buddyRateLimits = new Map();
 function limitBuddyRequests(req, res, next) {
   const now = Date.now();
