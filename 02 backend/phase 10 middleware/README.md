@@ -1,6 +1,12 @@
-# Phase 10 — Express Middleware Notes
+# Phase 10 — Backend 6: Express Middlewares
 
-The app lives in **`app.js`**. Express 5 is already installed.
+All concepts from **49. Backend 6 (Middlewares)** are implemented in **`app.js`**
+(port 8080, Express 5 already installed).
+
+> **Port note:** 8080 is the default, but on this machine it is used by
+> EnterpriseDB `httpd.exe`. If you see `Port 8080 is already in use`, stop that
+> service or start on another port: `PORT=3000 npm start` (then swap 8080 → 3000
+> in the URLs below).
 
 ## Run it
 
@@ -9,143 +15,54 @@ npm start        # node app.js  -> http://localhost:8080
 npm run dev      # auto-restarts when you save app.js
 ```
 
-## Your current `app.js`
+## Concepts covered in `app.js` (in video order)
 
-```js
-const express = require("express");
-const app = express();
+| # | Video topic | Where in `app.js` | Key idea |
+|---|-------------|-------------------|----------|
+| 1 | What are Middlewares? | Section 1 (comments) | Function `(req,res,next)` between request & response |
+| 2 | Our 1st Middleware | Section 2 | `app.use(...)` runs for every request; your old code sent a response without `next()`, blocking all routes (kept as a comment so you can see it) |
+| 3 | Using `next()` | Section 2–3 | `next()` continues, `res.send()` stops, `next(err)` jumps to error handler, doing neither hangs the request |
+| 4 | Creating Utility Middleware | Section 4 | Reusable helpers: `logger`, `addRequestTime` (attaches `req.requestTime`), `validateId` |
+| 5 | Exploring `app.use()` | Section 5 | Global `app.use(fn)`, path-specific `app.use("/random", fn)`, mounted `app.use("/api", checkToken)`, and multiple in one call: `app.use(tagRequest, logTag)` |
+| 6 | API Token as Query String | Section 6 | `checkToken` allows only `?token=giveAccess`, else 401 |
+| 7 | Passing Multiple Middlewares | Section 7 | `app.get("/admin", checkToken, checkAdmin, handler)` — runs left → right |
+| 8 | Error Handling (Express Default) | Section 8 | `throw` or `next(err)` (incl. async) → 4-parameter `(err, req, res, next)` handlers registered last as `app.use(logErrors, errorHandler)`; `AppError` carries `statusCode`; plus a final 404 `app.use()` |
 
-app.use((req, res) => {
-  console.log("Hi, I am middleware");
-  res.send("middleware finished");
-});
-
-app.get("/", (req, res) => {
-  res.send("Hi, I am root.");
-});
-
-app.get("/random", (req, res) => {
-  res.send("this is a random page");
-});
-
-app.listen(8080, () => {
-  console.log("server listening to port 8080");
-});
-```
-
-## What is middleware?
-
-A middleware is a function that runs **between** the request arriving and the
-response being sent:
-
-```js
-(req, res, next) => {
-  // do something
-  next(); // pass control to the next middleware / route
-}
-```
-
-Three things to remember:
-
-1. Middleware runs **in the order it is registered**, top to bottom.
-2. Call `next()` to continue to the next middleware or route.
-3. Send a response (e.g. `res.send(...)`) to end the request. If you do neither
-   `next()` nor send a response, the request hangs forever.
-4. You can attach your own data to `req` (e.g. `req.requestTime = ...`) and read
-   it in later middleware or routes.
-
-## What happens right now
-
-`app.use(...)` is **application-level middleware** — it runs for every request
-before any route. Your middleware sends `"middleware finished"` and never calls
-`next()`, so the request stops there.
-
-| Request | Response today | Terminal log |
-|---------|----------------|--------------|
-| `GET /` | `middleware finished` | `Hi, I am middleware` |
-| `GET /random` | `middleware finished` | `Hi, I am middleware` |
-| `GET /anything` | `middleware finished` | `Hi, I am middleware` |
-
-So `/` ("Hi, I am root.") and `/random` are currently **unreachable** — this is
-the classic middleware lesson: no `next()` means the chain stops.
-
-## Try it yourself
-
-**1. Let requests reach the routes** — add `next()` to your middleware:
-
-```js
-app.use((req, res, next) => {
-  console.log("Hi, I am middleware");
-  next();
-});
-```
-
-Now `/` returns `Hi, I am root.`, `/random` returns `this is a random page`,
-and unknown URLs return Express's default 404.
-
-**2. Run middleware for one path only** — e.g. only for `/random`:
-
-```js
-app.use("/random", (req, res, next) => {
-  console.log("Random page middleware");
-  next();
-});
-```
-
-**3. Route-level middleware** — pass it directly to a route:
-
-```js
-function checkAuth(req, res, next) {
-  const ok = req.headers["x-auth"] === "yes";
-  if (!ok) return res.status(401).send("Unauthorized");
-  next();
-}
-
-app.get("/random", checkAuth, (req, res) => {
-  res.send("this is a random page");
-});
-```
-
-**4. Built-in middleware** — parse JSON bodies and serve static files:
-
-```js
-app.use(express.json());                  // fills req.body for JSON requests
-app.use(express.static("public"));        // serves files from the public folder
-```
-
-**5. Error-handling middleware** — must have 4 parameters:
-
-```js
-app.get("/boom", async (req, res) => {
-  throw new Error("Something broke");
-});
-
-// Put this LAST, after all routes.
-app.use((err, req, res, next) => {
-  console.error(err.message);
-  res.status(500).send("Internal Server Error");
-});
-```
-
-**6. Router-level middleware** — group routes with `express.Router()`:
-
-```js
-const books = express.Router();
-
-books.use((req, res, next) => {
-  console.log("Books router middleware");
-  next();
-});
-
-books.get("/", (req, res) => res.send("All books"));
-app.use("/books", books); // GET /books
-```
-
-## Quick test (PowerShell)
+## Test routes (verified)
 
 ```powershell
-Invoke-RestMethod http://localhost:8080/
-Invoke-RestMethod http://localhost:8080/random
+# Basic routes (now reachable because middleware calls next())
+curl.exe http://localhost:8080/
+curl.exe http://localhost:8080/random
+
+# Utility middleware: validateId (route-level)
+curl.exe http://localhost:8080/user/42      # 200
+curl.exe http://localhost:8080/user/abc     # 400 id must be a positive number
+
+# Multiple middlewares in ONE app.use(fn1, fn2)
+curl.exe http://localhost:8080/multi        # 200, returns tag + requestTime
+
+# API token as query string (mounted at /api)
+curl.exe "http://localhost:8080/api"                    # 401 Access Denied
+curl.exe "http://localhost:8080/api?token=giveAccess"   # 200 secret data
+curl.exe "http://localhost:8080/api/5?token=giveAccess" # 200
+
+# Multiple middlewares: token + admin header
+curl.exe "http://localhost:8080/admin?token=giveAccess"                                  # 403
+curl.exe -H "x-role: admin" "http://localhost:8080/admin?token=giveAccess"               # 200
+
+# Error handling (custom 4-parameter error middleware: logErrors -> errorHandler)
+curl.exe http://localhost:8080/error             # 500 - thrown error
+curl.exe http://localhost:8080/next-error        # 500 - next(err)
+curl.exe http://localhost:8080/forbidden         # 403 - AppError with statusCode
+curl.exe http://localhost:8080/async-error       # 500 - thrown inside async route (Express 5)
+curl.exe http://localhost:8080/middleware-error  # 400 - next(err) from a middleware, route skipped
+
+# 404 handler
+curl.exe http://localhost:8080/does-not-exist   # 404
 ```
 
-Watch the terminal — every request also logs `Hi, I am middleware`.
+In PowerShell you can also use `Invoke-RestMethod http://localhost:8080/`.
+
+Watch the terminal: the logger utility prints `[time] METHOD /path` for every
+request, and `/random` requests also print the path-specific middleware line.
