@@ -26,7 +26,7 @@ app.use((req, res, next) => {
   next();
 });
 
-const connectDB = require("../db/connect.js");
+const connectDB = require("./config/db.js");
 
 connectDB()
   .then(() => {

@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const initData = require("./data.js");
-const Listing = require("../../backend/models/listing.js");
-const connectDB = require("../connect.js");
+const Listing = require("../models/listing.js");
+const connectDB = require("../config/db.js");
 const path = require("path");
 
 try {
