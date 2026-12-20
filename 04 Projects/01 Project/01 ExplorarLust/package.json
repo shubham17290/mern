@@ -5,8 +5,8 @@
   "main": "backend/app.js",
   "scripts": {
     "start": "node backend/app.js",
-    "seed": "node db/init/index.js",
-    "test": "node --check backend/app.js && node --check backend/models/listing.js && node --check db/connect.js && node --check db/init/index.js && node --check frontend/public/js/main.js && node --check frontend/public/js/openrouter-buddy.js"
+    "seed": "node backend/seed/index.js",
+    "test": "node --check backend/app.js && node --check backend/models/listing.js && node --check backend/config/db.js && node --check backend/seed/index.js && node --check frontend/public/js/main.js && node --check frontend/public/js/openrouter-buddy.js"
   },
   "keywords": [],
   "author": "",
