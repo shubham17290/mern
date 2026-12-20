@@ -1,7 +1,7 @@
 <% layout("/layouts/boilerplate") %>
 
 <%
-  // Same default image as models/listing.js DEFAULT_IMAGE (no local placeholder asset exists).
+  // Same default image as backend/models/listing.js DEFAULT_IMAGE (no local placeholder asset exists).
   const PLACEHOLDER = "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
   const price = Number(listing.price || 0);
   const fmtPrice = price.toLocaleString("en-IN");

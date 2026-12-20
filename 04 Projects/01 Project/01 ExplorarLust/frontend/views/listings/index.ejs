@@ -6,7 +6,7 @@
   const items     = Array.isArray(allListings) ? allListings : [];
   const hasSearch = typeof search !== 'undefined' && search && search.trim() !== '';
   const fmtPrice  = (n) => Number(n || 0).toLocaleString("en-IN");
-  // Same default image as models/listing.js DEFAULT_IMAGE (there is no
+  // Same default image as backend/models/listing.js DEFAULT_IMAGE (there is no
   // local /images/placeholder.jpg asset, and main.js falls back to this URL).
   const PLACEHOLDER = 'https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
 %>

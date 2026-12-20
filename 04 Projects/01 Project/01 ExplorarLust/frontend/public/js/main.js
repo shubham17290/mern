@@ -75,7 +75,7 @@ document.querySelectorAll(".heart-btn[data-listing-id]").forEach((btn) => {
 });
 
 // Listing images: fallback if the image fails to load
-// Keep this URL in sync with DEFAULT_IMAGE in models/listing.js.
+// Keep this URL in sync with DEFAULT_IMAGE in backend/models/listing.js.
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
 document.querySelectorAll(".listing-img, .listing-hero").forEach((img) => {
