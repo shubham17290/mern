@@ -1,21 +1,49 @@
-<footer class="border-top mt-5">
-  <div class="container py-4">
-    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
-      <a href="/" class="fw-bold text-decoration-none" style="color: var(--text-color);">
-        <i class="fa-solid fa-compass me-1"></i>ExplorarLust
-      </a>
-      <nav class="d-flex flex-wrap justify-content-center gap-3" aria-label="Footer navigation">
-        <a class="footer-link" href="/">Home</a>
-        <a class="footer-link" href="/listings">All Listings</a>
-        <a class="footer-link" href="/listings/new">Create New Listing</a>
-      </nav>
-      <div class="d-flex gap-3">
-        <a class="footer-link fs-5" href="https://x.com/shubh_1729" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-        <a class="footer-link fs-5" href="https://github.com/shubham17290" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a class="footer-link fs-5" href="https://www.linkedin.com/in/shubham-maurya-99325b380/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a class="footer-link fs-5" href="https://www.instagram.com/shubh_17290/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<footer class="site-footer border-top mt-5 bg-body-tertiary">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-5">
+        <a href="/" class="brand" aria-label="ExplorarLust home">
+          <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+          <span class="brand-name">Explorar<b>Lust</b></span>
+        </a>
+        <p class="text-body-secondary mt-3 mb-0 pe-lg-5">
+          Stays worth remembering — mountain cabins, beach houses, treehouses and
+          hidden gems, listed by people who love them.
+        </p>
+        <div class="footer-social d-flex gap-2 mt-3">
+          <a href="https://x.com/shubh_1729" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://github.com/shubham17290" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/shubham-maurya-99325b380/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/shubh_17290/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
       </div>
+
+      <nav class="col-6 col-md-3 col-lg-2" aria-label="Explore">
+        <h3 class="h6 text-uppercase footer-heading">Explore</h3>
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><a class="footer-link" href="/">Home</a></li>
+          <li><a class="footer-link" href="/listings">All stays</a></li>
+          <li><a class="footer-link" href="/listings?search=beach">Beach stays</a></li>
+          <li><a class="footer-link" href="/listings?search=cabin">Cabins</a></li>
+        </ul>
+      </nav>
+
+      <nav class="col-6 col-md-3 col-lg-2" aria-label="Hosting">
+        <h3 class="h6 text-uppercase footer-heading">Hosting</h3>
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><a class="footer-link" href="/listings/new">List a stay</a></li>
+          <li><a class="footer-link" href="/listings">Manage stays</a></li>
+        </ul>
+      </nav>
     </div>
-    <p class="text-center text-muted small mb-0 mt-3">&copy; <%= new Date().getFullYear() %> ExplorarLust</p>
+  </div>
+
+  <div class="border-top">
+    <div class="container py-3 d-flex flex-wrap align-items-center justify-content-between gap-2 text-body-secondary small">
+      <span>&copy; <%= new Date().getFullYear() %> ExplorarLust. Prices in INR per night.</span>
+      <button type="button" id="back-to-top" class="btn btn-link btn-sm text-body-secondary text-decoration-none p-0">
+        <i class="fa-solid fa-arrow-up me-1" aria-hidden="true"></i>Back to top
+      </button>
+    </div>
   </div>
 </footer>

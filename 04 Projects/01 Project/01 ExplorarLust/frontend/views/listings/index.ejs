@@ -1,61 +1,115 @@
 <% layout("/layouts/boilerplate") %>
-<%- include("../includes/searchbar.ejs") %>
 
 <%
-  /* ---- Defensive locals ---- */
   const items     = Array.isArray(allListings) ? allListings : [];
   const hasSearch = typeof search !== 'undefined' && search && search.trim() !== '';
   const fmtPrice  = (n) => Number(n || 0).toLocaleString("en-IN");
-  // Same default image as backend/models/listing.js DEFAULT_IMAGE (there is no
-  // local /images/placeholder.jpg asset, and main.js falls back to this URL).
-  const PLACEHOLDER = 'https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+  const PLACEHOLDER = 'https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+  const quickSearches = ["Beach", "Cabin", "Villa", "Treehouse", "Italy", "Mountain"];
+  const activeQuick = hasSearch
+    ? quickSearches.find((q) => q.toLowerCase() === search.trim().toLowerCase())
+    : null;
+  pageTitle = hasSearch ? `Search: ${search}` : "Explore stays";
 %>
 
-<div class="py-4">
+<div class="container">
 
-  <%# ---- Header row: title + primary CTA ---- %>
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">All Listings</h1>
-    <a href="/listings/new" class="btn btn-success">
-      <i class="fa-solid fa-plus me-1"></i>Create New Listing
-    </a>
-  </div>
+  <%# ---- Search hero ---- %>
+  <section class="pt-4">
+    <span class="page-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i>Explore</span>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div>
+        <h1>Find your stay</h1>
+        <p class="text-muted mb-0">Cabins, villas, treehouses and beach houses around the world.</p>
+      </div>
+      <a href="/listings/new" class="btn btn-success">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>List a stay
+      </a>
+    </div>
 
-  <%# ---- Search feedback ---- %>
-  <% if (hasSearch) { %>
-    <p class="text-muted mb-4">
-      Showing <%= items.length %> result<%= items.length === 1 ? '' : 's' %>
-      for "<%= search %>"
-    </p>
+    <form class="input-group input-group-lg shadow-sm" action="/listings" method="GET" role="search">
+      <span class="input-group-text bg-body border-end-0"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+      <input
+        id="searchInput"
+        type="search"
+        name="search"
+        class="form-control border-start-0 ps-0"
+        value="<%= hasSearch ? search : '' %>"
+        placeholder="Search destinations, titles or countries…"
+        aria-label="Search listings"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn-success">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="btn-text ms-1">Search</span>
+      </button>
+    </form>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-3 small text-body-secondary">
+      <span>Popular:</span>
+      <% quickSearches.forEach((q) => { %>
+        <a class="btn btn-sm rounded-pill <%= activeQuick === q ? 'btn-success' : 'btn-outline-success' %>" href="/listings?search=<%= encodeURIComponent(q) %>"><%= q %></a>
+      <% }); %>
+    </div>
+  </section>
+
+  <%# ---- Results bar ---- %>
+  <% if (items.length > 0) { %>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 mb-3">
+      <p class="text-body-secondary mb-0">
+        <% if (hasSearch) { %>
+          Showing <strong><%= items.length %></strong> result<%= items.length === 1 ? '' : 's' %> for “<strong><%= search %></strong>”
+          · <a href="/listings">Clear search</a>
+        <% } else { %>
+          <strong><%= items.length %></strong> stay<%= items.length === 1 ? '' : 's' %> available
+        <% } %>
+      </p>
+      <label class="d-flex align-items-center gap-2 small text-body-secondary" for="sortSelect">
+        <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
+        <span>Sort</span>
+        <select id="sortSelect" class="form-select form-select-sm w-auto" aria-label="Sort listings">
+          <option value="default">Recommended</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="title">Name: A–Z</option>
+        </select>
+      </label>
+    </div>
   <% } %>
 
-  <%# ---- Empty state (differentiated) ---- %>
+  <%# ---- Empty state or grid ---- %>
   <% if (items.length === 0) { %>
-    <div class="text-center py-5">
-      <i class="fa-regular fa-compass fa-3x text-muted mb-3"></i>
+    <div class="empty-state card text-center py-5 px-3">
+      <div class="empty-icon">
+        <i class="fa-regular <%= hasSearch ? 'fa-face-frown' : 'fa-compass' %>" aria-hidden="true"></i>
+      </div>
       <% if (hasSearch) { %>
-        <h4>No stays match "<%= search %>"</h4>
-        <p class="text-muted">Try a different search or browse all listings.</p>
-        <a href="/listings" class="btn btn-outline">Clear search</a>
+        <h2>No stays match “<%= search %>”</h2>
+        <p>Try a different keyword, or browse all stays to see what’s out there.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="/listings" class="btn btn-success">Clear search</a>
+          <a href="/listings/new" class="btn btn-outline-success">List a stay</a>
+        </div>
       <% } else { %>
-        <h4>No stays yet</h4>
-        <p class="text-muted">Be the first to list a place.</p>
-        <a href="/listings/new" class="btn btn-success">Create New Listing</a>
+        <h2>No stays yet</h2>
+        <p>Be the first to list a place worth remembering.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="/listings/new" class="btn btn-success"><i class="fa-solid fa-plus" aria-hidden="true"></i>Create a listing</a>
+        </div>
       <% } %>
     </div>
   <% } else { %>
 
-    <%# ---- Grid of listings ---- %>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-      <% for (const listing of items) { %>
-        <div class="col">
-          <article class="card border-0 position-relative listing-card">
-
-            <a href="/listings/<%= listing._id %>" class="text-decoration-none stretched-link">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="listingGrid">
+      <% items.forEach((listing, i) => { %>
+        <div class="col listing-item"
+             data-price="<%= Number(listing.price || 0) %>"
+             data-title="<%= listing.title %>"
+             data-index="<%= i %>">
+          <article class="card listing-card h-100 border-0 shadow-sm overflow-hidden">
+            <a href="/listings/<%= listing._id %>" class="listing-media" tabindex="-1" aria-hidden="true">
               <img
                 src="<%= listing.image || PLACEHOLDER %>"
-                alt="<%= listing.title %>"
-                class="card-img-top listing-img rounded-4"
+                alt=""
                 loading="lazy"
                 referrerpolicy="no-referrer"
                 onerror="this.onerror=null;this.src='<%= PLACEHOLDER %>'"
@@ -64,30 +118,30 @@
 
             <button
               type="button"
-              class="heart-btn btn p-0 position-absolute top-0 end-0 m-2"
-              aria-label="Save '<%= listing.title %>' to wishlist"
+              class="heart-btn"
+              aria-label="Save <%= listing.title %> to wishlist"
+              aria-pressed="false"
               data-listing-id="<%= listing._id %>"
+              data-listing-title="<%= listing.title %>"
             >
-              <i class="fa-regular fa-heart"></i>
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
             </button>
 
-            <div class="card-body px-3 pt-2">
-              <h6 class="mb-0 text-truncate" title="<%= listing.title %>">
-                <%= listing.title %>
-              </h6>
-              <p class="text-muted small mb-1 text-truncate"
-                 title="<%= listing.location %><%= listing.country ? ', ' + listing.country : '' %>">
+            <div class="card-body listing-body">
+              <h3 class="listing-title" title="<%= listing.title %>">
+                <a href="/listings/<%= listing._id %>"><%= listing.title %></a>
+              </h3>
+              <p class="listing-location" title="<%= listing.location %><%= listing.country ? ', ' + listing.country : '' %>">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                 <%= listing.location %><% if (listing.country) { %>, <%= listing.country %><% } %>
               </p>
-              <p class="mb-0">
-                <b>&#8377;<%= fmtPrice(listing.price) %></b>
-                <span class="text-muted">night</span>
+              <p class="listing-price mb-0">
+                <b>&#8377;<%= fmtPrice(listing.price) %></b> <span>/ night</span>
               </p>
             </div>
-
           </article>
         </div>
-      <% } %>
+      <% }); %>
     </div>
 
   <% } %>
