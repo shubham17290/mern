@@ -69,6 +69,7 @@ function validateListing(data) {
   const errors = [];
   if (!data.title) errors.push("Title is required.");
   if (!data.description) errors.push("Description is required.");
+  if (!data.image) errors.push("Image is required.");
   if (data.price === undefined || Number.isNaN(data.price)) {
     errors.push("Price is required and must be a number.");
   } else if (data.price < 0) {
@@ -320,7 +321,21 @@ app.get(
     if (!isValidId(id)) return renderNotFound(res);
     const listing = await Listing.findById(id);
     if (!listing) return renderNotFound(res);
-    res.render("listings/show.ejs", { listing });
+    // Related stays: same country first, then other recent stays (excluding this one).
+    const relatedListings = await Listing.find({
+      _id: { $ne: listing._id },
+    })
+      .sort({ country: 1, createdAt: -1 })
+      .limit(12)
+      .lean();
+    const sameCountry = relatedListings.filter(
+      (l) => l.country && l.country === listing.country
+    );
+    const others = relatedListings.filter(
+      (l) => !l.country || l.country !== listing.country
+    );
+    const related = [...sameCountry, ...others].slice(0, 4);
+    res.render("listings/show.ejs", { listing, relatedListings: related });
   })
 );
 

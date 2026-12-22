@@ -1,9 +1,6 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-const DEFAULT_IMAGE =
-  "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
-
 const listingSchema = new Schema({
   title: {
     type: String,
@@ -17,12 +14,8 @@ const listingSchema = new Schema({
   },
   image: {
     type: String,
-    default: DEFAULT_IMAGE,
-    set: (v) => {
-      if (typeof v !== "string") return v;
-      const trimmed = v.trim();
-      return trimmed === "" ? DEFAULT_IMAGE : trimmed;
-    },
+    required: true,
+    trim: true,
   },
   price: {
     type: Number,
