@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}
