@@ -29,3 +29,6 @@ config.js
 # Nested independent repo (its own remote: shubham17290/paigam) - do not track in mern
 /02 backend/Phase 09 mongo db with express/
 
+# Nested independent repo (its own remote: shubham17290/PinGo) - do not track in mern
+/04 Projects/01 Project/01 PinGo/
+
